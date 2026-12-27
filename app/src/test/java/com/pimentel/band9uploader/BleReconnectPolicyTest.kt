@@ -89,4 +89,15 @@ class BleReconnectPolicyTest {
         val fresh = policy.decideNextAction(DisconnectReason.TRANSIENT_RADIO_DROP, keepReconnecting = true, companionOsManaged = false)
         assertEquals(Action.ConnectFast(BleReconnectPolicy.FAST_RETRY_1_MS, attempt = 1), fresh)
     }
+
+    @Test
+    fun oneStaleLoginReplyDoesNotStopReconnecting() {
+        val policy = BleReconnectPolicy()
+        val retry = BleReconnectPolicy.DisconnectReason.TRANSIENT_RADIO_DROP
+        assertEquals(retry, policy.onKeyMismatch())
+        policy.onAuthenticated()
+        assertEquals(retry, policy.onKeyMismatch())
+        assertEquals(retry, policy.onKeyMismatch())
+        assertEquals(BleReconnectPolicy.DisconnectReason.AUTH_REJECTED, policy.onKeyMismatch())
+    }
 }

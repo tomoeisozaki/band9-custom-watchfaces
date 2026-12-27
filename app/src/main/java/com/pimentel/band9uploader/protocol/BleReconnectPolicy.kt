@@ -4,6 +4,8 @@ package com.pimentel.band9uploader.protocol
  * Pure, deterministic BLE reconnection and error-classification state machine.
  *
  * Battery & stability invariants:
+ * - A key mismatch counts as an auth error only after [MAX_KEY_MISMATCHES] connections in a row: right after
+ *   a radio drop the band can deliver a login reply that belongs to the previous session.
  * - Auth errors and user disconnects ALWAYS hard-stop (never retry invalid keys).
  * - Transient RF drops (e.g. GATT 8/19/133 while band is on wrist) get at most
  *   [MAX_FAST_RETRIES] bounded fast retries (`autoConnect = false`), then drop to hardware-only
@@ -19,6 +21,7 @@ class BleReconnectPolicy(
 ) {
     companion object {
         const val MAX_FAST_RETRIES = 2
+        const val MAX_KEY_MISMATCHES = 3
         const val FAST_RETRY_1_MS = 1_500L
         const val FAST_RETRY_2_MS = 4_000L
         const val PASSIVE_DELAY_MS = 2_500L
@@ -56,12 +59,19 @@ class BleReconnectPolicy(
     var bandReportedOutOfRange: Boolean = false
         private set
 
+    private var keyMismatches = 0
+
+    fun onKeyMismatch(): DisconnectReason =
+        if (++keyMismatches >= MAX_KEY_MISMATCHES) DisconnectReason.AUTH_REJECTED else DisconnectReason.TRANSIENT_RADIO_DROP
+
     fun onExplicitConnect() {
+        keyMismatches = 0
         consecutiveFastFailures = 0
         bandReportedOutOfRange = false
     }
 
     fun onAuthenticated() {
+        keyMismatches = 0
         consecutiveFastFailures = 0
         bandReportedOutOfRange = false
     }

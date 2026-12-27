@@ -20,6 +20,12 @@ import android.os.Looper
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
+import com.pimentel.band9uploader.health.ActivitySync
+import com.pimentel.band9uploader.health.HealthConnectExporter
+import com.pimentel.band9uploader.health.SampleStore
+import com.pimentel.band9uploader.health.WorkoutGps
+import java.time.LocalDate
+import kotlinx.coroutines.runBlocking
 import com.pimentel.band9uploader.MainActivity
 import com.pimentel.band9uploader.R
 import com.pimentel.band9uploader.features.AppPrefs
@@ -64,6 +70,12 @@ class Band9CompanionService : Service(), Band9BleClient.Listener {
     }
 
     companion object {
+        /** The band needs a moment to write the workout files. */
+        private const val WORKOUT_SAVE_MS = 10_000L
+        private const val HEALTH_SYNC_INTERVAL_MS = 60 * 60_000L
+        private const val HEALTH_SYNC_RETRY_MS = 10 * 60_000L
+        /** Lets the burst of requests after connecting finish first. */
+        private const val HEALTH_SYNC_SETTLE_MS = 15_000L
         private const val CHANNEL_STATUS = "band9_status"
         private const val CHANNEL_FIND = "band9_find_phone"
         private const val NOTIF_ID_STATUS = 1001
@@ -339,6 +351,8 @@ class Band9CompanionService : Service(), Band9BleClient.Listener {
 
         bleClient = Band9BleClient(applicationContext, this)
         bleClient.iconCacheEpoch = prefs.iconCacheEpoch
+        SampleStore.init(applicationContext)
+        loadHealthToday()
         phoneFinder = PhoneFinder(this)
         mediaBridge = MediaBridge(
             context = this,
@@ -520,6 +534,8 @@ class Band9CompanionService : Service(), Band9BleClient.Listener {
     override fun onDestroy() {
         super.onDestroy()
         if (instance === this) instance = null
+        mainHandler.removeCallbacks(healthSyncTick)
+        workoutGps.stop()
         phoneFinder.stop()
         mediaBridge.stop()
         callMonitor.stop()
@@ -1066,7 +1082,9 @@ class Band9CompanionService : Service(), Band9BleClient.Listener {
             bleClient.requestBatteryAndInfo()
             bleClient.requestBasicFitness()
             bleClient.requestAlarms()
+            workoutGps.onConnected()
             bleClient.requestBandSettings()
+            scheduleHealthSync(HEALTH_SYNC_SETTLE_MS)
             if (prefs.dndSyncEnabled) {
                 val phoneDnd = isPhoneInDnd()
                 lastSyncedPhoneDnd = phoneDnd
@@ -1089,6 +1107,8 @@ class Band9CompanionService : Service(), Band9BleClient.Listener {
         } else if (state == Band9BleClient.State.DISCONNECTED || state == Band9BleClient.State.WAITING_RECONNECT) {
             // Unregister OS listeners while disconnected so the phone sleeps with zero overhead,
             // while keeping the connectedDevice FGS + hardware autoConnect=true alive across WAITING_RECONNECT.
+            mainHandler.removeCallbacks(healthSyncTick)
+            workoutGps.onDisconnected()
             mediaBridge.stop()
             callMonitor.stop()
             calendarSyncManager.stop()
@@ -1123,6 +1143,107 @@ class Band9CompanionService : Service(), Band9BleClient.Listener {
     override fun onFitnessUpdated(data: XiaomiProto.BasicFitnessData) {
         lastFitness = data
         notifyUiState()
+    }
+
+    /** One line for the dashboard, or null before the first health sync. */
+    var healthSyncStatus: String? = null
+        private set
+
+    /** Today's totals from the stored history, or null when there are none. */
+    var healthToday: SampleStore.DayAggregate? = null
+        get() = field?.takeIf { it.date == LocalDate.now() }
+        private set
+
+    private fun loadHealthToday() {
+        kotlin.concurrent.thread {
+            val today = SampleStore.dayAggregate(LocalDate.now())
+            mainHandler.post {
+                healthToday = today
+                notifyUiState()
+            }
+        }
+    }
+
+    /** Changes after every sync so the Health tab knows to reload. */
+    var healthRevision = 0
+        private set
+
+    private var lastHealthSyncMs = 0L
+
+    // ponytail: a plain Handler pauses while the phone sleeps, which only delays a sync; the band keeps days of history.
+    private val healthSyncTick: Runnable = Runnable { scheduleHealthSync(0L) }
+
+    private fun scheduleHealthSync(minDelayMs: Long) {
+        mainHandler.removeCallbacks(healthSyncTick)
+        if (connectionState != Band9BleClient.State.READY && connectionState != Band9BleClient.State.UPLOADING) return
+        val dueIn = maxOf(minDelayMs, lastHealthSyncMs + HEALTH_SYNC_INTERVAL_MS - System.currentTimeMillis())
+        if (dueIn > 0) {
+            mainHandler.postDelayed(healthSyncTick, dueIn)
+            return
+        }
+        if (!uploadInProgress) bleClient.syncHealthHistory()
+        // Retry later if this attempt never finishes; a finished sync pushes it to a full interval.
+        mainHandler.postDelayed(healthSyncTick, HEALTH_SYNC_RETRY_MS)
+    }
+
+    /** One line for the Health tab, or null before the first export. */
+    var healthConnectStatus: String? = null
+        private set
+
+    /** Copies everything since the last export; records keep their ids, so repeats update instead of duplicating. */
+    fun exportToHealthConnect() {
+        kotlin.concurrent.thread {
+            val today = LocalDate.now()
+            val last = prefs.healthConnectExportedDay.takeIf { it > 0 }?.let(LocalDate::ofEpochDay)
+            val from = last?.minusDays(1) ?: today.minusDays(30)
+            val status = try {
+                val written = runBlocking { HealthConnectExporter.exportRange(applicationContext, from, today) }
+                prefs.healthConnectExportedDay = today.toEpochDay()
+                "Health Connect: $written records copied"
+            } catch (e: Exception) {
+                android.util.Log.w("Band9Health", "Health Connect export failed", e)
+                "Health Connect: copy failed (${e.javaClass.simpleName})"
+            }
+            mainHandler.post {
+                healthConnectStatus = status
+                onLog(status)
+                notifyUiState()
+            }
+        }
+    }
+
+    override fun onHealthSyncProgress(done: Int, total: Int) {
+        healthSyncStatus = "Health history: downloading ${done + 1}/$total..."
+        notifyUiState()
+    }
+
+    override fun onHealthSyncFinished(result: ActivitySync.Result) {
+        lastHealthSyncMs = System.currentTimeMillis()
+        healthRevision++
+        scheduleHealthSync(HEALTH_SYNC_INTERVAL_MS)
+        loadHealthToday()
+        if (prefs.healthConnectEnabled) exportToHealthConnect()
+        val failed = if (result.failed.isEmpty()) "" else " · ${result.failed.size} failed"
+        healthSyncStatus = "Health history: ${result.stored + result.skipped} files saved$failed"
+        notifyUiState()
+    }
+
+    private val workoutGps by lazy {
+        WorkoutGps(this, object : WorkoutGps.Io {
+            override val enabled get() = prefs.workoutGpsEnabled
+            override fun reply(a: Int, b: Int, c: Int) = bleClient.replyWorkoutOpen(a, b, c)
+            override fun send(location: android.location.Location) = bleClient.sendWorkoutLocation(location)
+            override fun log(message: String) = onLog(message)
+        })
+    }
+
+    override fun onWorkoutOpened(sport: Int) = workoutGps.onOpened()
+
+    override fun onWorkoutStatus(sport: Int, status: Int) {
+        if (workoutGps.onStatus(status)) {
+            lastHealthSyncMs = 0L
+            scheduleHealthSync(WORKOUT_SAVE_MS)
+        }
     }
 
     override fun onAlarmsUpdated(alarms: List<XiaomiProto.BandAlarm>, maxAlarms: Int) {

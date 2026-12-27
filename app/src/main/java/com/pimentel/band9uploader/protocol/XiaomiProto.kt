@@ -101,6 +101,9 @@ object XiaomiProto {
     const val FITNESS_STANDING_SET = 13
     const val FITNESS_STRESS_GET = 14
     const val FITNESS_STRESS_SET = 15
+    private const val FITNESS_ACTIVITY_TODAY = 1
+    private const val FITNESS_ACTIVITY_PAST = 2
+    private const val FITNESS_ACTIVITY_REQUEST = 3
     const val FITNESS_GET_BASIC_DATA = 44
     const val FITNESS_REPORT_BASIC_DATA = 47
 
@@ -126,6 +129,12 @@ object XiaomiProto {
     const val CLOCK_ADD = 1
     const val CLOCK_UPDATE = 2
     const val CLOCK_REMOVE = 3
+    private const val FITNESS_WORKOUT_STATUS = 26
+    private const val FITNESS_WORKOUT_OPEN = 30
+    private const val FITNESS_WORKOUT_LOCATION = 48
+
+    const val ALARM_SMART = 1
+    const val ALARM_NORMAL = 2
 
     // Media IDs
     const val MEDIA_WEAR_REQUEST = 0
@@ -180,6 +189,12 @@ object XiaomiProto {
                 .putInt(java.lang.Float.floatToRawIntBits(value))
                 .array()
             out.write(b)
+            return this
+        }
+
+        fun writeDouble(fieldNumber: Int, value: Double): Writer {
+            writeTag(fieldNumber, 1)
+            out.write(ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN).putDouble(value).array())
             return this
         }
 
@@ -344,8 +359,9 @@ object XiaomiProto {
                         writeVarint(4, calendar.get(Calendar.MILLISECOND))
                     }
                     writeMessage(3) { // Timezone
-                        writeInt32(1, zoneOffset15Min)
-                        writeInt32(2, dstOffset15Min)
+                        // sint32: a plain varint makes the band halve positive offsets and mis-date its health files.
+                        writeSint32(1, zoneOffset15Min)
+                        writeSint32(2, dstOffset15Min)
                         writeString(3, tz.id)
                     }
                     writeBool(4, is12Hour)
@@ -910,6 +926,8 @@ object XiaomiProto {
         val weekDays: Int,   // bitmask Mon=1..Sun=64
         val enabled: Boolean,
         val label: String,
+        /** [ALARM_SMART] wakes you in light sleep shortly before the time; 0 = the band did not say. */
+        val smart: Int = 0,
     )
 
     fun buildGetAlarms(): ByteArray = Writer()
@@ -917,7 +935,7 @@ object XiaomiProto {
         .writeVarint(2, CLOCK_GET_LIST)
         .toByteArray()
 
-    fun buildAddAlarm(hour: Int, minute: Int, mode: Int, weekDays: Int, enabled: Boolean, label: String): ByteArray =
+    fun buildAddAlarm(hour: Int, minute: Int, mode: Int, weekDays: Int, enabled: Boolean, label: String, smart: Boolean = false): ByteArray =
         Writer()
             .writeVarint(1, TYPE_CLOCK)
             .writeVarint(2, CLOCK_ADD)
@@ -931,6 +949,7 @@ object XiaomiProto {
                     if (weekDays != 0) writeVarint(4, weekDays)
                     writeBool(5, enabled)
                     writeString(6, label.take(32))
+                    writeVarint(7, if (smart) ALARM_SMART else ALARM_NORMAL)
                 }
             }
             .toByteArray()
@@ -950,6 +969,7 @@ object XiaomiProto {
                     if (alarm.weekDays != 0) writeVarint(4, alarm.weekDays)
                     writeBool(5, alarm.enabled)
                     writeString(6, alarm.label.take(32))
+                    if (alarm.smart != 0) writeVarint(7, alarm.smart)
                 }
             }
         }
@@ -970,6 +990,63 @@ object XiaomiProto {
         .writeVarint(1, TYPE_FITNESS)
         .writeVarint(2, FITNESS_GET_BASIC_DATA)
         .toByteArray()
+
+    // The next builders follow Gadgetbridge's XiaomiScheduleService and XiaomiHealthService
+    // (José Rebelo, Yoran Vulker; AGPL-3.0-or-later) by way of Kodō. See LICENSE-AGPL-3.0.
+
+    /** (0, 2, 2) = phone GPS ready, (3, 2, 10) = not available. */
+    fun buildWorkoutOpenReply(a: Int, b: Int, c: Int): ByteArray = Writer()
+        .writeVarint(1, TYPE_FITNESS)
+        .writeVarint(2, FITNESS_WORKOUT_OPEN)
+        .writeMessage(10) {
+            writeMessage(26) {
+                writeVarint(1, a)
+                writeVarint(2, b)
+                writeVarint(3, c)
+            }
+        }
+        .toByteArray()
+
+    fun buildWorkoutLocation(epochSec: Long, lon: Double, lat: Double, altitude: Double, speed: Float, bearing: Float): ByteArray =
+        Writer()
+            .writeVarint(1, TYPE_FITNESS)
+            .writeVarint(2, FITNESS_WORKOUT_LOCATION)
+            .writeMessage(10) {
+                writeMessage(40) {
+                    writeVarint(1, 2)
+                    writeVarint(2, epochSec)
+                    writeDouble(3, lon)
+                    writeDouble(4, lat)
+                    writeDouble(5, altitude)
+                    writeFloat(6, speed)
+                    writeFloat(7, bearing)
+                }
+            }
+            .toByteArray()
+
+    fun buildActivityListToday(): ByteArray = Writer()
+        .writeVarint(1, TYPE_FITNESS)
+        .writeVarint(2, FITNESS_ACTIVITY_TODAY)
+        .writeMessage(10) { writeMessage(5) { writeVarint(1, 0) } }
+        .toByteArray()
+
+    fun buildActivityListPast(): ByteArray = buildSimpleQuery(TYPE_FITNESS, FITNESS_ACTIVITY_PAST)
+
+    fun buildActivityFileRequest(fileId: ByteArray): ByteArray = Writer()
+        .writeVarint(1, TYPE_FITNESS)
+        .writeVarint(2, FITNESS_ACTIVITY_REQUEST)
+        .writeMessage(10) { writeBytes(2, fileId) }
+        .toByteArray()
+
+    /** File-id list from a today/past reply as (isPast, ids), or null for any other packet. */
+    fun parseActivityFileIds(bytes: ByteArray): Pair<Boolean, ByteArray>? {
+        val top = parseFields(bytes)
+        if (top.firstVarint(1, -1) != TYPE_FITNESS) return null
+        val subtype = top.firstVarint(2, -1)
+        if (subtype != FITNESS_ACTIVITY_TODAY && subtype != FITNESS_ACTIVITY_PAST) return null
+        val ids = top.firstBytes(10)?.let { parseFields(it).firstBytes(2) } ?: ByteArray(0)
+        return (subtype == FITNESS_ACTIVITY_PAST) to ids
+    }
 
     // =========================================================================
     // Builders — Weather (type=10)
@@ -1311,6 +1388,8 @@ object XiaomiProto {
         data class WatchCallAction(val reject: Boolean) : IncomingCommand()
         data object WatchMediaInfoRequest : IncomingCommand()
         data class WatchMediaControl(val command: Int, val volume: Int?) : IncomingCommand()
+        data class WorkoutOpened(val sport: Int) : IncomingCommand()
+        data class WorkoutStatus(val sport: Int, val status: Int) : IncomingCommand()
         data class AlarmList(val alarms: List<BandAlarm>, val maxAlarms: Int) : IncomingCommand()
         data object WatchWeatherRequest : IncomingCommand()
         data class FitnessBasic(val data: BasicFitnessData) : IncomingCommand()
@@ -1642,6 +1721,7 @@ object XiaomiProto {
                             weekDays = data.firstVarint(4, 0),
                             enabled = data.firstVarint(5, 0) != 0,
                             label = data.firstString(6),
+                            smart = data.firstVarint(7, 0),
                         )
                     }
                     return IncomingCommand.AlarmList(alarms, maxAlarms)
@@ -1656,6 +1736,13 @@ object XiaomiProto {
                 val fBytes = top.firstBytes(10) ?: return IncomingCommand.Unknown(type, subtype, topErr)
                 val f = parseFields(fBytes)
                 when (subtype) {
+                    FITNESS_WORKOUT_OPEN -> f.firstBytes(25)?.let {
+                        return IncomingCommand.WorkoutOpened(parseFields(it).firstVarint(1, 0))
+                    }
+                    FITNESS_WORKOUT_STATUS -> f.firstBytes(20)?.let {
+                        val w = parseFields(it)
+                        return IncomingCommand.WorkoutStatus(sport = w.firstVarint(3, 0), status = w.firstVarint(4, 0))
+                    }
                     FITNESS_GET_BASIC_DATA, FITNESS_REPORT_BASIC_DATA -> {
                         val bdBytes = f.firstBytes(39) ?: return IncomingCommand.Unknown(type, subtype, topErr)
                         val bd = parseFields(bdBytes)

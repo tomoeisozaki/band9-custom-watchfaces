@@ -42,9 +42,16 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.card.MaterialCardView
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.materialswitch.MaterialSwitch
 import com.google.android.material.progressindicator.LinearProgressIndicator
 import com.google.android.material.tabs.TabLayout
+import androidx.health.connect.client.PermissionController
+import com.pimentel.band9uploader.health.HealthConnectAvailability
+import com.pimentel.band9uploader.health.HealthConnectExporter
+import com.pimentel.band9uploader.health.HealthConnectKind
+import com.pimentel.band9uploader.health.HealthView
+import com.pimentel.band9uploader.health.WorkoutGps
 import com.google.android.material.textfield.TextInputEditText
 import com.pimentel.band9uploader.features.AppPickerDialog
 import com.pimentel.band9uploader.features.AppPrefs
@@ -63,6 +70,14 @@ import java.util.Locale
 import java.util.concurrent.Executors
 
 class MainActivity : AppCompatActivity(), Band9CompanionService.UiObserver {
+    private companion object {
+        const val SETTINGS_TAB = 4
+        val HEALTH_RATIONALE_ACTIONS = setOf(
+            "androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE",
+            Intent.ACTION_VIEW_PERMISSION_USAGE,
+        )
+    }
+
 
     private lateinit var prefs: AppPrefs
     private var service: Band9CompanionService? = null
@@ -82,6 +97,8 @@ class MainActivity : AppCompatActivity(), Band9CompanionService.UiObserver {
     private lateinit var btnHeroToggleConnect: MaterialButton
     private lateinit var btnSyncFitness: MaterialButton
     private lateinit var tvFitnessStats: TextView
+    private lateinit var healthView: HealthView
+    private var shownHealthRevision = -1
     private lateinit var tvMediaNow: TextView
     private lateinit var tvHomeWeather: TextView
     private lateinit var btnQuickWeather: MaterialButton
@@ -261,6 +278,100 @@ class MainActivity : AppCompatActivity(), Band9CompanionService.UiObserver {
         refreshAllUi()
     }
 
+    private val healthConnectLauncher = registerForActivityResult(
+        PermissionController.createRequestPermissionResultContract()
+    ) { granted ->
+        prefs.healthConnectEnabled = granted.isNotEmpty()
+        healthView.healthConnectSwitch.isChecked = granted.isNotEmpty()
+        if (granted.isEmpty()) {
+            toast("Health Connect access was not granted.")
+        } else {
+            // Permissions may have been added since the last export, so copy the whole history again.
+            prefs.healthConnectExportedDay = 0L
+            service?.exportToHealthConnect()
+        }
+    }
+
+    private fun onHealthConnectToggled(checked: Boolean) {
+        if (checked == prefs.healthConnectEnabled) return
+        if (!checked) {
+            prefs.healthConnectEnabled = false
+        } else if (HealthConnectExporter.availability(this) != HealthConnectAvailability.AVAILABLE) {
+            healthView.healthConnectSwitch.isChecked = false
+            toast("Install or update Health Connect first.")
+        } else {
+            healthConnectLauncher.launch(HealthConnectExporter.permissionsFor(HealthConnectKind.entries))
+        }
+    }
+
+    private var pendingGpx: String? = null
+    private val gpxLauncher = registerForActivityResult(
+        ActivityResultContracts.CreateDocument("application/gpx+xml")
+    ) { uri: Uri? ->
+        val gpx = pendingGpx
+        pendingGpx = null
+        if (uri == null || gpx == null) return@registerForActivityResult
+        try {
+            contentResolver.openOutputStream(uri)!!.use { it.write(gpx.toByteArray()) }
+            toast("Route saved.")
+        } catch (e: Exception) {
+            toast("Could not save the route: ${e.message}")
+        }
+    }
+
+    private val fineLocationLauncher = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { grants ->
+        if (grants[Manifest.permission.ACCESS_FINE_LOCATION] == true) askForBackgroundLocation() else finishGpsSetup()
+    }
+    private val backgroundLocationLauncher =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { finishGpsSetup() }
+
+    private fun onWorkoutGpsToggled(checked: Boolean) {
+        if (checked == prefs.workoutGpsEnabled) return
+        when {
+            !checked -> prefs.workoutGpsEnabled = false
+            hasPerm(Manifest.permission.ACCESS_FINE_LOCATION) -> askForBackgroundLocation()
+            else -> fineLocationLauncher.launch(
+                arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION)
+            )
+        }
+    }
+
+    private fun askForBackgroundLocation() {
+        if (WorkoutGps.hasPermission(this)) return finishGpsSetup()
+        MaterialAlertDialogBuilder(this, R.style.ThemeOverlay_Band9_Dialog)
+            .setTitle("Allow location all the time")
+            .setMessage(
+                "Workouts start on the band while the phone is in your pocket, so Android needs \"Allow all the time\". " +
+                    "The app uses GPS only between opening and ending a workout on the band."
+            )
+            .setPositiveButton("Continue") { _, _ ->
+                backgroundLocationLauncher.launch(Manifest.permission.ACCESS_BACKGROUND_LOCATION)
+            }
+            .setOnCancelListener { finishGpsSetup() }
+            .setNegativeButton("Cancel") { _, _ -> finishGpsSetup() }
+            .show()
+    }
+
+    private fun finishGpsSetup() {
+        val ok = WorkoutGps.hasPermission(this)
+        prefs.workoutGpsEnabled = ok
+        healthView.workoutGpsSwitch.isChecked = ok
+        if (!ok) toast("Phone GPS stays off without location access.")
+    }
+
+    private fun showHealthPrivacyIfAsked(intent: Intent?) {
+        if (intent?.action !in HEALTH_RATIONALE_ACTIONS) return
+        MaterialAlertDialogBuilder(this)
+            .setTitle("Health data")
+            .setMessage(
+                "Band history is stored only on this phone. If you turn on Copy to Health Connect, the app writes steps, " +
+                    "distance, calories, heart rate, blood oxygen, sleep and workouts there. It never reads Health Connect " +
+                    "and never sends health data over the internet."
+            )
+            .setPositiveButton("OK", null)
+            .show()
+    }
+
     private val pickFileLauncher = registerForActivityResult(
         ActivityResultContracts.OpenDocument()
     ) { uri: Uri? ->
@@ -362,6 +473,7 @@ class MainActivity : AppCompatActivity(), Band9CompanionService.UiObserver {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
+        showHealthPrivacyIfAsked(intent)
         intent.dataString?.takeIf { it.startsWith("band9pc://", ignoreCase = true) }?.let {
             handlePcBridgePairingUri(it)
         }
@@ -408,6 +520,7 @@ class MainActivity : AppCompatActivity(), Band9CompanionService.UiObserver {
         tabLayout = findViewById(R.id.tabLayout)
         tabViews = listOf(
             findViewById(R.id.tabHome),
+            findViewById(R.id.tabHealth),
             findViewById(R.id.tabFeatures),
             findViewById(R.id.tabWatchfaces),
             findViewById(R.id.tabSettings),
@@ -419,6 +532,7 @@ class MainActivity : AppCompatActivity(), Band9CompanionService.UiObserver {
         btnHeroToggleConnect = findViewById(R.id.btnHeroToggleConnect)
         btnSyncFitness = findViewById(R.id.btnSyncFitness)
         tvFitnessStats = findViewById(R.id.tvFitnessStats)
+        healthView = findViewById(R.id.tabHealth)
         tvMediaNow = findViewById(R.id.tvMediaNow)
         tvHomeWeather = findViewById(R.id.tvHomeWeather)
         btnQuickWeather = findViewById(R.id.btnQuickWeather)
@@ -561,6 +675,7 @@ class MainActivity : AppCompatActivity(), Band9CompanionService.UiObserver {
     private fun setupTabs() {
         val tabs = listOf(
             "Home" to R.drawable.ic_stat_band,
+            "Health" to R.drawable.ic_ui_pulse,
             "Features" to R.drawable.ic_ui_sliders,
             "Faces" to R.drawable.ic_ui_studio,
             "Settings" to R.drawable.ic_ui_settings,
@@ -571,6 +686,7 @@ class MainActivity : AppCompatActivity(), Band9CompanionService.UiObserver {
         tabLayout.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
             override fun onTabSelected(tab: TabLayout.Tab) {
                 tabViews.forEachIndexed { idx, v -> v.visibility = if (idx == tab.position) View.VISIBLE else View.GONE }
+                if (tabViews[tab.position] === healthView) healthView.reload()
             }
             override fun onTabUnselected(tab: TabLayout.Tab) {}
             override fun onTabReselected(tab: TabLayout.Tab) {}
@@ -647,7 +763,7 @@ class MainActivity : AppCompatActivity(), Band9CompanionService.UiObserver {
                 val key = prefs.authKey
                 if (!BluetoothAdapter.checkBluetoothAddress(mac) || runCatching { XiaomiCrypto.parseAuthKey(key) }.isFailure) {
                     toast("Set the MAC and Auth Key in the Settings tab (or in the setup wizard).")
-                    tabLayout.getTabAt(3)?.select()
+                    tabLayout.getTabAt(SETTINGS_TAB)?.select()
                     return@setOnClickListener
                 }
                 svc.startForegroundAndConnect(mac, key)
@@ -656,7 +772,20 @@ class MainActivity : AppCompatActivity(), Band9CompanionService.UiObserver {
             }
         }
 
-        btnSyncFitness.setOnClickListener { service?.bleClient?.requestBasicFitness() }
+        btnSyncFitness.setOnClickListener {
+            service?.bleClient?.requestBasicFitness()
+            service?.bleClient?.syncHealthHistory()
+        }
+        healthView.workoutGpsSwitch.isChecked = prefs.workoutGpsEnabled
+        healthView.workoutGpsSwitch.setOnCheckedChangeListener { _, checked -> onWorkoutGpsToggled(checked) }
+        healthView.onSaveRoute = { fileName, gpx ->
+            pendingGpx = gpx
+            gpxLauncher.launch(fileName)
+        }
+        healthView.healthConnectSwitch.isChecked = prefs.healthConnectEnabled
+        healthView.healthConnectSwitch.setOnCheckedChangeListener { _, checked -> onHealthConnectToggled(checked) }
+        showHealthPrivacyIfAsked(intent)
+        healthView.syncButton.setOnClickListener { service?.bleClient?.syncHealthHistory() }
         btnSyncTime.setOnClickListener { service?.bleClient?.syncTime() }
         btnQuickWeather.setOnClickListener { service?.refreshWeatherNow(forceNetwork = true) }
         btnRefreshBattery.setOnClickListener { service?.bleClient?.requestBatteryAndInfo() }
@@ -761,7 +890,7 @@ class MainActivity : AppCompatActivity(), Band9CompanionService.UiObserver {
                     },
                     onRunReadOnlyProbes = {
                         svc.bleClient.runProtocolCapabilityProbe()
-                        tabLayout.getTabAt(3)?.select()
+                        tabLayout.getTabAt(SETTINGS_TAB)?.select()
                         toast("Probing 14 firmware features... wait ~4s, then copy the BLE log.")
                     },
                 )
@@ -1317,8 +1446,8 @@ class MainActivity : AppCompatActivity(), Band9CompanionService.UiObserver {
             minute = 0,
             tag = "add_alarm_time",
         ) { hour, minute ->
-            ChronoDialogs.showAddAlarmDetails(this, hour, minute) { mode, weekDays, label ->
-                svc.bleClient.addAlarm(hour, minute, mode, weekDays, true, label)
+            ChronoDialogs.showAddAlarmDetails(this, hour, minute) { mode, weekDays, label, smart ->
+                svc.bleClient.addAlarm(hour, minute, mode, weekDays, true, label, smart)
             }
         }
     }
@@ -1776,7 +1905,14 @@ class MainActivity : AppCompatActivity(), Band9CompanionService.UiObserver {
         btnPairCameraHid.isEnabled = ready
         btnEditBandHr.isEnabled = ready
         btnEditBandSpo2.isEnabled = ready
-        swBandStress.isEnabled = ready
+        // Firmware 2.3.151 never answers the stress setting, so without an answer the switch would do nothing.
+        val stressKnown = s?.stressConfig != null
+        swBandStress.isEnabled = ready && stressKnown
+        swBandStress.text = if (ready && !stressKnown) {
+            "Continuous stress monitoring (this band does not answer; use its Stress app)"
+        } else {
+            "Continuous stress monitoring"
+        }
         swBandStanding.isEnabled = ready
         btnBandMaxBattery.isEnabled = ready
 
@@ -1791,8 +1927,26 @@ class MainActivity : AppCompatActivity(), Band9CompanionService.UiObserver {
             }
         }
 
-        s?.lastFitness?.let { f ->
-            tvFitnessStats.text = "Steps: ${f.steps}  ·  Kcal: ${f.calories}\nDistance: ${f.distanceMeters} m  ·  BPM: ${if (f.heartRate > 0) "${f.heartRate} bpm" else "--"}"
+        if (s != null) {
+            val f = s.lastFitness
+            val h = s.healthToday
+            healthView.setSyncStatus(s.healthSyncStatus)
+            healthView.setHealthConnectStatus(s.healthConnectStatus)
+            if (shownHealthRevision != s.healthRevision) {
+                shownHealthRevision = s.healthRevision
+                if (healthView.visibility == View.VISIBLE) healthView.reload()
+            }
+            val steps = f?.steps ?: h?.steps
+            val kcal = f?.calories ?: h?.activeCalories?.toInt()
+            val meters = f?.distanceMeters ?: h?.distanceMeters?.toInt()
+            val bpm = f?.heartRate?.takeIf { it > 0 } ?: h?.averageHeartRate?.toInt()
+            tvFitnessStats.text = listOfNotNull(
+                "Steps: ${steps ?: "--"}  ·  Kcal: ${kcal ?: "--"}",
+                "Distance: ${meters ?: "--"} m  ·  BPM: ${bpm ?: "--"}",
+                h?.spo2Average?.let { "SpO₂: ${it.toInt()}%" },
+                h?.sleepMinutes?.let { "Sleep: ${it / 60} h ${it % 60} min" },
+                s.healthSyncStatus,
+            ).joinToString("\n")
         }
 
         s?.lastMedia?.let { m ->
@@ -1834,7 +1988,7 @@ class MainActivity : AppCompatActivity(), Band9CompanionService.UiObserver {
             row.findViewById<TextView>(R.id.tvAlarmTime).text =
                 String.format(Locale.US, "%02d:%02d", a.hour, a.minute)
             row.findViewById<TextView>(R.id.tvAlarmSubtitle).text =
-                if (a.label.isNotBlank()) "$modeText · ${a.label}" else modeText
+                listOfNotNull(modeText, "Smart wake".takeIf { a.smart == XiaomiProto.ALARM_SMART }, a.label.ifBlank { null }).joinToString(" · ")
             val sw = row.findViewById<MaterialSwitch>(R.id.swAlarmEnabled)
             sw.isChecked = a.enabled
             sw.setOnCheckedChangeListener { _, checked ->
@@ -1875,7 +2029,7 @@ class MainActivity : AppCompatActivity(), Band9CompanionService.UiObserver {
             swBandDndSync.isChecked = effectiveDndSync
             swBandNotifyOnlyWear.isChecked = effectiveOnlyWear
             s?.cameraRemoteEnabled?.let { swBandCameraRemote.isChecked = it }
-            s?.stressConfig?.let { swBandStress.isChecked = it.enabled }
+            swBandStress.isChecked = s?.stressConfig?.enabled == true
             s?.standingReminderConfig?.let { swBandStanding.isChecked = it.enabled }
         } finally {
             hydratingBandSwitches = false

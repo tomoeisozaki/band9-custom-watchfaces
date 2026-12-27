@@ -164,7 +164,7 @@ class ProtocolUnitTest {
         assertEquals(XiaomiProto.SYS_SET_SYSTEM_TIME, top.first { it.number == 2 }.varint.toInt())
         val sysTime = XiaomiProto.parseFields(XiaomiProto.parseFields(top.first { it.number == 4 }.bytes!!).first { it.number == 4 }.bytes!!)
         val tzFields = XiaomiProto.parseFields(sysTime.first { it.number == 3 }.bytes!!)
-        assertEquals(-12, tzFields.first { it.number == 1 }.varint.toInt())
+        assertEquals("ZigZag(-12)", 23, tzFields.first { it.number == 1 }.varint.toInt())
 
         // 2. Fitness basic data decode
         val fitResp = XiaomiProto.Writer()

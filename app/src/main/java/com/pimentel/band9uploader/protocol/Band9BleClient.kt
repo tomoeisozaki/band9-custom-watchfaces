@@ -21,6 +21,9 @@ import android.os.Looper
 import android.os.ParcelUuid
 import android.util.Log
 import com.pimentel.band9uploader.features.MediaBridge
+import com.pimentel.band9uploader.health.ActivitySync
+import com.pimentel.band9uploader.health.HealthRepository
+import com.pimentel.band9uploader.health.XiaomiActivityFileId
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.util.ArrayDeque
@@ -55,6 +58,10 @@ class Band9BleClient(
         fun onBatteryUpdated(percent: Int, chargeStatus: Int)
         fun onDeviceInfoUpdated(firmware: String, model: String, serial: String)
         fun onFitnessUpdated(data: XiaomiProto.BasicFitnessData)
+        fun onHealthSyncProgress(done: Int, total: Int)
+        fun onHealthSyncFinished(result: ActivitySync.Result)
+        fun onWorkoutOpened(sport: Int)
+        fun onWorkoutStatus(sport: Int, status: Int)
         fun onAlarmsUpdated(alarms: List<XiaomiProto.BandAlarm>, maxAlarms: Int)
         fun onDisplayItemsUpdated(items: List<XiaomiProto.BandAppItem>)
         fun onWristScreenUpdated(config: XiaomiProto.WristScreenConfig)
@@ -642,9 +649,17 @@ class Band9BleClient(
         sendEncryptedProto(XiaomiProto.buildGetAlarms())
     }
 
-    fun addAlarm(hour: Int, minute: Int, mode: Int, weekDays: Int, enabled: Boolean, label: String) =
+    fun replyWorkoutOpen(a: Int, b: Int, c: Int) = sendIfReady(null) {
+        sendEncryptedProto(XiaomiProto.buildWorkoutOpenReply(a, b, c))
+    }
+
+    fun sendWorkoutLocation(l: android.location.Location) = sendIfReady(null) {
+        sendEncryptedProto(XiaomiProto.buildWorkoutLocation(l.time / 1000, l.longitude, l.latitude, l.altitude, l.speed, l.bearing))
+    }
+
+    fun addAlarm(hour: Int, minute: Int, mode: Int, weekDays: Int, enabled: Boolean, label: String, smart: Boolean = false) =
         sendIfReady("Adding alarm %02d:%02d...".format(hour, minute)) {
-            sendEncryptedProto(XiaomiProto.buildAddAlarm(hour, minute, mode, weekDays, enabled, label))
+            sendEncryptedProto(XiaomiProto.buildAddAlarm(hour, minute, mode, weekDays, enabled, label, smart))
             bleHandler.postDelayed({ if (isAuthenticated) sendEncryptedProto(XiaomiProto.buildGetAlarms()) }, 500L)
         }
 
@@ -662,6 +677,38 @@ class Band9BleClient(
     fun requestBasicFitness() = sendIfReady("Syncing steps/calories/BPM...") {
         sendEncryptedProto(XiaomiProto.buildGetBasicFitnessData())
     }
+
+    /** Downloads recorded heart rate, SpO2, stress, sleep, step and workout files. */
+    fun syncHealthHistory() = sendIfReady(null) {
+        if (healthSync.start()) log("Health sync: asking the band for recorded files...")
+    }
+
+    private val healthRepository by lazy { HealthRepository(context) }
+    private val healthTimerRunnable: Runnable = Runnable { healthSync.onTimer() }
+    private val healthSync: ActivitySync = ActivitySync(object : ActivitySync.Io {
+        override fun requestTodayList() = sendEncryptedProto(XiaomiProto.buildActivityListToday())
+        override fun requestPastList() = sendEncryptedProto(XiaomiProto.buildActivityListPast())
+        override fun requestFile(id: XiaomiActivityFileId) =
+            sendEncryptedProto(XiaomiProto.buildActivityFileRequest(id.toBytes()))
+
+        override fun setTimer(delayMs: Long?) {
+            bleHandler.removeCallbacks(healthTimerRunnable)
+            if (delayMs != null) bleHandler.postDelayed(healthTimerRunnable, delayMs)
+        }
+
+        override fun shouldSkip(id: XiaomiActivityFileId, past: Boolean) = healthRepository.shouldSkip(id, past)
+        override fun store(id: XiaomiActivityFileId, data: ByteArray) = healthRepository.store(id, data)
+        override fun onProgress(done: Int, total: Int) {
+            mainHandler.post { listener.onHealthSyncProgress(done, total) }
+        }
+
+        override fun onFinished(result: ActivitySync.Result) {
+            log("Health sync: ${result.stored} stored, ${result.skipped} already stored, ${result.failed.size} failed (of ${result.listed} files).")
+            mainHandler.post { listener.onHealthSyncFinished(result) }
+        }
+
+        override fun log(message: String) = this@Band9BleClient.log(message)
+    })
 
     fun requestBandSettings() = sendIfReady(null) {
         sendEncryptedProto(XiaomiProto.buildGetDisplayItems())
@@ -846,6 +893,7 @@ class Band9BleClient(
                 log("An upload is already in progress.")
                 return@post
             }
+            healthSync.cancel()
             pendingUploadId = faceId
             pendingUploadDataType = XiaomiProto.MASS_DATA_TYPE_WATCHFACE
             pendingUploadBytes = binBytes
@@ -900,6 +948,7 @@ class Band9BleClient(
         cancelPendingReconnect()
         cancelPhaseWatchdog()
         cancelUploadWatchdog()
+        healthSync.cancel()
         bleHandler.removeCallbacks(writeTimeoutRunnable)
         bleHandler.removeCallbacks(writeRetryRunnable)
         bleHandler.removeCallbacks(balancedPriorityRunnable)
@@ -1094,6 +1143,7 @@ class Band9BleClient(
                 }
                 setState(State.AUTHENTICATING, "V2 session...")
                 armPhaseWatchdog("SESSION_CONFIG")
+                phoneNonce = null
                 log("RX notifications on. Sending SESSION_CONFIG...")
                 enqueueBleFrame(XiaomiPacketV2.encodeSessionStartRequest(seq = 0))
             }
@@ -1178,6 +1228,12 @@ class Band9BleClient(
                             continue
                         }
                         handleProtobufCommand(plain)
+                    } else if (pkt.channel == XiaomiPacketV2.CHANNEL_ACTIVITY && healthSync.isRunning) {
+                        try {
+                            healthSync.onChunk(pkt.decryptedPayload(sessionKeys))
+                        } catch (e: Exception) {
+                            log("Decrypt error seq=${pkt.seq}: ${e.message}")
+                        }
                     }
                 }
             }
@@ -1185,6 +1241,9 @@ class Band9BleClient(
     }
 
     private fun startAuthHandshake() {
+        // After a radio drop the band can answer SESSION_CONFIG twice. A second nonce would make the
+        // reply to the first one look like a wrong Auth Key, which stops reconnecting for good.
+        if (phoneNonce != null) return
         val nonce = XiaomiCrypto.randomNonce16()
         phoneNonce = nonce
         armPhaseWatchdog("Auth 1/2 (DeviceVerify)")
@@ -1196,14 +1255,25 @@ class Band9BleClient(
         if (System.currentTimeMillis() < probeLoggingUntilMs) {
             log("[PROBE RX] ${XiaomiProto.summarizePacketForProbe(protoBytes)}")
         }
+        if (healthSync.isRunning) {
+            XiaomiProto.parseActivityFileIds(protoBytes)?.let { (past, ids) ->
+                healthSync.onFileIds(past, ids)
+                return
+            }
+        }
         when (val cmd = XiaomiProto.parseWearPacket(protoBytes)) {
             is XiaomiProto.IncomingCommand.DeviceVerify -> {
+                if (sessionKeys != null) return // late duplicate; this session is already verified
                 val key = secretKey ?: return
                 val pNonce = phoneNonce ?: return
                 val keys = XiaomiCrypto.deriveSessionKeys(key, pNonce, cmd.deviceRandom)
                 if (!XiaomiCrypto.verifyWatchHmac(keys, cmd.deviceRandom, pNonce, cmd.deviceSign)) {
-                    log("ERROR: invalid HMAC! Check the Auth Key (32 hex).")
-                    handleDisconnectAndSchedule(BleReconnectPolicy.DisconnectReason.AUTH_REJECTED)
+                    val reason = reconnectPolicy.onKeyMismatch()
+                    log(
+                        if (reason == BleReconnectPolicy.DisconnectReason.AUTH_REJECTED) "ERROR: invalid HMAC! Check the Auth Key (32 hex)."
+                        else "Login reply did not match; trying again..."
+                    )
+                    handleDisconnectAndSchedule(reason)
                     return
                 }
                 sessionKeys = keys
@@ -1252,6 +1322,13 @@ class Band9BleClient(
                 val d = cmd.data
                 log("Health today: ${d.steps} steps · ${d.calories} kcal · ${d.distanceMeters}m · ${d.heartRate} bpm")
                 mainHandler.post { listener.onFitnessUpdated(d) }
+            }
+
+            is XiaomiProto.IncomingCommand.WorkoutOpened -> mainHandler.post { listener.onWorkoutOpened(cmd.sport) }
+
+            is XiaomiProto.IncomingCommand.WorkoutStatus -> {
+                log("Workout on band: sport ${cmd.sport}, status ${cmd.status}")
+                mainHandler.post { listener.onWorkoutStatus(cmd.sport, cmd.status) }
             }
 
             is XiaomiProto.IncomingCommand.AlarmList -> {
@@ -1318,6 +1395,7 @@ class Band9BleClient(
             }
 
             is XiaomiProto.IncomingCommand.StressConfigReply -> {
+                log("Stress monitoring on the band: ${if (cmd.config.enabled) "ON" else "OFF"}")
                 mainHandler.post { listener.onStressConfigUpdated(cmd.config) }
             }
 

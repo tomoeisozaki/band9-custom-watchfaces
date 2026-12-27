@@ -2,6 +2,10 @@
 
 > **English fork.** This `english` branch translates the app interface, log messages, and on-watch text from Portuguese to English. It is a modified version of [pimentelleo/band9-custom-watchfaces](https://github.com/pimentelleo/band9-custom-watchfaces) v2.22.0 (December 2026), under the same GPL-3.0 license. It uses the application id `com.pimentel.band9uploader.en`, so it installs next to the original. The download badges below point to the original Portuguese app.
 
+> **Added in this fork: health history.** A Health tab shows day and week charts for steps, heart rate, SpO₂, stress and sleep, lists workouts (with route and GPX export), can copy everything except stress to Health Connect, and can lend phone GPS to workouts started on the band. Alarms gain a smart-wake option. On firmware 2.3.151 stress must be measured by hand on the band; sleep, workouts and GPS are not yet tested on real data. Health data stays on the phone.
+>
+> The `health/` package and the workout messages in `XiaomiProto.kt` are ported from [Gadgetbridge](https://codeberg.org/Freeyourgadget/Gadgetbridge) (José Rebelo, Yoran Vulker, LLan, Gideon Zenz and others) through [Kodō](https://github.com/kidneyweakx/Kodo) (kidneyweakx), under **AGPL-3.0-or-later** ([LICENSE-AGPL-3.0](LICENSE-AGPL-3.0)). The rest stays GPL-3.0 ([LICENSE](LICENSE)); section 13 of both licenses allows the combination.
+
 A lightweight, open-source Android companion & on-device **Watchface Studio** for the **Xiaomi Smart Band 9 Active** (`M2435B1` / N69), built for **minimal phone battery drain** with a strictly event-driven BLE V2 engine and a 100% clean-room open-source **ARMv8-M Watchface Engine v4** (`firmware_engine/`).
 
 > **Unofficial community project, not affiliated with Xiaomi.** Use at your own risk.
@@ -70,10 +74,10 @@ Every watchface below is compiled on-device with our open-source **ARMv8-M Engin
 
 ## Why it saves phone battery
 - **Hardware-managed BLE reconnect (`autoConnect = true` + Android Companion Device Manager):** when the band goes out of range, Android's Bluetooth controller chip handles presence & reconnection without waking the CPU out of Doze.
-- **Zero WakeLocks, zero continuous BLE scans, zero polling loops.**
+- **Zero WakeLocks, zero continuous BLE scans, no polling beyond the hourly health sync.**
 - **100% event-driven bridges:** notifications (`NotificationListenerService`), calls, media (`MediaSessionManager`), DND sync, and calendar observer only activate while BLE is connected.
-- **Zero GPS:** weather uses [Open-Meteo](https://open-meteo.com/) with a saved city or opt-in coarse Wi-Fi/cell location (`ACCESS_COARSE_LOCATION` only — never GPS or background location).
-- **On-demand health sync:** steps, calories, distance, and heart rate are fetched only on connect or when you tap **Atualizar**.
+- **No GPS by default:** it is used only during band workouts if you turn on **Use phone GPS for band workouts**. Weather uses [Open-Meteo](https://open-meteo.com/) with a saved city or opt-in coarse Wi-Fi/cell location (`ACCESS_COARSE_LOCATION` only — never GPS or background location).
+- **Light health sync:** recorded history is fetched shortly after connecting, once an hour while connected, and when you tap **Update**. No wake locks; it waits while the phone sleeps.
 
 ---
 

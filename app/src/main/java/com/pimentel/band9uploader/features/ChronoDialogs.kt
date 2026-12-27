@@ -10,6 +10,7 @@ import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.CompoundButton
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
@@ -231,7 +232,7 @@ object ChronoDialogs {
         context: Context,
         hour: Int,
         minute: Int,
-        onSave: (mode: Int, weekDays: Int, label: String) -> Unit,
+        onSave: (mode: Int, weekDays: Int, label: String, smart: Boolean) -> Unit,
     ) {
         val view = LayoutInflater.from(context).inflate(R.layout.dialog_add_alarm, null)
         val tvTime = view.findViewById<TextView>(R.id.tvAlarmDialogTime)
@@ -254,7 +255,7 @@ object ChronoDialogs {
                 R.id.chipAlarmWeekdays -> 4 to 0x1F
                 else -> 0 to 0
             }
-            onSave(mode, weekDays, etLabel.text?.toString()?.trim().orEmpty())
+            onSave(mode, weekDays, etLabel.text?.toString()?.trim().orEmpty(), view.findViewById<CompoundButton>(R.id.swAlarmSmart).isChecked)
             dialog.dismiss()
         }
         dialog.show()

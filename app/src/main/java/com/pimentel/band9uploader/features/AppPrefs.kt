@@ -26,6 +26,19 @@ class AppPrefs(context: Context) {
         get() = sp.getBoolean("want_connected", mac.isNotBlank() && authKey.isNotBlank())
         set(v) = sp.edit().putBoolean("want_connected", v).apply()
 
+    var workoutGpsEnabled: Boolean
+        get() = sp.getBoolean("workout_gps_enabled", false)
+        set(v) = sp.edit().putBoolean("workout_gps_enabled", v).apply()
+
+    var healthConnectEnabled: Boolean
+        get() = sp.getBoolean("health_connect_enabled", false)
+        set(v) = sp.edit().putBoolean("health_connect_enabled", v).apply()
+
+    /** Epoch day of the last successful Health Connect export; 0 = never. */
+    var healthConnectExportedDay: Long
+        get() = sp.getLong("health_connect_exported_day", 0L)
+        set(v) = sp.edit().putLong("health_connect_exported_day", v).apply()
+
     /** Diagnostic telemetry persisted across process kills to audit real background stability. */
     var lastConnectedAtMs: Long
         get() = sp.getLong("diag_last_connected_ms", 0L)

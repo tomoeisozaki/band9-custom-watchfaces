@@ -97,6 +97,8 @@
         app:tabIndicatorFullWidth="false"
         app:tabIndicatorHeight="3dp"
         app:tabInlineLabel="false"
+        app:tabPaddingEnd="2dp"
+        app:tabPaddingStart="2dp"
         app:tabSelectedTextColor="@color/brand_mint"
         app:tabTextColor="@color/text_muted" />
 
@@ -443,6 +445,12 @@
             <!-- ============================================================ -->
             <!-- TAB 1: RECURSOS (Notificações, Música, Clima, Agenda, Alarmes) -->
             <!-- ============================================================ -->
+            <com.pimentel.band9uploader.health.HealthView
+                android:id="@+id/tabHealth"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone" />
+
             <LinearLayout
                 android:id="@+id/tabFeatures"
                 android:layout_width="match_parent"
