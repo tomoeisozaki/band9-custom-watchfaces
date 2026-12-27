@@ -1,6 +1,6 @@
 # Band 9 Companion (`band9-custom-watchfaces`)
 
-> **English fork.** This `english` branch translates the app interface, log messages, and on-watch text from Portuguese to English. It is a modified version of [pimentelleo/band9-custom-watchfaces](https://github.com/pimentelleo/band9-custom-watchfaces) v2.22.0 (December 2026), under the same GPL-3.0 license. It uses the application id `com.pimentel.band9uploader.en`, so it installs next to the original. The download badges below point to the original Portuguese app.
+> **English fork.** This fork translates the app interface, log messages, and on-watch text from Portuguese to English. It is a modified version of [pimentelleo/band9-custom-watchfaces](https://github.com/pimentelleo/band9-custom-watchfaces) v2.22.0 (December 2026), under GPL-3.0, with AGPL-3.0 parts listed below. It uses the application id `com.pimentel.band9uploader.en`, so it installs next to the original. **[Download the English APK](https://github.com/tomoeisozaki/band9-custom-watchfaces/releases/latest).** The download badges below point to the original Portuguese app.
 
 > **Added in this fork: health history.** A Health tab shows day and week charts for steps, heart rate, SpO₂, stress and sleep, lists workouts (with route and GPX export), can copy everything except stress to Health Connect, and can lend phone GPS to workouts started on the band. Alarms gain a smart-wake option. On firmware 2.3.151 stress must be measured by hand on the band; sleep, workouts and GPS are not yet tested on real data. Health data stays on the phone.
 >

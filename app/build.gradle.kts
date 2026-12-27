@@ -10,8 +10,8 @@ android {
         applicationId = "com.pimentel.band9uploader.en"
         minSdk = 33
         targetSdk = 36
-        versionCode = 73
-        versionName = "2.22.0-en"
+        versionCode = 74
+        versionName = "2.23.0-en"
     }
 
     // Required by IzzyOnDroid / F-Droid for clean, reproducible APKs without Google's encrypted dependency block
