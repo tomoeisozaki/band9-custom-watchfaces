@@ -65,16 +65,16 @@ class OnboardingActivity : AppCompatActivity(), Band9CompanionService.UiObserver
 
     private var step = 0
     private val titles = listOf(
-        "Permissões essenciais",
-        "Conectar Band 9 Active",
-        "Notificações, Música & Chamadas",
-        "Clima & Tudo pronto",
+        "Essential permissions",
+        "Connect Band 9 Active",
+        "Notifications, Music & Calls",
+        "Weather & All set",
     )
     private val subtitles = listOf(
-        "Veja exatamente o que está liberado antes de conectar.",
-        "Selecione sua pulseira, cole a Auth Key e valide a conexão.",
-        "Escolha quais apps avisar no pulso e libere o controle de mídia.",
-        "Clima sem GPS via Open-Meteo e resumo da configuração.",
+        "See exactly what is allowed before connecting.",
+        "Select your band, paste the Auth Key, and check the connection.",
+        "Choose which apps notify your wrist and allow media control.",
+        "GPS-free weather via Open-Meteo and a setup summary.",
     )
 
     // Header / Footer
@@ -152,14 +152,14 @@ class OnboardingActivity : AppCompatActivity(), Band9CompanionService.UiObserver
             if (permanentlyDenied) {
                 ChronoDialogs.showMessage(
                     context = this,
-                    title = "Permissão bloqueada pelo Android",
-                    message = "Como essa permissão foi recusada antes, o Android não mostra o popup novamente. Deseja abrir as Configurações do app para liberá-la?",
-                    positiveLabel = "Abrir Configurações",
+                    title = "Permission blocked by Android",
+                    message = "This permission was denied before, so Android will not show the popup again. Open the app's Settings to allow it?",
+                    positiveLabel = "Open Settings",
                     onPositive = { openAppSettings() },
-                    negativeLabel = "Agora não",
+                    negativeLabel = "Not now",
                 )
             } else {
-                toast("Alguma permissão ficou pendente — toque novamente se quiser liberar.")
+                toast("Some permissions are still pending — tap again if you want to allow them.")
             }
         }
     }
@@ -307,7 +307,7 @@ class OnboardingActivity : AppCompatActivity(), Band9CompanionService.UiObserver
         // Step 1 — Band & Auth
         btnObCompanion.setOnClickListener {
             if (!hasBlePerms()) {
-                toast("Libere as permissões Bluetooth no Passo 1 primeiro.")
+                toast("Allow the Bluetooth permissions in Step 1 first.")
                 showStep(0)
                 return@setOnClickListener
             }
@@ -316,7 +316,7 @@ class OnboardingActivity : AppCompatActivity(), Band9CompanionService.UiObserver
 
         btnObScan.setOnClickListener {
             if (!hasBlePerms()) {
-                toast("Libere as permissões Bluetooth no Passo 1 primeiro.")
+                toast("Allow the Bluetooth permissions in Step 1 first.")
                 showStep(0)
                 return@setOnClickListener
             }
@@ -342,14 +342,14 @@ class OnboardingActivity : AppCompatActivity(), Band9CompanionService.UiObserver
             val cm = getSystemService(ClipboardManager::class.java)
             val pasted = cm?.primaryClip?.getItemAt(0)?.coerceToText(this)?.toString()?.trim().orEmpty()
             if (pasted.isBlank()) {
-                toast("Área de transferência vazia.")
+                toast("Clipboard is empty.")
             } else {
                 etObAuthKey.setText(pasted)
                 if (isValidAuthKey(pasted)) {
                     prefs.authKey = pasted
-                    toast("Auth Key colada e validada ✓")
+                    toast("Auth Key pasted and valid ✓")
                 } else {
-                    toast("Texto colado não parece uma Auth Key de 32 hex.")
+                    toast("The pasted text does not look like a 32-hex Auth Key.")
                 }
                 refreshAllIndicators()
             }
@@ -363,17 +363,17 @@ class OnboardingActivity : AppCompatActivity(), Band9CompanionService.UiObserver
             val mac = etObMac.text?.toString()?.trim()?.uppercase(Locale.ROOT).orEmpty()
             val key = etObAuthKey.text?.toString()?.trim().orEmpty()
             if (!BluetoothAdapter.checkBluetoothAddress(mac)) {
-                toast("Escolha a Band 9 Active primeiro.")
+                toast("Choose the Band 9 Active first.")
                 return@setOnClickListener
             }
             if (!isValidAuthKey(key)) {
-                toast("Informe uma Auth Key válida (32 hex).")
+                toast("Enter a valid Auth Key (32 hex).")
                 return@setOnClickListener
             }
             prefs.mac = mac
             prefs.authKey = key
             prefs.backgroundServiceEnabled = true
-            tvObTestResult.text = "Conectando e autenticando na Band 9 Active..."
+            tvObTestResult.text = "Connecting to the Band 9 Active and authenticating..."
             service?.startForegroundAndConnect(mac, key)
         }
 
@@ -397,7 +397,7 @@ class OnboardingActivity : AppCompatActivity(), Band9CompanionService.UiObserver
             if (missing.isNotEmpty()) {
                 permLauncher.launch(missing.toTypedArray())
             } else {
-                toast("Permissões de chamadas já concedidas ✓")
+                toast("Call permissions already granted ✓")
             }
         }
 
@@ -407,13 +407,13 @@ class OnboardingActivity : AppCompatActivity(), Band9CompanionService.UiObserver
 
     private fun showStep(index: Int) {
         step = index.coerceIn(0, stepContainers.lastIndex)
-        tvObStep.text = "PASSO ${step + 1} DE ${stepContainers.size}"
+        tvObStep.text = "STEP ${step + 1} OF ${stepContainers.size}"
         tvObTitle.text = titles[step]
         tvObSubtitle.text = subtitles[step]
         obProgress.progress = step + 1
         stepContainers.forEachIndexed { idx, v -> v.visibility = if (idx == step) View.VISIBLE else View.GONE }
         btnObBack.visibility = if (step == 0) View.INVISIBLE else View.VISIBLE
-        btnObNext.text = if (step == stepContainers.lastIndex) "Abrir painel" else "Continuar"
+        btnObNext.text = if (step == stepContainers.lastIndex) "Open dashboard" else "Continue"
         refreshAllIndicators()
     }
 
@@ -461,29 +461,29 @@ class OnboardingActivity : AppCompatActivity(), Band9CompanionService.UiObserver
         val btRadioOk = isBluetoothEnabled()
         val notifPermOk = hasPerm(Manifest.permission.POST_NOTIFICATIONS)
 
-        setBadge(badgePermBt, if (btPermOk) "✓ Concedida" else "Pendente", if (btPermOk) BadgeKind.OK else BadgeKind.PENDING)
-        setBadge(badgeBtRadio, if (btRadioOk) "✓ Ligado" else "Desligado", if (btRadioOk) BadgeKind.OK else BadgeKind.PENDING)
-        setBadge(badgePermNotif, if (notifPermOk) "✓ Concedida" else "Pendente", if (notifPermOk) BadgeKind.OK else BadgeKind.PENDING)
+        setBadge(badgePermBt, if (btPermOk) "✓ Granted" else "Pending", if (btPermOk) BadgeKind.OK else BadgeKind.PENDING)
+        setBadge(badgeBtRadio, if (btRadioOk) "✓ On" else "Off", if (btRadioOk) BadgeKind.OK else BadgeKind.PENDING)
+        setBadge(badgePermNotif, if (notifPermOk) "✓ Granted" else "Pending", if (notifPermOk) BadgeKind.OK else BadgeKind.PENDING)
 
         when {
             !btPermOk && !notifPermOk -> {
-                btnObRequestMissingPerms.text = "Conceder Bluetooth e Notificações"
+                btnObRequestMissingPerms.text = "Grant Bluetooth and Notifications"
                 btnObRequestMissingPerms.isEnabled = true
             }
             !btPermOk -> {
-                btnObRequestMissingPerms.text = "Conceder permissão Bluetooth"
+                btnObRequestMissingPerms.text = "Grant Bluetooth permission"
                 btnObRequestMissingPerms.isEnabled = true
             }
             !notifPermOk -> {
-                btnObRequestMissingPerms.text = "Conceder permissão de Notificações"
+                btnObRequestMissingPerms.text = "Grant Notifications permission"
                 btnObRequestMissingPerms.isEnabled = true
             }
             !btRadioOk -> {
-                btnObRequestMissingPerms.text = "Ativar Bluetooth agora"
+                btnObRequestMissingPerms.text = "Turn on Bluetooth now"
                 btnObRequestMissingPerms.isEnabled = true
             }
             else -> {
-                btnObRequestMissingPerms.text = "✓ Todas as permissões liberadas — avançar"
+                btnObRequestMissingPerms.text = "✓ All permissions granted — next"
                 btnObRequestMissingPerms.isEnabled = true
             }
         }
@@ -500,39 +500,39 @@ class OnboardingActivity : AppCompatActivity(), Band9CompanionService.UiObserver
             badgeObDevice,
             when {
                 hasAssoc && macOk -> "✓ Companion"
-                macOk -> "✓ Selecionada"
-                else -> "Pendente"
+                macOk -> "✓ Selected"
+                else -> "Pending"
             },
             if (macOk) BadgeKind.OK else BadgeKind.PENDING,
         )
-        btnObCompanion.text = if (hasAssoc) "✓ Companion Watch associado (Android 16)" else "Associar Companion Watch (Android 16)"
+        btnObCompanion.text = if (hasAssoc) "✓ Companion Watch associated (Android 16)" else "Associate Companion Watch (Android 16)"
 
-        setBadge(badgeObKey, if (keyOk) "✓ Válida" else "Pendente", if (keyOk) BadgeKind.OK else BadgeKind.PENDING)
+        setBadge(badgeObKey, if (keyOk) "✓ Valid" else "Pending", if (keyOk) BadgeKind.OK else BadgeKind.PENDING)
         btnObTestConnect.isEnabled = macOk && keyOk
 
         val s = service
         if (s != null) {
             when (s.connectionState) {
                 Band9BleClient.State.READY -> {
-                    val bat = if (s.batteryPercent >= 0) " · Bateria ${s.batteryPercent}%" else ""
+                    val bat = if (s.batteryPercent >= 0) " · Battery ${s.batteryPercent}%" else ""
                     val fw = if (s.firmwareVersion.isNotBlank()) " · FW ${s.firmwareVersion}" else ""
-                    tvObTestResult.text = "✓ Conectada e autenticada!$bat$fw"
+                    tvObTestResult.text = "✓ Connected and authenticated!$bat$fw"
                     tvObTestResult.setTextColor(0xFF4ADE80.toInt())
                     cardObTest.strokeColor = 0xFF2D6A44.toInt()
                 }
                 Band9BleClient.State.CONNECTING -> {
-                    tvObTestResult.text = "Conectando na Band 9 Active..."
+                    tvObTestResult.text = "Connecting to the Band 9 Active..."
                     tvObTestResult.setTextColor(0xFFFBBF24.toInt())
                 }
                 Band9BleClient.State.AUTHENTICATING -> {
-                    tvObTestResult.text = "Validando Auth Key com a pulseira..."
+                    tvObTestResult.text = "Checking the Auth Key with the band..."
                     tvObTestResult.setTextColor(0xFFFBBF24.toInt())
                 }
                 else -> {
                     tvObTestResult.text = when {
                         s.stateDetail.isNotBlank() -> s.stateDetail
-                        macOk && keyOk -> "Pronto — toque acima para testar a conexão real."
-                        else -> "Preencha o MAC e a Auth Key para testar a conexão."
+                        macOk && keyOk -> "Ready — tap above to test the real connection."
+                        else -> "Enter the MAC and Auth Key to test the connection."
                     }
                     tvObTestResult.setTextColor(0xFF9AA4AF.toInt())
                     cardObTest.strokeColor = 0xFF272E37.toInt()
@@ -544,42 +544,42 @@ class OnboardingActivity : AppCompatActivity(), Band9CompanionService.UiObserver
         val notifListenerOk = Band9NotificationListener.isEnabled(this)
         setBadge(
             badgeObNotifAccess,
-            if (notifListenerOk) "✓ Ativo" else "Pendente",
+            if (notifListenerOk) "✓ Active" else "Pending",
             if (notifListenerOk) BadgeKind.OK else BadgeKind.PENDING,
         )
-        btnObOpenNotifAccess.text = if (notifListenerOk) "✓ Acesso a Notificações ativo" else "Abrir Acesso a Notificações"
-        btnObPickApps.text = "Escolher aplicativos permitidos (${prefs.allowedPackages.size})"
+        btnObOpenNotifAccess.text = if (notifListenerOk) "✓ Notification access on" else "Open Notification access"
+        btnObPickApps.text = "Choose allowed apps (${prefs.allowedPackages.size})"
 
         val callsOk = callPermissions().all { hasPerm(it) }
         setBadge(
             badgeObCalls,
-            if (callsOk) "✓ Ativo" else "Opcional",
+            if (callsOk) "✓ Active" else "Optional",
             if (callsOk) BadgeKind.OK else BadgeKind.NEUTRAL,
         )
-        btnObCallPerm.text = if (callsOk) "✓ Permissões de Chamadas concedidas" else "Permitir Telefone & Contatos"
+        btnObCallPerm.text = if (callsOk) "✓ Call permissions granted" else "Allow Phone & Contacts"
 
         // --- Step 3: Weather & Final Summary ---
         val weatherOk = prefs.hasWeatherCity()
         setBadge(
             badgeObWeather,
-            if (weatherOk) "✓ ${prefs.weatherCity}" else "Opcional",
+            if (weatherOk) "✓ ${prefs.weatherCity}" else "Optional",
             if (weatherOk) BadgeKind.OK else BadgeKind.NEUTRAL,
         )
         tvObCityStatus.text = when {
             prefs.lastWeatherSummary.isNotBlank() -> "✓ ${prefs.lastWeatherSummary}"
-            weatherOk -> "✓ Cidade salva: ${prefs.weatherCity}"
-            else -> "Defina sua cidade uma vez — o app nunca liga o GPS em 2º plano."
+            weatherOk -> "✓ City saved: ${prefs.weatherCity}"
+            else -> "Set your city once — the app never turns on GPS in the background."
         }
 
         tvObSummary.text = buildString {
-            append("Resumo da configuração:\n")
-            append("${if (btPermOk && notifPermOk) "✓" else "○"} Permissões Bluetooth e Notificações\n")
-            append("${if (macOk) "✓" else "○"} Band 9 Active: ${mac.ifBlank { "não selecionada" }}\n")
-            append("${if (keyOk) "✓" else "○"} Auth Key: ${if (keyOk) "salva com segurança" else "pendente"}\n")
-            append("${if (hasAssoc) "✓" else "○"} Companion Watch (Android 16): ${if (hasAssoc) "ativo" else "modo autoConnect"}\n")
-            append("${if (notifListenerOk) "✓" else "○"} Notificações (${prefs.allowedPackages.size} apps) & Música\n")
-            append("${if (callsOk && prefs.callsEnabled) "✓" else "○"} Chamadas: ${if (callsOk && prefs.callsEnabled) "ativo" else "opcional"}\n")
-            append("${if (weatherOk) "✓" else "○"} Clima: ${if (weatherOk) prefs.weatherCity else "não configurado"}")
+            append("Setup summary:\n")
+            append("${if (btPermOk && notifPermOk) "✓" else "○"} Bluetooth and Notification permissions\n")
+            append("${if (macOk) "✓" else "○"} Band 9 Active: ${mac.ifBlank { "not selected" }}\n")
+            append("${if (keyOk) "✓" else "○"} Auth Key: ${if (keyOk) "stored securely" else "pending"}\n")
+            append("${if (hasAssoc) "✓" else "○"} Companion Watch (Android 16): ${if (hasAssoc) "active" else "autoConnect mode"}\n")
+            append("${if (notifListenerOk) "✓" else "○"} Notifications (${prefs.allowedPackages.size} apps) & Music\n")
+            append("${if (callsOk && prefs.callsEnabled) "✓" else "○"} Calls: ${if (callsOk && prefs.callsEnabled) "on" else "optional"}\n")
+            append("${if (weatherOk) "✓" else "○"} Weather: ${if (weatherOk) prefs.weatherCity else "not set"}")
         }
     }
 
@@ -657,14 +657,14 @@ class OnboardingActivity : AppCompatActivity(), Band9CompanionService.UiObserver
         } catch (_: Exception) {
         }
         refreshAllIndicators()
-        toast("Band associada ao Android Companion ✓")
+        toast("Band associated with Android Companion ✓")
     }
 
     private fun sortedDevices(): List<Band9BleClient.DiscoveredDevice> =
         scannedDevices.values.sortedWith(
             compareByDescending<Band9BleClient.DiscoveredDevice> { it.isXiaomi }
-                .thenByDescending { it.sourceTag == "Conectado agora" }
-                .thenByDescending { it.sourceTag == "Pareado no Android" }
+                .thenByDescending { it.sourceTag == "Connected now" }
+                .thenByDescending { it.sourceTag == "Paired in Android" }
                 .thenByDescending { it.rssi }
         )
 
@@ -694,7 +694,7 @@ class OnboardingActivity : AppCompatActivity(), Band9CompanionService.UiObserver
     private fun searchWeatherCity() {
         val query = etObCity.text?.toString()?.trim().orEmpty()
         if (query.length < 2) {
-            toast("Digite o nome da cidade.")
+            toast("Enter the city name.")
             return
         }
         btnObSearchCity.isEnabled = false
@@ -704,7 +704,7 @@ class OnboardingActivity : AppCompatActivity(), Band9CompanionService.UiObserver
                 runOnUiThread {
                     btnObSearchCity.isEnabled = true
                     if (cities.isEmpty()) {
-                        toast("Nenhuma cidade encontrada.")
+                        toast("No city found.")
                         return@runOnUiThread
                     }
                     ChronoDialogs.showCityPicker(this, cities) { c ->
@@ -720,7 +720,7 @@ class OnboardingActivity : AppCompatActivity(), Band9CompanionService.UiObserver
             } catch (e: Exception) {
                 runOnUiThread {
                     btnObSearchCity.isEnabled = true
-                    toast("Erro ao buscar cidade: ${e.message}")
+                    toast("Could not search for city: ${e.message}")
                 }
             }
         }
@@ -766,7 +766,7 @@ class OnboardingActivity : AppCompatActivity(), Band9CompanionService.UiObserver
     override fun onDeviceFound(device: Band9BleClient.DiscoveredDevice) {
         val prev = scannedDevices[device.address]
         scannedDevices[device.address] = if (prev == null) device else device.copy(
-            name = if (!device.name.startsWith("(") && !device.name.startsWith("Dispositivo ")) device.name else prev.name,
+            name = if (!device.name.startsWith("(") && !device.name.startsWith("Device ")) device.name else prev.name,
             isXiaomi = prev.isXiaomi || device.isXiaomi,
         )
         if (devicePickerHandle?.isShowing == true) refreshScanList()

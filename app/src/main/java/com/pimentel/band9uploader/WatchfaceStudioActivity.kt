@@ -305,10 +305,10 @@ class WatchfaceStudioActivity : AppCompatActivity(), Band9CompanionService.UiObs
         if (uri != null && bytes != null) {
             try {
                 contentResolver.openOutputStream(uri)?.use { it.write(bytes) }
-                tvStudioStatus.text = "✓ Watchface exportada (${bytes.size} bytes)!"
-                toast("Arquivo .bin salvo com sucesso ✓")
+                tvStudioStatus.text = "✓ Watchface exported (${bytes.size} bytes)!"
+                toast(".bin file saved ✓")
             } catch (e: Exception) {
-                toast("Erro ao salvar: ${e.message}")
+                toast("Could not save: ${e.message}")
             }
         }
     }
@@ -551,7 +551,7 @@ class WatchfaceStudioActivity : AppCompatActivity(), Band9CompanionService.UiObs
     private fun updateGalleryHeaderCounts() {
         val savedCount = savedWatchfaces.size
         val totalThemes = WatchfaceThemes.ThemeStyle.entries.size
-        tabStudioThemes.text = "Temas (${totalThemes + savedCount})"
+        tabStudioThemes.text = "Themes (${totalThemes + savedCount})"
         for (i in 0 until chipGroupCategories.childCount) {
             val chip = chipGroupCategories.getChildAt(i) as? Chip ?: continue
             when (chip.tag) {
@@ -559,7 +559,7 @@ class WatchfaceStudioActivity : AppCompatActivity(), Band9CompanionService.UiObs
                     chip.text = "${WatchfaceThemes.ThemeCategory.ALL.label} (${totalThemes + savedCount})"
                 }
                 WatchfaceThemes.ThemeCategory.FAVORITES -> {
-                    chip.text = if (savedCount > 0) "★ Salvos ($savedCount)" else "★ Salvos"
+                    chip.text = if (savedCount > 0) "★ Saved ($savedCount)" else "★ Saved"
                 }
             }
         }
@@ -631,16 +631,16 @@ class WatchfaceStudioActivity : AppCompatActivity(), Band9CompanionService.UiObs
         val isAnalog = theme.layoutSpec.analogHands
         swStudioLiveArm.visibility = if ((theme.isCasioChronoStyle || isAnalog) && !hasCustomMedia) View.VISIBLE else View.GONE
         if (isAnalog) {
-            swStudioLiveArm.text = "Ponteiro de segundos ao vivo (desligue p/ 1 Hz Eco)"
+            swStudioLiveArm.text = "Live seconds hand (turn off for 1 Hz Eco)"
             swStudioLiveArm.isChecked = true
         } else {
-            swStudioLiveArm.text = "Cronógrafo 60s + Segundos (desligue p/ 1 Hz + DOM..SÁB)"
+            swStudioLiveArm.text = "60s chronograph + Seconds (turn off for 1 Hz + SUN..SAT)"
         }
         swStudioAnim.visibility = if (theme.animMode != 0 && !hasCustomMedia) View.VISIBLE else View.GONE
         if (theme.animMode != 0) {
             swStudioAnim.text = theme.animLabel.ifBlank {
-                if (theme.animMode == 1) "Animação nativa ARM (piscar olhos + sorriso)"
-                else "Animação nativa ARM (pulo do pet + coração)"
+                if (theme.animMode == 1) "Native ARM animation (blinking eyes + smile)"
+                else "Native ARM animation (pet jump + heart)"
             }
         }
         if (!userEditedTitle) etStudioTitle.setText(theme.defaultTitle)
@@ -680,8 +680,8 @@ class WatchfaceStudioActivity : AppCompatActivity(), Band9CompanionService.UiObs
     }
 
     private fun rebuildPaletteChips(theme: WatchfaceThemes.ThemeStyle) {
-        tvStudioColorsHeading.text = "PALETAS DE ${theme.displayName.uppercase()} (${theme.palettes.size})"
-        tabStudioColors.text = "Estilo"
+        tvStudioColorsHeading.text = "${theme.displayName.uppercase()} PALETTES (${theme.palettes.size})"
+        tabStudioColors.text = "Style"
         chipGroupPresets.removeAllViews()
         theme.palettes.forEach { pal ->
             val chip = Chip(this).apply {
@@ -723,7 +723,7 @@ class WatchfaceStudioActivity : AppCompatActivity(), Band9CompanionService.UiObs
         chipGroupDigitFonts.addView(Chip(this).apply {
             id = View.generateViewId()
             tag = "DEFAULT"
-            text = "Padrão do tema"
+            text = "Theme default"
             isCheckable = true
             setOnClickListener {
                 if (hydratingPhotoControls) return@setOnClickListener
@@ -768,7 +768,7 @@ class WatchfaceStudioActivity : AppCompatActivity(), Band9CompanionService.UiObs
         chipGroupDigitColors.addView(Chip(this).apply {
             id = View.generateViewId()
             tag = "DEFAULT"
-            text = "Padrão"
+            text = "Default"
             isCheckable = true
             setOnClickListener {
                 if (hydratingPhotoControls) return@setOnClickListener
@@ -828,7 +828,7 @@ class WatchfaceStudioActivity : AppCompatActivity(), Band9CompanionService.UiObs
         chipGroupDigitEffect.addView(Chip(this).apply {
             id = View.generateViewId()
             tag = "DEFAULT"
-            text = "Padrão"
+            text = "Default"
             isCheckable = true
             setOnClickListener {
                 if (hydratingPhotoControls) return@setOnClickListener
@@ -870,7 +870,7 @@ class WatchfaceStudioActivity : AppCompatActivity(), Band9CompanionService.UiObs
             btnStudioClearFont.visibility = if (hasCustomTf) View.VISIBLE else View.GONE
             tvStudioCustomFontInfo.visibility = if (hasCustomTf) View.VISIBLE else View.GONE
             if (hasCustomTf) {
-                tvStudioCustomFontInfo.text = "✓ Fonte externa ativa: ${customFontName ?: "fonte.ttf"}"
+                tvStudioCustomFontInfo.text = "✓ External font active: ${customFontName ?: "font.ttf"}"
             }
             for (i in 0 until chipGroupDigitFonts.childCount) {
                 val c = chipGroupDigitFonts.getChildAt(i) as? Chip ?: continue
@@ -894,7 +894,7 @@ class WatchfaceStudioActivity : AppCompatActivity(), Band9CompanionService.UiObs
             btnStudioCustomColor.text = if (activeInk != null && !matchedSwatch) {
                 String.format(Locale.ROOT, "#%06X", activeInk and 0xFFFFFF)
             } else {
-                "# Cor livre"
+                "# Custom color"
             }
 
             val activeEff = digitEffectOverride ?: if (hasCustomMedia) photoLayout.textEffect else null
@@ -908,7 +908,7 @@ class WatchfaceStudioActivity : AppCompatActivity(), Band9CompanionService.UiObs
     }
 
     private fun loadCustomFontFromUri(uri: Uri) {
-        tvStudioStatus.text = "Importando fonte .TTF / .OTF..."
+        tvStudioStatus.text = "Importing .TTF / .OTF font..."
         worker.execute {
             try {
                 val displayName = contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c ->
@@ -916,16 +916,16 @@ class WatchfaceStudioActivity : AppCompatActivity(), Band9CompanionService.UiObs
                 } ?: uri.lastPathSegment?.substringAfterLast('/') ?: "custom_font.ttf"
 
                 val bytes = contentResolver.openInputStream(uri)?.use { it.readBytes() }
-                    ?: error("Não foi possível ler o arquivo de fonte.")
+                    ?: error("Could not read the font file.")
                 if (bytes.size < 128 || bytes.size > 12 * 1024 * 1024) {
-                    error("Arquivo de fonte inválido (${bytes.size} bytes).")
+                    error("Invalid font file (${bytes.size} bytes).")
                 }
                 val ext = if (displayName.lowercase(Locale.ROOT).endsWith(".otf")) ".otf" else ".ttf"
                 val outFile = File(cacheDir, "studio_imported_font$ext")
                 outFile.writeBytes(bytes)
                 val tf = Typeface.createFromFile(outFile)
                 if (tf == Typeface.DEFAULT) {
-                    error("O arquivo selecionado não é uma fonte .TTF ou .OTF válida.")
+                    error("The selected file is not a valid .TTF or .OTF font.")
                 }
                 runOnUiThread {
                     if (isDestroyed) return@runOnUiThread
@@ -935,13 +935,13 @@ class WatchfaceStudioActivity : AppCompatActivity(), Band9CompanionService.UiObs
                     digitStyleOverride = null
                     hydrateTypographyControls()
                     renderLivePreview()
-                    tvStudioStatus.text = "✓ Fonte '$displayName' aplicada nos dígitos!"
-                    toast("Fonte '$displayName' carregada ✓")
+                    tvStudioStatus.text = "✓ Font '$displayName' applied to the digits!"
+                    toast("Font '$displayName' loaded ✓")
                 }
             } catch (e: Exception) {
                 runOnUiThread {
-                    tvStudioStatus.text = "Erro ao importar fonte: ${e.message}"
-                    toast("Erro na fonte: ${e.message}")
+                    tvStudioStatus.text = "Could not import font: ${e.message}"
+                    toast("Font error: ${e.message}")
                 }
             }
         }
@@ -1102,30 +1102,30 @@ class WatchfaceStudioActivity : AppCompatActivity(), Band9CompanionService.UiObs
     }
 
     private fun loadPhotoFromUri(uri: Uri) {
-        tvStudioStatus.text = "Carregando mídia da galeria..."
+        tvStudioStatus.text = "Loading media from the gallery..."
         worker.execute {
             try {
                 val rawBytes = contentResolver.openInputStream(uri)?.use { it.readBytes() }
-                    ?: error("Não foi possível abrir o arquivo selecionado.")
+                    ?: error("Could not open the selected file.")
                 processMediaBytesOnWorker(rawBytes, sourceUri = uri, sourceLabel = null)
             } catch (e: Exception) {
                 runOnUiThread {
-                    tvStudioStatus.text = "Erro ao carregar mídia: ${e.message}"
-                    toast("Erro ao carregar mídia: ${e.message}")
+                    tvStudioStatus.text = "Could not load media: ${e.message}"
+                    toast("Could not load media: ${e.message}")
                 }
             }
         }
     }
 
     private fun loadMediaBytes(rawBytes: ByteArray, label: String) {
-        tvStudioStatus.text = "Processando '$label'..."
+        tvStudioStatus.text = "Processing '$label'..."
         worker.execute {
             try {
                 processMediaBytesOnWorker(rawBytes, sourceUri = null, sourceLabel = label)
             } catch (e: Exception) {
                 runOnUiThread {
-                    tvStudioStatus.text = "Erro ao carregar '$label': ${e.message}"
-                    toast("Erro ao processar mídia: ${e.message}")
+                    tvStudioStatus.text = "Could not load '$label': ${e.message}"
+                    toast("Could not process media: ${e.message}")
                 }
             }
         }
@@ -1174,7 +1174,7 @@ class WatchfaceStudioActivity : AppCompatActivity(), Band9CompanionService.UiObs
                     selectTab(2)
                     renderLivePreview()
                     val titlePrefix = sourceLabel?.take(20)?.takeIf { it.isNotBlank() }?.let { "'$it'" } ?: "GIF"
-                    tvStudioStatus.text = "✓ $titlePrefix carregado (${gif.sourceFrameCount} quadros → ${rendered.size}q na Band 9)"
+                    tvStudioStatus.text = "✓ $titlePrefix loaded (${gif.sourceFrameCount} frames → ${rendered.size}f on Band 9)"
                 }
                 return
             }
@@ -1223,7 +1223,7 @@ class WatchfaceStudioActivity : AppCompatActivity(), Band9CompanionService.UiObs
             hydrateTypographyControls()
             selectTab(2)
             renderLivePreview()
-            tvStudioStatus.text = "✓ Imagem carregada. Ajuste posições, zoom, cor do fundo e fontes."
+            tvStudioStatus.text = "✓ Image loaded. Adjust positions, zoom, background color, and fonts."
         }
     }
 
@@ -1275,16 +1275,16 @@ class WatchfaceStudioActivity : AppCompatActivity(), Band9CompanionService.UiObs
             hideSteps = !photoLayout.showSteps,
         )
         val maxSafe = currentMaxSafeGifFrames()
-        tvGifSpeedVal.text = String.format(Locale.forLanguageTag("pt-BR"), "%d ms (%.1f fps)", gifPeriodMs, fps)
-        tvGifEstimate.text = String.format(Locale.forLanguageTag("pt-BR"), "%dq · %.1f fps · ~%d KB", frames, fps, estKb)
+        tvGifSpeedVal.text = String.format(Locale.forLanguageTag("en-US"), "%d ms (%.1f fps)", gifPeriodMs, fps)
+        tvGifEstimate.text = String.format(Locale.forLanguageTag("en-US"), "%df · %.1f fps · ~%d KB", frames, fps, estKb)
         val gif = decodedGif
         if (gif != null) {
             val hint = if (maxSafe < 12 && photoLayout.fitMode == PhotoLayoutConfig.FitMode.FILL) {
-                "use Palco 12q ou Inteiro para até 12q"
+                "use Stage 12f or Fit for up to 12f"
             } else {
-                "pausa automática com tela apagada"
+                "pauses automatically when the screen is off"
             }
-            tvGifSourceInfo.text = "Área ${vp.width}×${vp.height} · máx. seguro ${maxSafe}q (≤535 KB) · $hint"
+            tvGifSourceInfo.text = "Area ${vp.width}×${vp.height} · safe max ${maxSafe}f (≤535 KB) · $hint"
         }
     }
 
@@ -1295,14 +1295,14 @@ class WatchfaceStudioActivity : AppCompatActivity(), Band9CompanionService.UiObs
         cardStudioBehavior.visibility = if (isMedia) View.GONE else View.VISIBLE
         cardStudioText.visibility = if (isMedia) View.GONE else View.VISIBLE
         tvPhotoEditorHeading.text = if (isGifActive) {
-            "EDITOR DE GIF · POSIÇÕES (172×320)"
+            "GIF EDITOR · POSITIONS (172×320)"
         } else {
-            "EDITOR DE FOTO · POSIÇÕES (172×320)"
+            "PHOTO EDITOR · POSITIONS (172×320)"
         }
         tabStudioAdjust.text = when {
             isGifActive -> "GIF & Pos."
-            isMedia -> "Foto & Pos."
-            else -> "Ajustes"
+            isMedia -> "Photo & Pos."
+            else -> "Adjust"
         }
     }
 
@@ -1359,7 +1359,7 @@ class WatchfaceStudioActivity : AppCompatActivity(), Band9CompanionService.UiObs
         }
 
         sliderPhotoZoom.addOnChangeListener { _, v, fromUser ->
-            tvPhotoZoomVal.text = String.format(Locale.forLanguageTag("pt-BR"), "%.1f×", v)
+            tvPhotoZoomVal.text = String.format(Locale.forLanguageTag("en-US"), "%.1f×", v)
             if (!hydratingPhotoControls && fromUser) {
                 photoLayout = photoLayout.copy(mediaZoom = v)
                 scheduleMediaCropPreview()
@@ -1428,7 +1428,7 @@ class WatchfaceStudioActivity : AppCompatActivity(), Band9CompanionService.UiObs
                     if (hydratingPhotoControls) return@setOnClickListener
                     if (bm == PhotoLayoutConfig.BackdropMode.CUSTOM) {
                         val initial = photoLayout.customBackdropArgb ?: 0xFF000000.toInt()
-                        ChronoDialogs.showColorPicker(this@WatchfaceStudioActivity, initial, title = "Cor do fundo") { picked ->
+                        ChronoDialogs.showColorPicker(this@WatchfaceStudioActivity, initial, title = "Background color") { picked ->
                             photoLayout = photoLayout.copy(backdropMode = bm, customBackdropArgb = picked)
                             refitCustomMedia()
                             hydratePhotoEditorControls()
@@ -1450,7 +1450,7 @@ class WatchfaceStudioActivity : AppCompatActivity(), Band9CompanionService.UiObs
             updateGifReadout()
             if (!hydratingPhotoControls && fromUser && isGifActive) {
                 lastPack = lastPack?.copy(gifPeriodMs = gifPeriodMs)
-                tvStudioPowerBadge.text = "🎞 ${customGifFrames.size}q · $gifPeriodMs ms"
+                tvStudioPowerBadge.text = "🎞 ${customGifFrames.size}f · $gifPeriodMs ms"
                 startAnimPreviewIfActive()
             }
         }
@@ -1768,7 +1768,7 @@ class WatchfaceStudioActivity : AppCompatActivity(), Band9CompanionService.UiObs
 
         // Photo/GIF Weather position mode chips: Auto (near clock) vs Manual (X / Y sliders)
         chipGroupPhotoWeatherPosMode.removeAllViews()
-        listOf(true to "Auto (perto da hora)", false to "Manual (X / Y)").forEach { (isAuto, lbl) ->
+        listOf(true to "Auto (near the time)", false to "Manual (X / Y)").forEach { (isAuto, lbl) ->
             chipGroupPhotoWeatherPosMode.addView(Chip(this).apply {
                 id = View.generateViewId()
                 tag = isAuto
@@ -1873,7 +1873,7 @@ class WatchfaceStudioActivity : AppCompatActivity(), Band9CompanionService.UiObs
             }
             val zVal = (kotlin.math.round(pl.resolvedZoom() * 10f) / 10f).coerceIn(0.5f, 2.5f)
             sliderPhotoZoom.value = zVal
-            tvPhotoZoomVal.text = String.format(Locale.forLanguageTag("pt-BR"), "%.1f×", zVal)
+            tvPhotoZoomVal.text = String.format(Locale.forLanguageTag("en-US"), "%.1f×", zVal)
             setSliderRangeAndValue(sliderPhotoPanX, -100, 100, pl.resolvedPanX())
             tvPhotoPanXVal.text = "${sliderPhotoPanX.value.toInt()}%"
             setSliderRangeAndValue(sliderPhotoPanY, -100, 100, pl.resolvedPanY())
@@ -2002,14 +2002,14 @@ class WatchfaceStudioActivity : AppCompatActivity(), Band9CompanionService.UiObs
         btnStudioExport.isEnabled = !uploading
         btnStudioBuildAndSend.isEnabled = bleReady && !uploading
         btnStudioBuildAndSend.text = when {
-            uploading -> "Enviando ${s?.uploadPercent ?: 0}%..."
-            !bleReady -> "Conecte na Band 9 (Início)"
-            else -> "Enviar para Band 9"
+            uploading -> "Sending ${s?.uploadPercent ?: 0}%..."
+            !bleReady -> "Connect to Band 9 (Home)"
+            else -> "Send to Band 9"
         }
         if (uploading) {
             val svc = s!!
             studioProgress.progress = svc.uploadPercent.coerceIn(0, 100)
-            tvStudioStatus.text = "Enviando ${svc.uploadPercent}% · ${svc.uploadDetail}"
+            tvStudioStatus.text = "Sending ${svc.uploadPercent}% · ${svc.uploadDetail}"
         }
     }
 
@@ -2092,12 +2092,12 @@ class WatchfaceStudioActivity : AppCompatActivity(), Band9CompanionService.UiObs
         tvStudioActiveTheme.text = when {
             !activeSavedName.isNullOrBlank() -> "★ $activeSavedName"
             isGifActive -> "GIF · $activeFontLabel"
-            customPhoto != null -> "Foto · $activeFontLabel"
+            customPhoto != null -> "Photo · $activeFontLabel"
             else -> selectedTheme.displayName
         }
         tvStudioActivePalette.text = when {
             isGifActive -> "${customGifFrames.size}q · ${photoLayout.textEffect.label} · ${photoLayout.scrimStyle.label}"
-            customPhoto != null -> "255 cores · ${photoLayout.textEffect.label} · ${photoLayout.scrimStyle.label}"
+            customPhoto != null -> "255 colors · ${photoLayout.textEffect.label} · ${photoLayout.scrimStyle.label}"
             else -> buildString {
                 append(selectedPalette.displayName)
                 if (customTypeface != null) append(" · TTF")
@@ -2113,7 +2113,7 @@ class WatchfaceStudioActivity : AppCompatActivity(), Band9CompanionService.UiObs
             pack.analogShowSec
         when {
             isGifActive -> {
-                tvStudioPowerBadge.text = "🎞 ${customGifFrames.size}q · $gifPeriodMs ms"
+                tvStudioPowerBadge.text = "🎞 ${customGifFrames.size}f · $gifPeriodMs ms"
                 tvStudioPowerBadge.setTextColor(ContextCompat.getColor(this, R.color.brand_brass))
             }
             isFastTimer -> {
@@ -2169,14 +2169,14 @@ class WatchfaceStudioActivity : AppCompatActivity(), Band9CompanionService.UiObs
         val title = etStudioTitle.text?.toString()?.trim().orEmpty().ifBlank { selectedTheme.defaultTitle }
         val subtitle = etStudioSubtitle.text?.toString()?.trim().orEmpty().ifBlank { selectedTheme.defaultSubtitle }
         val defaultName = activeSavedName?.takeIf { it.isNotBlank() } ?: when (kind) {
-            StudioLibrary.Kind.GIF -> photoLayout.captionText.trim().ifBlank { "Meu GIF (${customGifFrames.size}q)" }
-            StudioLibrary.Kind.PHOTO -> photoLayout.captionText.trim().ifBlank { "Minha Foto" }
+            StudioLibrary.Kind.GIF -> photoLayout.captionText.trim().ifBlank { "My GIF (${customGifFrames.size}f)" }
+            StudioLibrary.Kind.PHOTO -> photoLayout.captionText.trim().ifBlank { "My Photo" }
             StudioLibrary.Kind.THEME -> title.ifBlank { selectedTheme.displayName }
         }
         val hint = when (kind) {
-            StudioLibrary.Kind.GIF -> "Salva o GIF original, quadros (${customGifFrames.size}q), velocidade (${gifPeriodMs} ms), zoom, cor do fundo, fonte e posições na galeria do app."
-            StudioLibrary.Kind.PHOTO -> "Salva a foto, zoom, cor do fundo, fonte e posições na galeria do app para enviar à pulseira quando quiser."
-            StudioLibrary.Kind.THEME -> "Salva o tema, paleta, fonte, cor dos dígitos e ajustes na galeria do app."
+            StudioLibrary.Kind.GIF -> "Saves the original GIF, frames (${customGifFrames.size}f), speed (${gifPeriodMs} ms), zoom, background color, font, and positions to the app gallery."
+            StudioLibrary.Kind.PHOTO -> "Saves the photo, zoom, background color, font, and positions to the app gallery so you can send it to the band anytime."
+            StudioLibrary.Kind.THEME -> "Saves the theme, palette, font, digit color, and settings to the app gallery."
         }
         val existingId = activeSavedId
         val canOverwrite = existingId != null && savedWatchfaces.any { it.id == existingId }
@@ -2217,7 +2217,7 @@ class WatchfaceStudioActivity : AppCompatActivity(), Band9CompanionService.UiObs
                 photoLayout = photoLayout.copy(dateDmy = dateDmy),
             )
 
-            tvStudioStatus.text = "Salvando '${item.name}' na galeria..."
+            tvStudioStatus.text = "Saving '${item.name}' to the gallery..."
             worker.execute {
                 try {
                     val previewBmp = (packSnap ?: RetroLcdGenerator.generate(cfg)).preview
@@ -2238,13 +2238,13 @@ class WatchfaceStudioActivity : AppCompatActivity(), Band9CompanionService.UiObs
                         thumbCache.evictAll()
                         updateGalleryHeaderCounts()
                         refreshGalleryItems()
-                        tvStudioStatus.text = "✓ '${saved.name}' salvo na galeria! Aparece em Todos e ★ Salvos."
-                        toast("★ '${saved.name}' salvo na galeria!")
+                        tvStudioStatus.text = "✓ '${saved.name}' saved to the gallery! Find it under All and ★ Saved."
+                        toast("★ '${saved.name}' saved to the gallery!")
                     }
                 } catch (e: Exception) {
                     runOnUiThread {
-                        tvStudioStatus.text = "Erro ao salvar na galeria: ${e.message}"
-                        toast("Erro ao salvar: ${e.message}")
+                        tvStudioStatus.text = "Could not save to the gallery: ${e.message}"
+                        toast("Could not save: ${e.message}")
                     }
                 }
             }
@@ -2265,7 +2265,7 @@ class WatchfaceStudioActivity : AppCompatActivity(), Band9CompanionService.UiObs
             ?: WatchfaceThemes.ThemeStyle.CHRONO_ATELIER
         val pal = theme.palettes.firstOrNull { it.id == saved.paletteId } ?: theme.palettes.first()
 
-        tvStudioStatus.text = "Carregando '${saved.name}'..."
+        tvStudioStatus.text = "Loading '${saved.name}'..."
         worker.execute {
             try {
                 // 1. Optional persisted .ttf / .otf font
@@ -2392,12 +2392,12 @@ class WatchfaceStudioActivity : AppCompatActivity(), Band9CompanionService.UiObs
                     hydrateTypographyControls()
                     galleryAdapter.notifyDataSetChanged()
                     renderLivePreview()
-                    tvStudioStatus.text = "✓ '${saved.name}' carregado! Pronto para enviar ou editar."
+                    tvStudioStatus.text = "✓ '${saved.name}' loaded! Ready to send or edit."
                 }
             } catch (e: Exception) {
                 runOnUiThread {
-                    tvStudioStatus.text = "Erro ao abrir '${saved.name}': ${e.message}"
-                    toast("Erro ao abrir tema salvo: ${e.message}")
+                    tvStudioStatus.text = "Could not open '${saved.name}': ${e.message}"
+                    toast("Could not open saved theme: ${e.message}")
                 }
             }
         }
@@ -2482,9 +2482,9 @@ class WatchfaceStudioActivity : AppCompatActivity(), Band9CompanionService.UiObs
                     pal = entry.palette
                     displayName = saved.name
                     badgeText = when (saved.kind) {
-                        StudioLibrary.Kind.GIF -> "🎞 GIF ${saved.gifTargetFrames}q"
-                        StudioLibrary.Kind.PHOTO -> "🖼 FOTO"
-                        StudioLibrary.Kind.THEME -> "★ SALVO"
+                        StudioLibrary.Kind.GIF -> "🎞 GIF ${saved.gifTargetFrames}f"
+                        StudioLibrary.Kind.PHOTO -> "🖼 PHOTO"
+                        StudioLibrary.Kind.THEME -> "★ SAVED"
                     }
                     badgeColor = ContextCompat.getColor(
                         this@WatchfaceStudioActivity,
@@ -2504,7 +2504,7 @@ class WatchfaceStudioActivity : AppCompatActivity(), Band9CompanionService.UiObs
                                 if (activeSavedId == saved.id) activeSavedName = newName
                                 savedWatchfaces = StudioLibrary.list(applicationContext)
                                 refreshGalleryItems()
-                                toast("Renomeado para '$newName' ✓")
+                                toast("Renamed to '$newName' ✓")
                             },
                             onDelete = {
                                 StudioLibrary.delete(applicationContext, saved.id)
@@ -2516,7 +2516,7 @@ class WatchfaceStudioActivity : AppCompatActivity(), Band9CompanionService.UiObs
                                 savedWatchfaces = StudioLibrary.list(applicationContext)
                                 updateGalleryHeaderCounts()
                                 refreshGalleryItems()
-                                toast("'${saved.name}' excluído da galeria.")
+                                toast("'${saved.name}' deleted from the gallery.")
                             },
                         )
                         true
@@ -2618,7 +2618,7 @@ class WatchfaceStudioActivity : AppCompatActivity(), Band9CompanionService.UiObs
     private fun buildAndUpload() {
         val svc = service ?: return
         if (!svc.bleClient.isAuthenticated) {
-            toast("Conecte na Band 9 Active primeiro.")
+            toast("Connect to the Band 9 Active first.")
             return
         }
         flushPendingMediaCrop()
@@ -2627,16 +2627,16 @@ class WatchfaceStudioActivity : AppCompatActivity(), Band9CompanionService.UiObs
         val faceId = pickCarouselSafeFaceId().toInt()
         val faceName = activeSavedName?.trim()?.take(20)?.takeIf { it.isNotBlank() } ?: when {
             isGifActive -> "GIF Studio"
-            customPhoto != null -> "Foto Studio"
+            customPhoto != null -> "Photo Studio"
             else -> etStudioTitle.text?.toString()?.trim()?.take(20).orEmpty().ifBlank { cfg.theme.defaultTitle }
         }
         val gifCount = if (isGifActive) customGifFrames.size else 0
 
         btnStudioBuildAndSend.isEnabled = false
         tvStudioStatus.text = if (gifCount > 1) {
-            "Compilando GIF ($gifCount quadros) com Engine ARM v3..."
+            "Building GIF ($gifCount frames) with Engine ARM v3..."
         } else {
-            "Compilando watchface com Engine ARMv8-M v3..."
+            "Building watchface with Engine ARMv8-M v3..."
         }
         studioProgress.progress = 5
 
@@ -2654,18 +2654,18 @@ class WatchfaceStudioActivity : AppCompatActivity(), Band9CompanionService.UiObs
                 runOnUiThread {
                     val kb = (binBytes.size + 512) / 1024
                     if (binBytes.size > N69CleanRoomBuilder.MAX_SAFE_BIN_BYTES) {
-                        tvStudioStatus.text = "⚠ Arquivo com ${kb} KB excede o limite seguro da Band 9 (~535 KB). Reduza quadros ou use Palco 12q / Inteiro."
-                        toast("Arquivo (${kb} KB) acima do limite seguro de ~535 KB da Band 9 Active.")
+                        tvStudioStatus.text = "⚠ The ${kb} KB file exceeds the Band 9 safe limit (~535 KB). Reduce frames or use Stage 12f / Fit."
+                        toast("File (${kb} KB) is over the Band 9 Active safe limit of ~535 KB.")
                         updateActionButtons()
                         return@runOnUiThread
                     }
-                    val tag = if (pack.gifFrameCount > 1) "${pack.gifFrameCount}q GIF" else "Engine ARM v3"
-                    tvStudioStatus.text = "Compilado (${kb} KB, ID=$faceId, $tag). Enviando via BLE..."
+                    val tag = if (pack.gifFrameCount > 1) "${pack.gifFrameCount}f GIF" else "Engine ARM v3"
+                    tvStudioStatus.text = "Built (${kb} KB, ID=$faceId, $tag). Sending over BLE..."
                     svc.bleClient.startWatchfaceUpload(faceId.toString(), binBytes)
                 }
             } catch (e: Exception) {
                 runOnUiThread {
-                    tvStudioStatus.text = "Erro ao compilar: ${e.message}"
+                    tvStudioStatus.text = "Could not build: ${e.message}"
                     updateActionButtons()
                 }
             }
@@ -2680,7 +2680,7 @@ class WatchfaceStudioActivity : AppCompatActivity(), Band9CompanionService.UiObs
         val gifCount = if (isGifActive) customGifFrames.size else 0
         val slug = when {
             gifCount > 1 -> "gif_${gifCount}q"
-            customPhoto != null -> "foto"
+            customPhoto != null -> "photo"
             else -> (etStudioTitle.text?.toString()?.trim()?.lowercase() ?: cfg.theme.name.lowercase())
                 .replace(Regex("[^a-z0-9]+"), "_")
                 .trim('_')
@@ -2688,14 +2688,14 @@ class WatchfaceStudioActivity : AppCompatActivity(), Band9CompanionService.UiObs
         }
         val displayTitle = activeSavedName?.trim()?.take(20)?.takeIf { it.isNotBlank() } ?: when {
             gifCount > 1 -> "GIF Studio"
-            customPhoto != null -> "Foto Studio"
+            customPhoto != null -> "Photo Studio"
             else -> etStudioTitle.text?.toString()?.trim()?.take(20).orEmpty().ifBlank { cfg.theme.defaultTitle }
         }
 
         tvStudioStatus.text = if (gifCount > 1) {
-            "Compilando GIF ($gifCount quadros) .bin..."
+            "Building GIF ($gifCount frames) .bin..."
         } else {
-            "Compilando .bin com Engine ARMv8-M v3..."
+            "Building .bin with Engine ARMv8-M v3..."
         }
         worker.execute {
             try {
@@ -2714,7 +2714,7 @@ class WatchfaceStudioActivity : AppCompatActivity(), Band9CompanionService.UiObs
                 }
             } catch (e: Exception) {
                 runOnUiThread {
-                    tvStudioStatus.text = "Erro ao compilar: ${e.message}"
+                    tvStudioStatus.text = "Could not build: ${e.message}"
                 }
             }
         }
@@ -2729,7 +2729,7 @@ class WatchfaceStudioActivity : AppCompatActivity(), Band9CompanionService.UiObs
 
     override fun onUploadProgress(percent: Int, detail: String) {
         studioProgress.progress = percent.coerceIn(0, 100)
-        tvStudioStatus.text = "Enviando $percent% · $detail"
+        tvStudioStatus.text = "Sending $percent% · $detail"
     }
 
     override fun onUploadFinished(success: Boolean, message: String) {

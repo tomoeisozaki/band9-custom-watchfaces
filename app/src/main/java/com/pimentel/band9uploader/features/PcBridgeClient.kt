@@ -31,9 +31,9 @@ object PcBridgeClient {
     const val DISCOVERY_MAGIC = "BAND9_DISCOVER_V1"
 
     enum class Mode(val prefValue: String, val label: String) {
-        AUTO("AUTO", "Auto (Chamada PC)"),
+        AUTO("AUTO", "Auto (PC call)"),
         PC_MIC("PC_MIC", "PC · Mic"),
-        PC_MEDIA("PC_MEDIA", "PC · Mídia"),
+        PC_MEDIA("PC_MEDIA", "PC · Media"),
         ;
 
         companion object {
@@ -251,7 +251,7 @@ object PcBridgeClient {
                 state = XiaomiProto.MEDIA_STATE_PLAYING,
                 volumePercent = vol,
                 playerName = "PC",
-                title = "MÍDIA PC",
+                title = "PC MEDIA",
                 artist = "${status.host} · Vol $vol%",
                 positionSec = 0,
                 durationSec = 0,
@@ -263,12 +263,12 @@ object PcBridgeClient {
                 status.teamsInMeeting -> "Teams PC"
                 else -> "Mic PC"
             }
-            val hint = if (muted) "Falar" else "Mutar"
+            val hint = if (muted) "Unmute" else "Mute"
             MediaBridge.MediaSnapshot(
                 state = if (muted) XiaomiProto.MEDIA_STATE_PAUSED else XiaomiProto.MEDIA_STATE_PLAYING,
                 volumePercent = vol,
                 playerName = srcLabel,
-                title = if (muted) "PC: MIC MUTADO" else "PC: MIC ATIVO",
+                title = if (muted) "PC: MIC MUTED" else "PC: MIC LIVE",
                 artist = "$srcLabel · $hint",
                 positionSec = 0,
                 durationSec = 0,
@@ -339,11 +339,11 @@ object PcBridgeClient {
     ): Result<PcStatus> {
         val (host, resolvedPort) = parseHostAndPort(rawHost, port)
         if (!isPrivateLanHost(host)) {
-            return Result.Error("IP inválido: apenas rede local privada (192.168.x.x / 10.x.x.x) é permitida.")
+            return Result.Error("Invalid IP: only private local networks (192.168.x.x / 10.x.x.x) are allowed.")
         }
         val cleanPin = normalizePin(pin)
         if (cleanPin.length < 6) {
-            return Result.Error("Informe o PIN de pareamento exibido no Band 9 PC Bridge.")
+            return Result.Error("Enter the pairing PIN shown in Band 9 PC Bridge.")
         }
 
         val socket = Socket()
@@ -363,7 +363,7 @@ object PcBridgeClient {
             val rawResp = readAllBounded(BufferedInputStream(socket.getInputStream()), maxBytes = 32_768)
             parseHttpStatusResponse(rawResp)
         } catch (e: Exception) {
-            Result.Error("PC inacessível ($host:$resolvedPort): ${e.message ?: "timeout"}")
+            Result.Error("PC unreachable ($host:$resolvedPort): ${e.message ?: "timeout"}")
         } finally {
             try {
                 socket.close()
@@ -408,11 +408,11 @@ object PcBridgeClient {
     ): StreamExit {
         val (host, resolvedPort) = parseHostAndPort(rawHost, port)
         if (!isPrivateLanHost(host)) {
-            return StreamExit.Error("IP inválido: apenas rede local privada (192.168.x.x / 10.x.x.x) é permitida.")
+            return StreamExit.Error("Invalid IP: only private local networks (192.168.x.x / 10.x.x.x) are allowed.")
         }
         val cleanPin = normalizePin(pin)
         if (cleanPin.length < 6) {
-            return StreamExit.Error("PIN inválido.", unauthorized = true)
+            return StreamExit.Error("Invalid PIN.", unauthorized = true)
         }
 
         val socket = Socket()
@@ -433,18 +433,18 @@ object PcBridgeClient {
 
             val reader = BufferedReader(InputStreamReader(socket.getInputStream(), Charsets.UTF_8))
             val statusLine = reader.readLine()
-                ?: return StreamExit.Error("Conexão encerrada pelo PC.")
+                ?: return StreamExit.Error("Connection closed by the PC.")
             val code = statusLine.split(' ').getOrNull(1)?.toIntOrNull() ?: 0
             if (code == 401) {
-                return StreamExit.Error("PIN recusado pelo PC.", unauthorized = true)
+                return StreamExit.Error("PIN rejected by the PC.", unauthorized = true)
             }
             if (code !in 200..299) {
-                return StreamExit.Error("Erro HTTP $code ao abrir stream de notificações.")
+                return StreamExit.Error("HTTP error $code while opening the notification stream.")
             }
 
             // Skip HTTP response headers until blank line
             while (true) {
-                val hdr = reader.readLine() ?: return StreamExit.Error("Cabeçalho HTTP incompleto.")
+                val hdr = reader.readLine() ?: return StreamExit.Error("Incomplete HTTP header.")
                 if (hdr.isEmpty()) break
             }
             onConnected()
@@ -470,7 +470,7 @@ object PcBridgeClient {
             }
             StreamExit.Closed
         } catch (e: Exception) {
-            StreamExit.Error(e.message ?: "stream encerrado")
+            StreamExit.Error(e.message ?: "stream closed")
         } finally {
             activeSocketRef.compareAndSet(socket, null)
             try {
@@ -517,18 +517,18 @@ object PcBridgeClient {
     internal fun parseHttpStatusResponse(rawBytes: ByteArray): Result<PcStatus> {
         val text = String(rawBytes, Charsets.UTF_8)
         val sep = text.indexOf("\r\n\r\n")
-        if (sep < 0) return Result.Error("Resposta HTTP incompleta do PC.")
+        if (sep < 0) return Result.Error("Incomplete HTTP response from the PC.")
         val headerBlock = text.substring(0, sep)
         val body = text.substring(sep + 4).trim()
         val statusLine = headerBlock.lineSequence().firstOrNull().orEmpty()
         val code = statusLine.split(' ').getOrNull(1)?.toIntOrNull() ?: 0
         if (code == 401) {
-            return Result.Error("PIN recusado pelo PC (verifique o PIN na bandeja do Windows).", unauthorized = true)
+            return Result.Error("PIN rejected by the PC (check the PIN in the Windows tray).", unauthorized = true)
         }
         if (code !in 200..299) {
-            return Result.Error("Erro HTTP $code do PC.")
+            return Result.Error("HTTP error $code from the PC.")
         }
-        val parsed = parseStatusJson(body) ?: return Result.Error("JSON de status inválido do PC.")
+        val parsed = parseStatusJson(body) ?: return Result.Error("Invalid status JSON from the PC.")
         return Result.Ok(parsed)
     }
 

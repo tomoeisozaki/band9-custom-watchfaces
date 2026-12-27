@@ -52,69 +52,69 @@ data class PhotoLayoutConfig(
     val mediaPanY: Int = 0, // -100..+100 (% of free pan travel)
 ) {
     enum class FitMode(val label: String) {
-        FILL("Tela cheia"),
-        STAGE("Palco 12q"),
-        FIT("Inteiro"),
+        FILL("Full screen"),
+        STAGE("Stage 12f"),
+        FIT("Fit"),
     }
 
     enum class BackdropMode(val label: String) {
-        AUTO("Auto (borda)"),
-        BLACK("Preto"),
-        WHITE("Branco"),
-        THEME("Paleta"),
-        CUSTOM("Cor livre"),
+        AUTO("Auto (edge)"),
+        BLACK("Black"),
+        WHITE("White"),
+        THEME("Palette"),
+        CUSTOM("Custom color"),
     }
 
     enum class ClockStyle(val label: String, val digitW: Int, val digitH: Int, val blockW: Int, val blockH: Int) {
-        COMPACT("Compacto", 22, 44, 109, 44),
+        COMPACT("Compact", 22, 44, 109, 44),
         HORIZONTAL("Normal", 28, 58, 140, 58),
-        LARGE("Grande", 32, 70, 148, 70),
-        STACKED_XXL("Empilhado XXL", 48, 76, 104, 158),
+        LARGE("Large", 32, 70, 148, 70),
+        STACKED_XXL("Stacked XXL", 48, 76, 104, 158),
     }
 
     enum class InkStyle(val label: String) {
-        WHITE("Branco"),
-        DARK("Escuro"),
-        THEME("Paleta"),
-        CUSTOM("Cor livre"),
+        WHITE("White"),
+        DARK("Dark"),
+        THEME("Palette"),
+        CUSTOM("Custom color"),
     }
 
     enum class TextEffect(val label: String) {
-        SHADOW("Sombra"),
-        OUTLINE("Contorno"),
-        NONE("Nenhum"),
+        SHADOW("Shadow"),
+        OUTLINE("Outline"),
+        NONE("None"),
     }
 
     enum class PhotoBarMode(val label: String, val engineBarMode: BarMode) {
-        OFF("Nenhuma", BarMode.OFF),
-        SEC60("Segundos 60s", BarMode.SEC60),
-        STEPS_GOAL("Meta passos", BarMode.STEPS_GOAL),
-        BATTERY("Bateria", BarMode.BATTERY),
+        OFF("None", BarMode.OFF),
+        SEC60("Seconds 60s", BarMode.SEC60),
+        STEPS_GOAL("Step goal", BarMode.STEPS_GOAL),
+        BATTERY("Battery", BarMode.BATTERY),
     }
 
     enum class ColorSwatch(val label: String, val argb: Int) {
-        WHITE("Branco", 0xFFFFFFFF.toInt()),
-        DARK("Escuro", 0xFF111827.toInt()),
-        MINT("Menta", 0xFF34D399.toInt()),
-        GOLD("Ouro", 0xFFFBBF24.toInt()),
+        WHITE("White", 0xFFFFFFFF.toInt()),
+        DARK("Dark", 0xFF111827.toInt()),
+        MINT("Mint", 0xFF34D399.toInt()),
+        GOLD("Gold", 0xFFFBBF24.toInt()),
         CORAL("Coral", 0xFFFB7185.toInt()),
-        CYAN("Ciano", 0xFF22D3EE.toInt()),
+        CYAN("Cyan", 0xFF22D3EE.toInt()),
         LIME("Neon", 0xFFA3E635.toInt()),
-        VIOLET("Violeta", 0xFFC084FC.toInt()),
-        ORANGE("Âmbar", 0xFFFB923C.toInt()),
+        VIOLET("Violet", 0xFFC084FC.toInt()),
+        ORANGE("Amber", 0xFFFB923C.toInt()),
     }
 
     enum class ScrimStyle(val label: String) {
-        GRADIENT("Degradê"),
-        CARD("Cartão"),
-        NONE("Nenhum"),
+        GRADIENT("Gradient"),
+        CARD("Card"),
+        NONE("None"),
     }
 
     enum class Preset(val label: String) {
-        BOTTOM("Rodapé"),
-        TOP("Topo"),
-        EDITORIAL("XXL Topo"),
-        CENTER("Centro"),
+        BOTTOM("Bottom"),
+        TOP("Top"),
+        EDITORIAL("XXL Top"),
+        CENTER("Center"),
     }
 
     fun maxClockX(): Int = (172 - clockStyle.blockW - 6).coerceAtLeast(6)
@@ -394,7 +394,7 @@ data class PhotoLayoutConfig(
         val hasBar = barMode != PhotoBarMode.OFF
         val (wxX, wxY) = resolvedWeatherPos()
         return ThemeLayoutSpec(
-            label = "Foto · ${clockStyle.label}",
+            label = "Photo · ${clockStyle.label}",
             timeW = clockStyle.digitW,
             timeH = clockStyle.digitH,
             timeX = timeX,

@@ -80,7 +80,7 @@ class N69ElfFace private constructor(
             }
 
             require(blob.size == info.mapSize) {
-                "Tamanho incompatível em $imgName: esperado ${info.mapSize}, gerado ${blob.size}"
+                "Size mismatch in $imgName: expected ${info.mapSize}, got ${blob.size}"
             }
             System.arraycopy(blob, 0, out, info.mapOff, blob.size)
         }
@@ -136,12 +136,12 @@ class N69ElfFace private constructor(
 
         fun parse(bytes: ByteArray): N69ElfFace {
             require(bytes.size >= 0x80 && bytes.copyOfRange(0, 4).contentEquals(MAGIC_N69)) {
-                "Arquivo não é uma watchface Band 9 Active (magic CD AB 34 12 ausente)."
+                "Not a Band 9 Active watchface (magic CD AB 34 12 missing)."
             }
             val wf = N69Watchface.parse("base.bin", bytes)
             val elfOffsets = findElfs(bytes)
             require(elfOffsets.size >= 2) {
-                "Este arquivo não contém módulos ELF editáveis (provavelmente é uma watchface de foto oficial)."
+                "This file has no editable ELF modules (it is probably an official photo watchface)."
             }
 
             for (off in elfOffsets.take(2)) {
@@ -180,7 +180,7 @@ class N69ElfFace private constructor(
                     return N69ElfFace(bytes, wf.embeddedName, wf.faceId, images)
                 }
             }
-            error("Módulo resource.so com imagens LVGL não encontrado no arquivo.")
+            error("resource.so module with LVGL images not found in the file.")
         }
 
         /** Pure ARGB int array -> LVGL cf=5 (RGB565 LE + alpha, 3 bytes/pixel). */
@@ -429,7 +429,7 @@ class N69ElfFace private constructor(
                     return s.off + (addr - s.addr).toInt()
                 }
             }
-            error("Endereço virtual fora das seções ELF: 0x${addr.toString(16)}")
+            error("Virtual address outside ELF sections: 0x${addr.toString(16)}")
         }
 
         private fun readU16LE(b: ByteArray, off: Int): Int =

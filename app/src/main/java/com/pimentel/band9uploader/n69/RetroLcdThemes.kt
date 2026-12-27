@@ -25,7 +25,7 @@ object RetroLcdThemes {
         ThemeStyle.RETRO_LCD -> WatchfaceThemes.LayoutMode.CLASSIC_SPLIT.toSpec().copy(label = "Casio F-91W")
 
         ThemeStyle.GSHOCK_TACTICAL -> ThemeLayoutSpec(
-            label = "G-Shock 3-Olhos",
+            label = "G-Shock Triple-Eye",
             timeW = 32, timeH = 76,
             timeX = intArrayOf(12, 47, 93, 128),
             timeY = intArrayOf(92, 92, 92, 92),
@@ -43,7 +43,7 @@ object RetroLcdThemes {
         )
 
         ThemeStyle.CRT_TERMINAL -> ThemeLayoutSpec(
-            label = "Console Shell",
+            label = "Shell Console",
             timeW = 32, timeH = 76,
             timeX = intArrayOf(16, 50, 94, 128),
             timeY = intArrayOf(82, 82, 82, 82),
@@ -62,7 +62,7 @@ object RetroLcdThemes {
         )
 
         ThemeStyle.VFD_NIXIE -> ThemeLayoutSpec(
-            label = "Tubos Nixie 4×",
+            label = "Nixie Tubes 4×",
             timeW = 34, timeH = 94,
             timeX = intArrayOf(8, 44, 94, 130),
             timeY = intArrayOf(78, 78, 78, 78),
@@ -98,7 +98,7 @@ object RetroLcdThemes {
         )
 
         ThemeStyle.PIXEL_ARCADE -> ThemeLayoutSpec(
-            label = "Fliperama 1UP",
+            label = "1UP Arcade",
             timeW = 44, timeH = 72,
             timeX = intArrayOf(38, 90, 38, 90),
             timeY = intArrayOf(110, 110, 188, 188),
@@ -117,7 +117,7 @@ object RetroLcdThemes {
         )
 
         ThemeStyle.CASSETTE_80S -> ThemeLayoutSpec(
-            label = "Deck K7 Hero",
+            label = "Hero Tape Deck",
             timeW = 28, timeH = 58,
             timeX = intArrayOf(16, 48, 96, 128),
             timeY = intArrayOf(206, 206, 206, 206),
@@ -135,7 +135,7 @@ object RetroLcdThemes {
         )
 
         ThemeStyle.VAPORWAVE_95 -> ThemeLayoutSpec(
-            label = "Janela Win95",
+            label = "Win95 Window",
             timeW = 32, timeH = 76,
             timeX = intArrayOf(12, 47, 93, 128),
             timeY = intArrayOf(64, 64, 64, 64),
@@ -154,7 +154,7 @@ object RetroLcdThemes {
         )
 
         ThemeStyle.MATRIX_RAIN -> ThemeLayoutSpec(
-            label = "Cascata Matrix",
+            label = "Matrix Cascade",
             timeW = 48, timeH = 82,
             timeX = intArrayOf(14, 66, 58, 110),
             timeY = intArrayOf(38, 38, 132, 132),
@@ -172,7 +172,7 @@ object RetroLcdThemes {
         )
 
         ThemeStyle.COMIC_POP -> ThemeLayoutSpec(
-            label = "HQ Diagonal",
+            label = "Diagonal Comic",
             timeW = 50, timeH = 82,
             timeX = intArrayOf(12, 66, 56, 110),
             timeY = intArrayOf(46, 46, 138, 138),

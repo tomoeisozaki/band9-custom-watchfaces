@@ -130,7 +130,7 @@ object GifSearchDialog {
             progress.visibility = View.VISIBLE
             btnSearchGo.isEnabled = false
             btnLoadUrl.isEnabled = false
-            tvStatus.text = "Baixando '$label'..."
+            tvStatus.text = "Downloading '$label'..."
             searchExec.execute {
                 try {
                     val bytes = GifOnlineClient.downloadBytes(url, GifOnlineClient.MAX_DOWNLOAD_BYTES)
@@ -148,8 +148,8 @@ object GifSearchDialog {
                         progress.visibility = View.GONE
                         btnSearchGo.isEnabled = true
                         btnLoadUrl.isEnabled = true
-                        tvStatus.text = "Erro ao baixar: ${e.message}"
-                        Toast.makeText(context, "Erro ao baixar: ${e.message}", Toast.LENGTH_LONG).show()
+                        tvStatus.text = "Could not download: ${e.message}"
+                        Toast.makeText(context, "Could not download: ${e.message}", Toast.LENGTH_LONG).show()
                     }
                 }
             }
@@ -184,7 +184,7 @@ object GifSearchDialog {
             }
             val dimText = if (item.width > 0 && item.height > 0) "${item.width}×${item.height}" else "GIF"
             val tvMeta = TextView(context).apply {
-                text = "$dimText · carregando animação..."
+                text = "$dimText · loading animation..."
                 textSize = 11.5f
                 setTextColor(ContextCompat.getColor(context, R.color.text_secondary))
                 setPadding(0, (2 * d).toInt(), 0, (10 * d).toInt())
@@ -226,11 +226,11 @@ object GifSearchDialog {
                 setPadding(0, (12 * d).toInt(), 0, 0)
             }
             val btnClosePreview = MaterialButton(context, null, com.google.android.material.R.attr.borderlessButtonStyle).apply {
-                text = "Fechar"
+                text = "Close"
                 setTextColor(ContextCompat.getColor(context, R.color.text_secondary))
             }
             val btnUseGif = MaterialButton(context).apply {
-                text = "Usar no relógio"
+                text = "Use on band"
                 layoutParams = LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.WRAP_CONTENT,
                     LinearLayout.LayoutParams.WRAP_CONTENT,
@@ -272,7 +272,7 @@ object GifSearchDialog {
                         activeAnim = drawable
                         drawable.start()
                     }
-                    tvMeta.text = "$dimText · ${(sizeBytes + 512) / 1024} KB · prévia animada"
+                    tvMeta.text = "$dimText · ${(sizeBytes + 512) / 1024} KB · animated preview"
                 } else {
                     if (fallbackBmp != null) ivPreview.setImageBitmap(fallbackBmp)
                     tvMeta.text = "$dimText · ${(sizeBytes + 512) / 1024} KB"
@@ -303,7 +303,7 @@ object GifSearchDialog {
                     mainHandler.post {
                         if (dismissed.get() || previewClosed.get()) return@post
                         spinner.visibility = View.GONE
-                        tvMeta.text = "Erro na prévia: ${e.message}"
+                        tvMeta.text = "Preview error: ${e.message}"
                     }
                 }
             }
@@ -442,7 +442,7 @@ object GifSearchDialog {
             val activeKey = keyFor(provider)
             if (activeKey.isBlank()) {
                 boxKeyConfig.visibility = View.VISIBLE
-                tvStatus.text = "Informe sua chave de API do ${provider.displayName} (ou cole um link .gif acima)."
+                tvStatus.text = "Enter your ${provider.displayName} API key (or paste a .gif link above)."
                 return
             }
             if (!reset && (isLoadingPage || !hasMorePages)) return
@@ -464,9 +464,9 @@ object GifSearchDialog {
             if (reset) btnSearchGo.isEnabled = false
 
             tvStatus.text = when {
-                !reset -> "Carregando mais resultados (${adapter.itemCount} exibidos)..."
-                q.isEmpty() -> "Carregando ${mediaKind.label} em alta (${provider.displayName})..."
-                else -> "Buscando '$q' em ${provider.displayName}..."
+                !reset -> "Loading more results (${adapter.itemCount} shown)..."
+                q.isEmpty() -> "Loading trending ${mediaKind.label} (${provider.displayName})..."
+                else -> "Searching for '$q' on ${provider.displayName}..."
             }
 
             searchExec.execute {
@@ -490,11 +490,11 @@ object GifSearchDialog {
 
                         tvStatus.text = when {
                             adapter.itemCount == 0 ->
-                                "Nenhum resultado para '$q'. Tente termos em inglês (ex: cat, pixel, anime)."
+                                "No results for '$q'. Try other terms (e.g. cat, pixel, anime)."
                             hasMorePages ->
-                                "${adapter.itemCount} resultados (${pSnap.displayName}) · role p/ mais · segure p/ prévia"
+                                "${adapter.itemCount} results (${pSnap.displayName}) · scroll for more · hold to preview"
                             else ->
-                                "${adapter.itemCount} resultados (${pSnap.displayName} · fim da lista) · segure p/ prévia"
+                                "${adapter.itemCount} results (${pSnap.displayName} · end of list) · hold to preview"
                         }
                     }
                 } catch (e: Exception) {
@@ -504,7 +504,7 @@ object GifSearchDialog {
                         progress.visibility = View.GONE
                         btnSearchGo.isEnabled = true
                         if (!reset) hasMorePages = false
-                        tvStatus.text = e.message ?: "Erro na busca online."
+                        tvStatus.text = e.message ?: "Online search error."
                     }
                 }
             }
@@ -531,7 +531,7 @@ object GifSearchDialog {
             btnClearKey.visibility = if (hasKey) View.VISIBLE else View.GONE
             boxSearchArea.visibility = if (hasKey) View.VISIBLE else View.GONE
             boxKeyConfig.visibility = if (hasKey) View.GONE else View.VISIBLE
-            btnToggleKey.text = if (hasKey) "✓ ${provider.displayName}" else "Chave API"
+            btnToggleKey.text = if (hasKey) "✓ ${provider.displayName}" else "API key"
             if (hasKey && autoFetchIfReady) {
                 runSearch(etQuery.text?.toString().orEmpty())
             }
@@ -551,7 +551,7 @@ object GifSearchDialog {
                     etApiKey.setText(keyFor(p))
                     tvKeyHint.text = p.keyHint
                     btnClearKey.visibility = if (keyFor(p).isNotBlank()) View.VISIBLE else View.GONE
-                    btnToggleKey.text = if (keyFor(p).isNotBlank()) "✓ ${p.displayName}" else "Chave API"
+                    btnToggleKey.text = if (keyFor(p).isNotBlank()) "✓ ${p.displayName}" else "API key"
                     if (keyFor(p).isNotBlank()) {
                         boxSearchArea.visibility = View.VISIBLE
                         runSearch(etQuery.text?.toString().orEmpty())
@@ -591,12 +591,12 @@ object GifSearchDialog {
         btnSaveKey.setOnClickListener {
             val entered = etApiKey.text?.toString()?.trim().orEmpty()
             if (entered.length < 8) {
-                Toast.makeText(context, "Chave muito curta — cole a chave completa do ${provider.displayName}.", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, "Key too short — paste the full ${provider.displayName} key.", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
             setKeyFor(provider, entered)
             prefs.gifSearchProvider = provider.id
-            Toast.makeText(context, "Chave ${provider.displayName} salva localmente ✓", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, "${provider.displayName} key saved locally ✓", Toast.LENGTH_SHORT).show()
             syncProviderUi(autoFetchIfReady = true)
         }
         btnClearKey.setOnClickListener {
@@ -605,16 +605,16 @@ object GifSearchDialog {
             hasMorePages = false
             isLoadingPage = false
             adapter.replaceAll(emptyList())
-            Toast.makeText(context, "Chave ${provider.displayName} removida.", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, "${provider.displayName} key removed.", Toast.LENGTH_SHORT).show()
             syncProviderUi(autoFetchIfReady = false)
         }
         btnLoadUrl.setOnClickListener {
             val url = etDirectUrl.text?.toString()?.trim().orEmpty()
             if (!url.startsWith("https://", ignoreCase = true) && !url.startsWith("http://", ignoreCase = true)) {
-                Toast.makeText(context, "Cole um link começando com https://...", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, "Paste a link starting with https://...", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
-            downloadAndReturn(url, "GIF Online")
+            downloadAndReturn(url, "Online GIF")
         }
         etDirectUrl.setOnEditorActionListener { _, actionId, _ ->
             if (actionId == EditorInfo.IME_ACTION_GO || actionId == EditorInfo.IME_ACTION_DONE) {

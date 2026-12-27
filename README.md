@@ -1,5 +1,7 @@
 # Band 9 Companion (`band9-custom-watchfaces`)
 
+> **English fork.** This `english` branch translates the app interface, log messages, and on-watch text from Portuguese to English. It is a modified version of [pimentelleo/band9-custom-watchfaces](https://github.com/pimentelleo/band9-custom-watchfaces) v2.22.0 (December 2026), under the same GPL-3.0 license. It uses the application id `com.pimentel.band9uploader.en`, so it installs next to the original. The download badges below point to the original Portuguese app.
+
 A lightweight, open-source Android companion & on-device **Watchface Studio** for the **Xiaomi Smart Band 9 Active** (`M2435B1` / N69), built for **minimal phone battery drain** with a strictly event-driven BLE V2 engine and a 100% clean-room open-source **ARMv8-M Watchface Engine v4** (`firmware_engine/`).
 
 > **Unofficial community project, not affiliated with Xiaomi.** Use at your own risk.

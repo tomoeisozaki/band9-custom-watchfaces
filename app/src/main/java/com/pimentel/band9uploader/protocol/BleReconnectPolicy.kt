@@ -26,11 +26,11 @@ class BleReconnectPolicy(
         fun describeGattStatus(status: Int): String = when (status) {
             0 -> "OK (0)"
             8 -> "Link timeout (8)"
-            19 -> "Pulseira encerrou conexão (19)"
-            22 -> "Android encerrou conexão (22)"
+            19 -> "Band closed the connection (19)"
+            22 -> "Android closed the connection (22)"
             34 -> "LMP timeout (34)"
-            62 -> "Falha ao estabelecer link (62)"
-            133 -> "GATT_ERROR pilha BLE (133)"
+            62 -> "Could not establish the link (62)"
+            133 -> "GATT_ERROR BLE stack (133)"
             257 -> "GATT_FAILURE (257)"
             else -> "status=$status"
         }

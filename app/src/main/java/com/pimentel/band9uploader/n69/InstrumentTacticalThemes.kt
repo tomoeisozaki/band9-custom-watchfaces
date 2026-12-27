@@ -37,7 +37,7 @@ object InstrumentTacticalThemes {
         )
 
         ThemeStyle.AVIATION_COCKPIT -> ThemeLayoutSpec(
-            label = "Horizonte PFD",
+            label = "PFD Horizon",
             timeW = 32, timeH = 74,
             timeX = intArrayOf(12, 47, 93, 128),
             timeY = intArrayOf(140, 140, 140, 140),
@@ -57,7 +57,7 @@ object InstrumentTacticalThemes {
         )
 
         ThemeStyle.RACING_DASH -> ThemeLayoutSpec(
-            label = "Volante F1 LED",
+            label = "F1 LED Wheel",
             timeW = 32, timeH = 76,
             timeX = intArrayOf(12, 47, 93, 128),
             timeY = intArrayOf(76, 76, 76, 76),
@@ -75,7 +75,7 @@ object InstrumentTacticalThemes {
         )
 
         ThemeStyle.PORTAL_SCIFI -> ThemeLayoutSpec(
-            label = "Câmara Aperture",
+            label = "Aperture Chamber",
             timeW = 32, timeH = 76,
             timeX = intArrayOf(12, 47, 93, 128),
             timeY = intArrayOf(80, 80, 80, 80),
@@ -93,7 +93,7 @@ object InstrumentTacticalThemes {
         )
 
         ThemeStyle.MIL_COMPASS -> ThemeLayoutSpec(
-            label = "Bússola de Campo",
+            label = "Field Compass",
             timeW = 32, timeH = 74,
             timeX = intArrayOf(12, 47, 93, 128),
             timeY = intArrayOf(152, 152, 152, 152),

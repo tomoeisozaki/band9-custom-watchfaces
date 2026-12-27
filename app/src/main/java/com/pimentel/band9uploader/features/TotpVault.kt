@@ -42,8 +42,8 @@ object TotpVault {
     const val VAULT_PAYLOAD_BYTES = MAX_ACCOUNTS * ACCOUNT_RECORD_BYTES // 704B = 22 * 32B
 
     val AUTO_LOCK_PRESETS: List<Pair<Int, String>> = listOf(
-        0 to "Ao apagar tela",
-        30 to "30 seg",
+        0 to "When screen turns off",
+        30 to "30 sec",
         60 to "1 min",
         120 to "2 min",
         300 to "5 min",
@@ -81,7 +81,7 @@ object TotpVault {
             return md.digest(raw)
         }
 
-        fun displayTitle(): String = issuer.ifBlank { label.ifBlank { "Conta 2FA" } }
+        fun displayTitle(): String = issuer.ifBlank { label.ifBlank { "2FA Account" } }
 
         fun displaySubtitle(): String = when {
             issuer.isNotBlank() && label.isNotBlank() && !label.equals(issuer, ignoreCase = true) -> label
@@ -93,7 +93,7 @@ object TotpVault {
     fun createDemoAccount(): Account = Account(
         id = "demo_rfc6238",
         issuer = "Demo 2FA",
-        label = "RFC 6238 Teste",
+        label = "RFC 6238 Test",
         secretBase32 = "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ",
         algo = ALGO_SHA1,
         period = 30,
@@ -108,11 +108,11 @@ object TotpVault {
                     ch in 'a'..'z' -> append(ch.uppercaseChar())
                     ch in '2'..'7' -> append(ch)
                     ch == ' ' || ch == '-' || ch == '=' || ch == '\n' || ch == '\r' || ch == '\t' -> Unit
-                    else -> throw IllegalArgumentException("Caractere Base32 inválido: '$ch'")
+                    else -> throw IllegalArgumentException("Invalid Base32 character: '$ch'")
                 }
             }
         }
-        require(cleaned.isNotEmpty()) { "Chave secreta Base32 vazia." }
+        require(cleaned.isNotEmpty()) { "Empty Base32 secret key." }
         val out = ByteArray((cleaned.length * 5) / 8)
         var buffer = 0
         var bitsLeft = 0
@@ -126,7 +126,7 @@ object TotpVault {
                 out[outIdx++] = ((buffer ushr bitsLeft) and 0xFF).toByte()
             }
         }
-        require(outIdx > 0) { "Chave secreta muito curta." }
+        require(outIdx > 0) { "Secret key too short." }
         return if (outIdx == out.size) out else out.copyOf(outIdx)
     }
 
@@ -134,7 +134,7 @@ object TotpVault {
 
     /** Encodes raw secret bytes into unpadded RFC 4648 uppercase Base32. */
     fun encodeBase32(bytes: ByteArray): String {
-        require(bytes.isNotEmpty()) { "Chave secreta vazia." }
+        require(bytes.isNotEmpty()) { "Empty secret key." }
         val sb = StringBuilder((bytes.size * 8 + 4) / 5)
         var buffer = 0
         var bitsLeft = 0
@@ -159,13 +159,13 @@ object TotpVault {
     fun parseOtpAuthUri(rawUri: String): Account {
         val trimmed = rawUri.trim()
         require(trimmed.startsWith("otpauth://", ignoreCase = true)) {
-            "URI deve começar com otpauth://totp/..."
+            "URI must start with otpauth://totp/..."
         }
         val afterScheme = trimmed.substring("otpauth://".length)
         val slashIdx = afterScheme.indexOf('/')
-        require(slashIdx > 0) { "URI otpauth inválido." }
+        require(slashIdx > 0) { "Invalid otpauth URI." }
         val type = afterScheme.substring(0, slashIdx).lowercase(Locale.ROOT)
-        require(type == "totp") { "Apenas TOTP (baseado em tempo) é suportado; recebido '$type'." }
+        require(type == "totp") { "Only TOTP (time-based) is supported; got '$type'." }
 
         val rest = afterScheme.substring(slashIdx + 1)
         val qIdx = rest.indexOf('?')
@@ -186,22 +186,22 @@ object TotpVault {
         }
 
         val secret = params["secret"]?.trim().orEmpty()
-        require(secret.isNotEmpty()) { "Parâmetro 'secret' ausente na URI otpauth." }
+        require(secret.isNotEmpty()) { "Missing 'secret' parameter in the otpauth URI." }
         // Validate Base32 immediately
         decodeBase32(secret)
 
         val digits = params["digits"]?.toIntOrNull() ?: 6
-        require(digits == 6) { "Apenas códigos de 6 dígitos são suportados (recebido $digits)." }
+        require(digits == 6) { "Only 6-digit codes are supported (got $digits)." }
 
         val period = (params["period"]?.toIntOrNull() ?: 30).also {
-            require(it == 30 || it == 60) { "Período suportado: 30s ou 60s (recebido ${it}s)." }
+            require(it == 30 || it == 60) { "Supported period: 30s or 60s (got ${it}s)." }
         }
 
         val algoStr = params["algorithm"]?.uppercase(Locale.ROOT) ?: "SHA1"
         val algo = when (algoStr) {
             "SHA1", "SHA-1" -> ALGO_SHA1
             "SHA256", "SHA-256" -> ALGO_SHA256
-            else -> throw IllegalArgumentException("Algoritmo não suportado: $algoStr (use SHA1 ou SHA256).")
+            else -> throw IllegalArgumentException("Unsupported algorithm: $algoStr (use SHA1 or SHA256).")
         }
 
         val colonIdx = decodedPath.indexOf(':')
@@ -212,7 +212,7 @@ object TotpVault {
 
         return Account(
             id = "acc_${System.currentTimeMillis()}_${cleanSecret.hashCode().and(0xFFFF)}",
-            issuer = issuer.ifBlank { pathLabel.ifBlank { "Conta 2FA" } },
+            issuer = issuer.ifBlank { pathLabel.ifBlank { "2FA Account" } },
             label = if (issuer.isNotBlank()) pathLabel else "",
             secretBase32 = cleanSecret,
             algo = algo,
@@ -284,8 +284,8 @@ object TotpVault {
 
     /** RFC 2898 PBKDF2-HMAC-SHA256 (dkLen = 32 bytes -> block index 1 only). */
     fun pbkdf2HmacSha256(password: ByteArray, salt16: ByteArray, iterations: Int): ByteArray {
-        require(password.isNotEmpty()) { "PIN vazio." }
-        require(salt16.size == 16) { "Salt deve ter 16 bytes." }
+        require(password.isNotEmpty()) { "Empty PIN." }
+        require(salt16.size == 16) { "Salt must be 16 bytes." }
         val iters = iterations.coerceIn(1, 16384)
         val mac = Mac.getInstance("HmacSHA256")
         mac.init(SecretKeySpec(password, "HmacSHA256"))
@@ -328,9 +328,9 @@ object TotpVault {
         autoLockSec: Int,
         kdfIterations: Int = DEFAULT_KDF_ITERATIONS,
     ): EncryptedVaultPayload {
-        require(plaintext544.size == VAULT_PAYLOAD_BYTES) { "Payload deve ter $VAULT_PAYLOAD_BYTES bytes." }
-        require(pin.isNotEmpty() && isValidPin(pin)) { "PIN deve ter entre $PIN_MIN_LEN e $PIN_MAX_LEN dígitos." }
-        require(salt16.size == 16) { "Salt deve ter 16 bytes." }
+        require(plaintext544.size == VAULT_PAYLOAD_BYTES) { "Payload must be $VAULT_PAYLOAD_BYTES bytes." }
+        require(pin.isNotEmpty() && isValidPin(pin)) { "PIN must have $PIN_MIN_LEN to $PIN_MAX_LEN digits." }
+        require(salt16.size == 16) { "Salt must be 16 bytes." }
         val safeAutoLock = normalizeAutoLockSec(autoLockSec)
         val safeIters = kdfIterations.coerceIn(1, 16384)
 
@@ -420,7 +420,7 @@ object TotpVault {
     }
 
     fun saveLockSettings(context: Context, settings: LockSettings) {
-        require(isValidPin(settings.pin)) { "PIN inválido." }
+        require(isValidPin(settings.pin)) { "Invalid PIN." }
         val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
         val json = JSONObject()
             .put("pin", settings.pin)
@@ -515,7 +515,7 @@ object TotpVault {
 
     private fun decryptFromKeystore(encoded: String): String {
         val parts = encoded.split(':')
-        require(parts.size == 2) { "Payload cifrado inválido." }
+        require(parts.size == 2) { "Invalid encrypted payload." }
         val iv = Base64.decode(parts[0], Base64.NO_WRAP)
         val ct = Base64.decode(parts[1], Base64.NO_WRAP)
         val cipher = Cipher.getInstance("AES/GCM/NoPadding")
@@ -537,7 +537,7 @@ object TotpVault {
             looksLikeOtpAuthMigrationUri(trimmed) -> parseGoogleAuthMigrationUri(trimmed)
             looksLikeOtpAuthUri(trimmed) -> listOf(parseOtpAuthUri(trimmed))
             else -> throw IllegalArgumentException(
-                "QR Code não é uma conta 2FA válida (esperado otpauth://totp/... ou exportação do Google Authenticator)."
+                "The QR code is not a valid 2FA account (expected otpauth://totp/... or a Google Authenticator export)."
             )
         }
     }
@@ -548,9 +548,9 @@ object TotpVault {
      */
     fun parseGoogleAuthMigrationUri(rawUri: String): List<Account> {
         val trimmed = rawUri.trim()
-        require(looksLikeOtpAuthMigrationUri(trimmed)) { "URI de migração inválida." }
+        require(looksLikeOtpAuthMigrationUri(trimmed)) { "Invalid migration URI." }
         val qIdx = trimmed.indexOf('?')
-        require(qIdx >= 0) { "Parâmetro 'data' ausente na URI de migração." }
+        require(qIdx >= 0) { "Missing 'data' parameter in the migration URI." }
         var rawData = ""
         for (pair in trimmed.substring(qIdx + 1).split('&')) {
             val eq = pair.indexOf('=')
@@ -559,14 +559,14 @@ object TotpVault {
                 break
             }
         }
-        require(rawData.isNotBlank()) { "Parâmetro 'data' ausente na URI de migração." }
+        require(rawData.isNotBlank()) { "Missing 'data' parameter in the migration URI." }
         // Normalize URL-safe Base64 and '+' converted to spaces by URLDecoder
         val normalizedB64 = rawData.trim().replace(' ', '+').replace('-', '+').replace('_', '/')
         val padLen = (4 - (normalizedB64.length % 4)) % 4
         val payload = try {
             java.util.Base64.getDecoder().decode(normalizedB64 + "=".repeat(padLen))
         } catch (_: IllegalArgumentException) {
-            throw IllegalArgumentException("Payload Base64 de migração inválido.")
+            throw IllegalArgumentException("Invalid migration Base64 payload.")
         }
 
         val out = mutableListOf<Account>()
@@ -579,7 +579,7 @@ object TotpVault {
             if (fieldNum == 1 && wireType == 2) {
                 val (lenLong, start) = readProtoVarint(payload, afterTag)
                 val len = lenLong.toInt()
-                require(len >= 0 && start + len <= payload.size) { "Payload Protobuf truncado." }
+                require(len >= 0 && start + len <= payload.size) { "Truncated Protobuf payload." }
                 parseMigrationOtpEntry(payload.copyOfRange(start, start + len), idx++)?.let { out.add(it) }
                 pos = start + len
             } else {
@@ -587,7 +587,7 @@ object TotpVault {
             }
         }
         require(out.isNotEmpty()) {
-            "Nenhuma conta TOTP de 6 dígitos (SHA-1/SHA-256) encontrada neste QR de exportação."
+            "No 6-digit TOTP account (SHA-1/SHA-256) found in this export QR code."
         }
         return out
     }
@@ -608,21 +608,21 @@ object TotpVault {
                 fieldNum == 1 && wireType == 2 -> {
                     val (lenLong, start) = readProtoVarint(buf, afterTag)
                     val len = lenLong.toInt()
-                    require(len >= 0 && start + len <= buf.size) { "Segredo Protobuf truncado." }
+                    require(len >= 0 && start + len <= buf.size) { "Truncated Protobuf secret." }
                     secret = buf.copyOfRange(start, start + len)
                     pos = start + len
                 }
                 fieldNum == 2 && wireType == 2 -> {
                     val (lenLong, start) = readProtoVarint(buf, afterTag)
                     val len = lenLong.toInt()
-                    require(len >= 0 && start + len <= buf.size) { "Nome Protobuf truncado." }
+                    require(len >= 0 && start + len <= buf.size) { "Truncated Protobuf name." }
                     name = String(buf, start, len, Charsets.UTF_8).trim()
                     pos = start + len
                 }
                 fieldNum == 3 && wireType == 2 -> {
                     val (lenLong, start) = readProtoVarint(buf, afterTag)
                     val len = lenLong.toInt()
-                    require(len >= 0 && start + len <= buf.size) { "Emissor Protobuf truncado." }
+                    require(len >= 0 && start + len <= buf.size) { "Truncated Protobuf issuer." }
                     issuer = String(buf, start, len, Charsets.UTF_8).trim()
                     pos = start + len
                 }
@@ -660,7 +660,7 @@ object TotpVault {
                 finalIssuer = name.substring(0, colon).trim()
                 finalLabel = name.substring(colon + 1).trim()
             } else {
-                finalIssuer = name.ifBlank { "Conta 2FA" }
+                finalIssuer = name.ifBlank { "2FA Account" }
                 finalLabel = ""
             }
         } else {
@@ -693,26 +693,26 @@ object TotpVault {
             if ((b and 0x80) == 0) return result to pos
             shift += 7
         }
-        throw IllegalArgumentException("Varint Protobuf inválido.")
+        throw IllegalArgumentException("Invalid Protobuf varint.")
     }
 
     private fun skipProtoField(buf: ByteArray, pos: Int, wireType: Int): Int = when (wireType) {
         0 -> readProtoVarint(buf, pos).second
         1 -> {
-            require(pos + 8 <= buf.size) { "Campo Protobuf de 64 bits truncado." }
+            require(pos + 8 <= buf.size) { "Truncated 64-bit Protobuf field." }
             pos + 8
         }
         2 -> {
             val (lenLong, start) = readProtoVarint(buf, pos)
             val len = lenLong.toInt()
-            require(len >= 0 && start + len <= buf.size) { "Campo Protobuf truncado." }
+            require(len >= 0 && start + len <= buf.size) { "Truncated Protobuf field." }
             start + len
         }
         5 -> {
-            require(pos + 4 <= buf.size) { "Campo Protobuf de 32 bits truncado." }
+            require(pos + 4 <= buf.size) { "Truncated 32-bit Protobuf field." }
             pos + 4
         }
-        else -> throw IllegalArgumentException("Tipo de campo Protobuf desconhecido: $wireType")
+        else -> throw IllegalArgumentException("Unknown Protobuf field type: $wireType")
     }
 
     fun extractUriFromSharedText(text: String): String? {

@@ -31,13 +31,13 @@ object GifOnlineClient {
             id = "GIPHY",
             displayName = "GIPHY",
             portalUrl = "https://developers.giphy.com/dashboard/",
-            keyHint = "Crie uma API Key gratuita (tipo API) em developers.giphy.com",
+            keyHint = "Create a free API Key (type API) at developers.giphy.com",
         ),
         KLIPY(
             id = "KLIPY",
             displayName = "KLIPY",
             portalUrl = "https://partner.klipy.com/",
-            keyHint = "Crie sua App Key gratuita em partner.klipy.com (Stickers & GIFs)",
+            keyHint = "Create your free App Key at partner.klipy.com (Stickers & GIFs)",
         );
 
         companion object {
@@ -47,7 +47,7 @@ object GifOnlineClient {
     }
 
     enum class MediaKind(val label: String) {
-        STICKERS("Stickers (transparente)"),
+        STICKERS("Stickers (transparent)"),
         GIFS("GIFs"),
     }
 
@@ -74,7 +74,7 @@ object GifOnlineClient {
         page: Int = 1,
     ): String {
         val cleanKey = apiKey.trim()
-        require(cleanKey.isNotEmpty()) { "Informe sua chave de API do GIPHY." }
+        require(cleanKey.isNotEmpty()) { "Enter your GIPHY API key." }
         val section = if (kind == MediaKind.STICKERS) "stickers" else "gifs"
         val encKey = urlEncode(cleanKey)
         val safePage = page.coerceAtLeast(1)
@@ -83,7 +83,7 @@ object GifOnlineClient {
         return if (q.isEmpty()) {
             "https://api.giphy.com/v1/$section/trending?api_key=$encKey&limit=$limit&offset=$offset&rating=g"
         } else {
-            "https://api.giphy.com/v1/$section/search?api_key=$encKey&q=${urlEncode(q)}&limit=$limit&offset=$offset&rating=g&lang=pt"
+            "https://api.giphy.com/v1/$section/search?api_key=$encKey&q=${urlEncode(q)}&limit=$limit&offset=$offset&rating=g&lang=en"
         }
     }
 
@@ -95,15 +95,15 @@ object GifOnlineClient {
         page: Int = 1,
     ): String {
         val cleanKey = apiKey.trim()
-        require(cleanKey.isNotEmpty()) { "Informe sua App Key do KLIPY." }
+        require(cleanKey.isNotEmpty()) { "Enter your KLIPY App Key." }
         val section = if (kind == MediaKind.STICKERS) "stickers" else "gifs"
         val encKey = urlEncode(cleanKey)
         val safePage = page.coerceAtLeast(1)
         val q = query.trim()
         return if (q.isEmpty()) {
-            "https://api.klipy.com/api/v1/$encKey/$section/trending?page=$safePage&per_page=$limit&customer_id=band9studio&locale=pt"
+            "https://api.klipy.com/api/v1/$encKey/$section/trending?page=$safePage&per_page=$limit&customer_id=band9studio&locale=en"
         } else {
-            "https://api.klipy.com/api/v1/$encKey/$section/search?page=$safePage&per_page=$limit&q=${urlEncode(q)}&customer_id=band9studio&locale=pt"
+            "https://api.klipy.com/api/v1/$encKey/$section/search?page=$safePage&per_page=$limit&q=${urlEncode(q)}&customer_id=band9studio&locale=en"
         }
     }
 
@@ -140,7 +140,7 @@ object GifOnlineClient {
     fun downloadBytes(rawUrl: String, maxBytes: Int = MAX_DOWNLOAD_BYTES): ByteArray {
         val trimmed = rawUrl.trim()
         require(trimmed.startsWith("https://", ignoreCase = true) || trimmed.startsWith("http://", ignoreCase = true)) {
-            "Use um link válido começando com https:// ou http://"
+            "Use a valid link starting with https:// or http://"
         }
         var currentUrl = trimmed
         var redirects = 0
@@ -157,21 +157,21 @@ object GifOnlineClient {
                 val code = conn.responseCode
                 if (code in 300..399) {
                     val loc = conn.getHeaderField("Location")?.trim()
-                        ?: throw IOException("Redirecionamento HTTP sem destino ($code).")
+                        ?: throw IOException("HTTP redirect with no destination ($code).")
                     val resolved = URL(URL(currentUrl), loc).toString()
                     require(resolved.startsWith("https://", ignoreCase = true) || resolved.startsWith("http://", ignoreCase = true)) {
-                        "Redirecionamento para protocolo não permitido."
+                        "Redirect to a protocol that is not allowed."
                     }
                     currentUrl = resolved
                     redirects++
                     continue
                 }
                 if (code !in 200..299) {
-                    throw IOException("Falha ao baixar imagem (HTTP $code).")
+                    throw IOException("Could not download image (HTTP $code).")
                 }
                 val declaredLen = conn.contentLengthLong
                 if (declaredLen > maxBytes) {
-                    throw IOException("Arquivo muito grande (${declaredLen / 1024 / 1024} MB; limite ${maxBytes / 1024 / 1024} MB).")
+                    throw IOException("File too large (${declaredLen / 1024 / 1024} MB; limit ${maxBytes / 1024 / 1024} MB).")
                 }
                 conn.inputStream.use { input ->
                     val out = ByteArrayOutputStream(if (declaredLen > 0) declaredLen.toInt().coerceAtMost(maxBytes) else 32_768)
@@ -182,19 +182,19 @@ object GifOnlineClient {
                         if (n <= 0) break
                         total += n
                         if (total > maxBytes) {
-                            throw IOException("Arquivo excedeu o limite de ${maxBytes / 1024 / 1024} MB.")
+                            throw IOException("File exceeded the ${maxBytes / 1024 / 1024} MB limit.")
                         }
                         out.write(buf, 0, n)
                     }
                     val bytes = out.toByteArray()
-                    if (bytes.isEmpty()) throw IOException("Resposta vazia do servidor.")
+                    if (bytes.isEmpty()) throw IOException("Empty response from the server.")
                     return bytes
                 }
             } finally {
                 conn.disconnect()
             }
         }
-        throw IOException("Muitos redirecionamentos ao baixar a imagem.")
+        throw IOException("Too many redirects while downloading the image.")
     }
 
     private fun httpGetString(url: String, provider: Provider): String {
@@ -211,9 +211,9 @@ object GifOnlineClient {
             val text = stream?.bufferedReader(Charsets.UTF_8)?.use { it.readText() }.orEmpty()
             when (code) {
                 in 200..299 -> return text
-                401, 403 -> throw IOException("Chave de API ${provider.displayName} inválida ou não autorizada (HTTP $code). Verifique a chave.")
-                429 -> throw IOException("Limite de requisições da chave ${provider.displayName} atingido (HTTP 429). Aguarde um pouco.")
-                else -> throw IOException("Erro na busca ${provider.displayName} (HTTP $code).")
+                401, 403 -> throw IOException("${provider.displayName} API key invalid or not authorized (HTTP $code). Check the key.")
+                429 -> throw IOException("${provider.displayName} key request limit reached (HTTP 429). Wait a moment.")
+                else -> throw IOException("${provider.displayName} search error (HTTP $code).")
             }
         } finally {
             conn.disconnect()

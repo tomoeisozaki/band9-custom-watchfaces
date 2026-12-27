@@ -149,7 +149,7 @@ object CoarseLocationHelper {
         return try {
             val url = String.format(
                 Locale.ROOT,
-                "https://nominatim.openstreetmap.org/reverse?lat=%.4f&lon=%.4f&format=json&zoom=10&accept-language=pt",
+                "https://nominatim.openstreetmap.org/reverse?lat=%.4f&lon=%.4f&format=json&zoom=10&accept-language=en",
                 lat,
                 lon,
             )

@@ -18,7 +18,7 @@ object MinimalEditorialThemes {
 
     fun specFor(theme: ThemeStyle): ThemeLayoutSpec? = when (theme) {
         ThemeStyle.MINIMAL_NOTHING -> ThemeLayoutSpec(
-            label = "Degrau Diagonal",
+            label = "Diagonal Step",
             timeW = 52, timeH = 86,
             timeX = intArrayOf(10, 64, 58, 112),
             timeY = intArrayOf(26, 26, 130, 130),
@@ -36,7 +36,7 @@ object MinimalEditorialThemes {
         )
 
         ThemeStyle.ART_DECO -> ThemeLayoutSpec(
-            label = "Catedral Gatsby",
+            label = "Gatsby Cathedral",
             timeW = 46, timeH = 82,
             timeX = intArrayOf(36, 90, 36, 90),
             timeY = intArrayOf(56, 56, 148, 148),
@@ -55,7 +55,7 @@ object MinimalEditorialThemes {
         )
 
         ThemeStyle.FLIP_CLOCK -> ThemeLayoutSpec(
-            label = "Mesa Braun DN-40",
+            label = "Braun DN-40 Desk",
             timeW = 56, timeH = 90,
             timeX = intArrayOf(24, 92, 24, 92),
             timeY = intArrayOf(21, 21, 119, 119),
@@ -74,7 +74,7 @@ object MinimalEditorialThemes {
         )
 
         ThemeStyle.EINK_PAPER -> ThemeLayoutSpec(
-            label = "Poster Bauhaus",
+            label = "Bauhaus Poster",
             timeW = 50, timeH = 84,
             timeX = intArrayOf(24, 76, 58, 110),
             timeY = intArrayOf(24, 24, 130, 130),
@@ -93,7 +93,7 @@ object MinimalEditorialThemes {
         )
 
         ThemeStyle.RAILWAY_CHRONO -> ThemeLayoutSpec(
-            label = "Estação Suíça",
+            label = "Swiss Station",
             timeW = 34, timeH = 76,
             timeX = intArrayOf(10, 46, 92, 128),
             timeY = intArrayOf(84, 84, 84, 84),
@@ -113,7 +113,7 @@ object MinimalEditorialThemes {
         )
 
         ThemeStyle.NORDIC_MINIMAL -> ThemeLayoutSpec(
-            label = "Horizonte Nórdico",
+            label = "Nordic Horizon",
             timeW = 52, timeH = 86,
             timeX = intArrayOf(30, 90, 30, 90),
             timeY = intArrayOf(60, 60, 154, 154),
@@ -132,7 +132,7 @@ object MinimalEditorialThemes {
         )
 
         ThemeStyle.METRO_SWISS -> ThemeLayoutSpec(
-            label = "Placa de Metrô",
+            label = "Subway Sign",
             timeW = 48, timeH = 82,
             timeX = intArrayOf(10, 62, 10, 62),
             timeY = intArrayOf(56, 56, 148, 148),
@@ -152,7 +152,7 @@ object MinimalEditorialThemes {
         )
 
         ThemeStyle.ULTRA_ECO_1HZ -> ThemeLayoutSpec(
-            label = "Maximalista 1Hz",
+            label = "Maximalist 1Hz",
             timeW = 64, timeH = 104,
             timeX = intArrayOf(18, 90, 18, 90),
             timeY = intArrayOf(30, 30, 142, 142),
@@ -171,7 +171,7 @@ object MinimalEditorialThemes {
         )
 
         // CHRONO_ATELIER uses the signature Editorial 1Hz layout directly
-        ThemeStyle.CHRONO_ATELIER -> WatchfaceThemes.LayoutMode.ASYMMETRIC_EDITORIAL.toSpec().copy(label = "Atelier Assimétrico")
+        ThemeStyle.CHRONO_ATELIER -> WatchfaceThemes.LayoutMode.ASYMMETRIC_EDITORIAL.toSpec().copy(label = "Asymmetric Atelier")
 
         else -> null
     }

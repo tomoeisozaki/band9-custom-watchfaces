@@ -1028,7 +1028,7 @@ object RetroLcdGenerator {
             val tag = when (barMode) {
                 BarMode.STEPS_GOAL -> {
                     val g = stepsGoal.coerceIn(1000, 50000)
-                    if (g % 1000 == 0) "META ${g / 1000}K" else "META ${g / 1000}.${(g % 1000) / 100}K"
+                    if (g % 1000 == 0) "GOAL ${g / 1000}K" else "GOAL ${g / 1000}.${(g % 1000) / 100}K"
                 }
                 BarMode.BATTERY -> "BAT · 1HZ"
                 BarMode.SEC60 -> "CHRONO 60S"

@@ -27,8 +27,8 @@ object VoipCallMuteParser {
     enum class VoipApp(val displayName: String) {
         TEAMS("Teams"),
         DISCORD("Discord"),
-        GENERIC_VOIP("Chamada VoIP"),
-        CELLULAR("Ligação"),
+        GENERIC_VOIP("VoIP Call"),
+        CELLULAR("Phone Call"),
     }
 
     enum class ActionKind {
@@ -299,14 +299,14 @@ object VoipCallMuteParser {
         effectiveMuted: Boolean,
     ): WatchMediaProjection {
         val title = when {
-            call.isDeafened -> "ENSURDECIDO"
-            effectiveMuted -> "MIC MUTADO"
-            else -> "MIC ATIVO"
+            call.isDeafened -> "DEAFENED"
+            effectiveMuted -> "MIC MUTED"
+            else -> "MIC LIVE"
         }
         val hint = when {
-            call.isDeafened -> "Ouvir"
-            effectiveMuted -> "Falar"
-            else -> "Mutar"
+            call.isDeafened -> "Undeafen"
+            effectiveMuted -> "Unmute"
+            else -> "Mute"
         }
         return WatchMediaProjection(
             isPlaying = !effectiveMuted && !call.isDeafened,

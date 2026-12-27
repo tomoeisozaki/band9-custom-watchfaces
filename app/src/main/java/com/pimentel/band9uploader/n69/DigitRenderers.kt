@@ -55,27 +55,31 @@ object DigitRenderers {
         9 to listOf("01110", "11011", "11011", "01111", "00011", "00011", "01110"),
     )
 
-    private val WEEKDAY_PTBR = arrayOf("DOM", "SEG", "TER", "QUA", "QUI", "SEX", "SAB")
+    private val WEEKDAY_EN = arrayOf("SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT")
 
     private val WDAY_FONT_5X7 = mapOf(
         'A' to listOf("01110", "10001", "10001", "11111", "10001", "10001", "10001"),
         'B' to listOf("11110", "10001", "10001", "11110", "10001", "10001", "11110"),
         'D' to listOf("11110", "10001", "10001", "10001", "10001", "10001", "11110"),
         'E' to listOf("11111", "10000", "10000", "11110", "10000", "10000", "11111"),
+        'F' to listOf("11111", "10000", "10000", "11110", "10000", "10000", "10000"),
         'G' to listOf("01110", "10001", "10000", "10111", "10001", "10001", "01110"),
+        'H' to listOf("10001", "10001", "10001", "11111", "10001", "10001", "10001"),
         'I' to listOf("01110", "00100", "00100", "00100", "00100", "00100", "01110"),
         'M' to listOf("10001", "11011", "10101", "10101", "10001", "10001", "10001"),
+        'N' to listOf("10001", "11001", "10101", "10101", "10011", "10001", "10001"),
         'O' to listOf("01110", "10001", "10001", "10001", "10001", "10001", "01110"),
         'Q' to listOf("01110", "10001", "10001", "10001", "10101", "10010", "01101"),
         'R' to listOf("11110", "10001", "10001", "11110", "10100", "10010", "10001"),
         'S' to listOf("01111", "10000", "10000", "01110", "00001", "00001", "11110"),
         'T' to listOf("11111", "00100", "00100", "00100", "00100", "00100", "00100"),
         'U' to listOf("10001", "10001", "10001", "10001", "10001", "10001", "01110"),
+        'W' to listOf("10001", "10001", "10001", "10101", "10101", "10101", "01010"),
         'X' to listOf("10001", "10001", "01010", "00100", "01010", "10001", "10001"),
     )
 
     /**
-     * Render a crisp 38x14 PT-BR weekday sprite ("DOM".."SÁB") tailored to the theme's DigitStyle.
+     * Render a crisp 38x14 English weekday sprite ("SUN".."SAT") tailored to the theme's DigitStyle.
      * Updated only once every 24 hours by Engine v3 (zero watch battery cost!).
      */
     fun renderWeekdaySprite(
@@ -91,7 +95,7 @@ object DigitRenderers {
         val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
         val c = Canvas(bmp)
         val p = Paint().apply { isAntiAlias = false; this.style = Paint.Style.FILL }
-        val label = WEEKDAY_PTBR[dayIndex.coerceIn(0, 6)]
+        val label = WEEKDAY_EN[dayIndex.coerceIn(0, 6)]
         val textCol = if (dayIndex == 0) accent else ink
 
         // Subtle themed framing/decoration
@@ -124,16 +128,6 @@ object DigitRenderers {
         for (ci in label.indices) {
             val glyph = WDAY_FONT_5X7[label[ci]] ?: continue
             val gx = startX + ci * 7
-            // Crisp acute accent mark above 'A' in SÁB
-            if (dayIndex == 6 && ci == 1) {
-                if (shadow != null) {
-                    p.color = shadow
-                    c.drawRect((gx + 3).toFloat(), 2f, (gx + 5).toFloat(), 3f, p)
-                }
-                p.color = textCol
-                c.drawRect((gx + 2).toFloat(), 1f, (gx + 4).toFloat(), 2f, p)
-                c.drawRect((gx + 1).toFloat(), 2f, (gx + 3).toFloat(), 3f, p)
-            }
             for (r in glyph.indices) {
                 for (col in glyph[r].indices) {
                     if (glyph[r][col] != '1') continue

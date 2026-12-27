@@ -33,7 +33,7 @@ object AnalogWeatherThemes {
 
     fun specFor(theme: ThemeStyle): ThemeLayoutSpec? = when (theme) {
         ThemeStyle.CHRONO_ANALOG -> ThemeLayoutSpec(
-            label = "Analógico Clássico",
+            label = "Classic Analog",
             timeW = 2, timeH = 2,
             timeX = intArrayOf(12, 47, 93, 128),
             timeY = intArrayOf(204, 204, 204, 204),
@@ -60,7 +60,7 @@ object AnalogWeatherThemes {
         )
 
         ThemeStyle.BAUHAUS_ANALOG -> ThemeLayoutSpec(
-            label = "Bauhaus Analógico",
+            label = "Bauhaus Analog",
             timeW = 2, timeH = 2,
             timeX = intArrayOf(12, 47, 93, 128),
             timeY = intArrayOf(204, 204, 204, 204),
@@ -87,7 +87,7 @@ object AnalogWeatherThemes {
         )
 
         ThemeStyle.PILOT_CHRONO -> ThemeLayoutSpec(
-            label = "Flieger Aviação",
+            label = "Flieger Aviation",
             timeW = 2, timeH = 2,
             timeX = intArrayOf(12, 47, 93, 128),
             timeY = intArrayOf(204, 204, 204, 204),
@@ -114,7 +114,7 @@ object AnalogWeatherThemes {
         )
 
         ThemeStyle.WEATHER_HORIZON -> ThemeLayoutSpec(
-            label = "Horizonte Clima",
+            label = "Weather Horizon",
             timeW = 34, timeH = 76,
             timeX = intArrayOf(10, 46, 92, 128),
             timeY = intArrayOf(138, 138, 138, 138),
@@ -133,7 +133,7 @@ object AnalogWeatherThemes {
         )
 
         ThemeStyle.SKY_MINIMAL -> ThemeLayoutSpec(
-            label = "Céu Minimal 1Hz",
+            label = "Minimal Sky 1Hz",
             timeW = 48, timeH = 80,
             timeX = intArrayOf(12, 62, 12, 62),
             timeY = intArrayOf(54, 54, 144, 144),
@@ -398,12 +398,12 @@ object AnalogWeatherThemes {
                 canvas.drawRoundRect(RectF(14f, 34f, 66f, 86f), 12f, 12f, paint)
 
                 RetroLcdGenerator.drawSmallText(bmp, cleanTitle, 16, 18, p.accentPrimary)
-                RetroLcdGenerator.drawSmallText(bmp, "CLIMA AO VIVO", 76, 88, p.rule)
+                RetroLcdGenerator.drawSmallText(bmp, "LIVE WEATHER", 76, 88, p.rule)
 
                 // Crisp divider & lower footer card
                 paint.color = p.rule
                 canvas.drawRect(14f, 232f, 158f, 233f, paint)
-                val barLbl = if (barMode == BarMode.STEPS_GOAL) "PASSOS" else "BATERIA"
+                val barLbl = if (barMode == BarMode.STEPS_GOAL) "STEPS" else "BATTERY"
                 RetroLcdGenerator.drawSmallText(bmp, barLbl, 19, 264, p.accentSecondary)
                 paint.color = p.rule
                 canvas.drawRect(14f, 278f, 158f, 279f, paint)

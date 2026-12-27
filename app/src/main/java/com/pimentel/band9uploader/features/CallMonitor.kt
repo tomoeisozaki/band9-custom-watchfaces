@@ -58,7 +58,7 @@ class CallMonitor(
             notifiedNumberForCurrentRing = true
             ringingActive = true
             val name = if (number.isNotBlank()) lookupContactName(number) else ""
-            onIncomingCall(name.ifBlank { number.ifBlank { "Chamada recebida" } }, number)
+            onIncomingCall(name.ifBlank { number.ifBlank { "Incoming call" } }, number)
         }
     }
 
@@ -77,7 +77,7 @@ class CallMonitor(
             )
             started = true
         } catch (e: Exception) {
-            onLog("Aviso CallMonitor: ${e.message}")
+            onLog("CallMonitor warning: ${e.message}")
         }
     }
 
@@ -104,18 +104,18 @@ class CallMonitor(
                 if (ContextCompat.checkSelfPermission(context, Manifest.permission.ANSWER_PHONE_CALLS) == PackageManager.PERMISSION_GRANTED) {
                     @Suppress("DEPRECATION")
                     tm.endCall()
-                    onLog("Chamada rejeitada a partir da pulseira.")
+                    onLog("Call rejected from the band.")
                 } else {
-                    onLog("Conceda permissão de chamadas (ANSWER_PHONE_CALLS) para rejeitar pela pulseira.")
+                    onLog("Grant the call permission (ANSWER_PHONE_CALLS) to reject calls from the band.")
                 }
             } else {
                 if (ContextCompat.checkSelfPermission(context, Manifest.permission.ANSWER_PHONE_CALLS) == PackageManager.PERMISSION_GRANTED) {
                     tm.silenceRinger()
-                    onLog("Toque silenciado a partir da pulseira.")
+                    onLog("Ringer silenced from the band.")
                 }
             }
         } catch (e: Exception) {
-            onLog("Aviso controle de chamada: ${e.message}")
+            onLog("Call control warning: ${e.message}")
         }
     }
 

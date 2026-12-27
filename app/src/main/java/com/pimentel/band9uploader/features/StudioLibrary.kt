@@ -25,8 +25,8 @@ object StudioLibrary {
     private const val THUMB_FILE = "thumb.png"
 
     enum class Kind(val wire: String, val badge: String) {
-        THEME("THEME", "★ SALVO"),
-        PHOTO("PHOTO", "🖼 FOTO"),
+        THEME("THEME", "★ SAVED"),
+        PHOTO("PHOTO", "🖼 PHOTO"),
         GIF("GIF", "🎞 GIF"),
     }
 
@@ -358,7 +358,7 @@ object StudioLibrary {
 
         return SavedWatchface(
             id = id,
-            name = (m["name"] as? String)?.ifBlank { "Meu Tema" } ?: "Meu Tema",
+            name = (m["name"] as? String)?.ifBlank { "My Theme" } ?: "My Theme",
             kind = kind,
             createdAtMs = (m["createdAtMs"] as? Number)?.toLong() ?: 0L,
             themeName = theme,

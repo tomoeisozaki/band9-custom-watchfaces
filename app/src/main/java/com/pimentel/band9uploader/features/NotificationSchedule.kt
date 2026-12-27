@@ -23,13 +23,13 @@ object NotificationSchedule {
     const val WEEKENDS = DAY_SUN or DAY_SAT
 
     private val DISPLAY_DAY_ORDER = arrayOf(
-        DAY_MON to "Seg",
-        DAY_TUE to "Ter",
-        DAY_WED to "Qua",
-        DAY_THU to "Qui",
-        DAY_FRI to "Sex",
-        DAY_SAT to "Sáb",
-        DAY_SUN to "Dom",
+        DAY_MON to "Mon",
+        DAY_TUE to "Tue",
+        DAY_WED to "Wed",
+        DAY_THU to "Thu",
+        DAY_FRI to "Fri",
+        DAY_SAT to "Sat",
+        DAY_SUN to "Sun",
     )
 
     data class Rule(
@@ -140,10 +140,10 @@ object NotificationSchedule {
     fun formatDays(daysMask: Int): String {
         val mask = daysMask and ALL_DAYS
         return when (mask) {
-            0 -> "Nenhum dia"
-            ALL_DAYS -> "Todos os dias"
-            WEEKDAYS -> "Seg–Sex"
-            WEEKENDS -> "Sáb, Dom"
+            0 -> "No days"
+            ALL_DAYS -> "Every day"
+            WEEKDAYS -> "Mon–Fri"
+            WEEKENDS -> "Sat, Sun"
             else -> DISPLAY_DAY_ORDER
                 .filter { (bit, _) -> (mask and bit) != 0 }
                 .joinToString(", ") { (_, label) -> label }

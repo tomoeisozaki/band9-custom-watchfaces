@@ -74,7 +74,7 @@ class PcBridgeTileService : TileService() {
         when {
             !configured -> {
                 tile.state = Tile.STATE_INACTIVE
-                tile.subtitle = "Parear QR"
+                tile.subtitle = "Pair QR"
             }
             prefs.pcBridgeEnabled -> {
                 tile.state = Tile.STATE_ACTIVE
@@ -82,7 +82,7 @@ class PcBridgeTileService : TileService() {
             }
             else -> {
                 tile.state = Tile.STATE_INACTIVE
-                tile.subtitle = "Desligado"
+                tile.subtitle = "Off"
             }
         }
         tile.updateTile()

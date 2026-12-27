@@ -16,21 +16,21 @@ object WatchfaceThemes {
         NIXIE_TUBE("Nixie Tube"),
         PIXEL_8BIT("Pixel 8-Bit"),
         COCKPIT_TECH("Cockpit"),
-        RACING_ITALIC("Racing Itálico"),
+        RACING_ITALIC("Racing Italic"),
         BAUHAUS_SANS("Bauhaus Sans"),
         POCKET_ROUND("Pocket Round"),
-        PORTAL_NEON("Portal Neon"),
+        PORTAL_NEON("Neon Portal"),
         PET_PIXEL("Pet Pixel"),
         COMIC_BOLD("Comic Bold"),
         FLIP_CARD("Flip Card"),
         SYNTH_CHROME("Synth Chrome"),
-        DECO_DOUBLE("Art Déco"),
-        STENCIL_MIL("Stencil Militar"),
+        DECO_DOUBLE("Art Deco"),
+        STENCIL_MIL("Military Stencil"),
     }
 
     enum class WeatherIconStyle(val label: String) {
-        AUTO("Auto (fonte)"),
-        SOLID("Clássico"),
+        AUTO("Auto (font)"),
+        SOLID("Classic"),
         LINE_NEON("Linear / Neon"),
         PIXEL("Pixel 8-Bit"),
         DOT_MATRIX("Dot-Matrix");
@@ -61,14 +61,14 @@ object WatchfaceThemes {
     }
 
     enum class WeatherColorMode(val label: String) {
-        COLORFUL("Colorido"),
-        MONO_INK("Cor do relógio"),
+        COLORFUL("Colorful"),
+        MONO_INK("Clock color"),
     }
 
     enum class WeatherSizePreset(val label: String, val px: Int) {
-        SMALL("P (20px)", 20),
+        SMALL("S (20px)", 20),
         MEDIUM("M (24px)", 24),
-        LARGE("G (32px)", 32),
+        LARGE("L (32px)", 32),
     }
 
     data class ColorPalette(
@@ -91,15 +91,15 @@ object WatchfaceThemes {
     )
 
     enum class ThemeCategory(val label: String) {
-        ALL("Todos"),
-        FAVORITES("★ Salvos"),
+        ALL("All"),
+        FAVORITES("★ Saved"),
         ECO_1HZ("1 Hz Eco"),
-        ANALOG_WEATHER("Clima & Analóg."),
+        ANALOG_WEATHER("Weather & Analog"),
         MINIMAL("Minimal"),
-        RETRO("Retrô"),
-        STAGE("Arte"),
-        INSTRUMENT("Tático"),
-        ANIMATED("Animados"),
+        RETRO("Retro"),
+        STAGE("Art"),
+        INSTRUMENT("Tactical"),
+        ANIMATED("Animated"),
     }
 
     enum class WdayMode(val wireCode: Int) {
@@ -111,7 +111,7 @@ object WatchfaceThemes {
     enum class BarMode(val wireCode: Int, val shortLabel: String) {
         OFF(0, ""),
         SEC60(1, "60S"),
-        STEPS_GOAL(2, "PASSOS"),
+        STEPS_GOAL(2, "STEPS"),
         BATTERY(3, "BAT"),
     }
 
@@ -235,7 +235,7 @@ object WatchfaceThemes {
         val warnH: Int = 3,
     ) {
         CLASSIC_SPLIT(
-            label = "Clássico",
+            label = "Classic",
             timeW = 32, timeH = 76,
             timeX = intArrayOf(12, 47, 93, 128),
             timeY = intArrayOf(204, 204, 204, 204),
@@ -247,7 +247,7 @@ object WatchfaceThemes {
             barY = 166, warnY = 309,
         ),
         STACKED_BIG(
-            label = "Hora XXL",
+            label = "XXL Time",
             timeW = 48, timeH = 82,
             timeX = intArrayOf(34, 90, 34, 90),
             timeY = intArrayOf(36, 36, 118, 118),
@@ -259,7 +259,7 @@ object WatchfaceThemes {
             barY = 240, barH = 9, warnY = 25,
         ),
         TACHOMETER_TOP(
-            label = "Painel Topo",
+            label = "Top Panel",
             timeW = 32, timeH = 76,
             timeX = intArrayOf(12, 47, 93, 128),
             timeY = intArrayOf(74, 74, 74, 74),
@@ -271,7 +271,7 @@ object WatchfaceThemes {
             barY = 16, warnY = 310,
         ),
         CHARACTER_STAGE(
-            label = "Palco Arte",
+            label = "Art Stage",
             timeW = 28, timeH = 60,
             timeX = intArrayOf(16, 48, 96, 128),
             timeY = intArrayOf(30, 30, 30, 30),
@@ -303,7 +303,7 @@ object WatchfaceThemes {
             warnX = 132, warnY = 126, warnW = 24, warnH = 3,
         ),
         PHOTO_CLEAN(
-            label = "Foto Limpa 1Hz",
+            label = "Clean Photo 1Hz",
             timeW = 28, timeH = 60,
             timeX = intArrayOf(16, 48, 96, 128),
             timeY = intArrayOf(214, 214, 214, 214),
@@ -374,7 +374,7 @@ object WatchfaceThemes {
                     bannerBg = 0xFF111315.toInt(), bannerText = 0xFFE6ECF2.toInt(),
                 ),
                 ColorPalette(
-                    id = "indiglo", displayName = "Indiglo Azul",
+                    id = "indiglo", displayName = "Indiglo Blue",
                     bgOuter = 0xFF0E1419.toInt(), panelBase = 0xFF5FC6B8.toInt(), panelAlt = 0xFF57BDB0.toInt(),
                     panelBorder = 0xFF3E958A.toInt(), ghost = 0xFF50B4A6.toInt(), rule = 0xFF2E786E.toInt(),
                     dropShadow = 0xFF429D90.toInt(), ink = 0xFF0A2422.toInt(), inkCore = 0xFF0A2422.toInt(),
@@ -390,7 +390,7 @@ object WatchfaceThemes {
                     bannerBg = 0xFF1C1E22.toInt(), bannerText = 0xFFECEEF0.toInt(),
                 ),
                 ColorPalette(
-                    id = "amber", displayName = "Âmbar Retrô",
+                    id = "amber", displayName = "Retro Amber",
                     bgOuter = 0xFF120C07.toInt(), panelBase = 0xFF24160A.toInt(), panelAlt = 0xFF1E1208.toInt(),
                     panelBorder = 0xFF462A10.toInt(), ghost = 0xFF3B2410.toInt(), rule = 0xFF7A4B16.toInt(),
                     dropShadow = 0xFF4D2D0C.toInt(), ink = 0xFFFFAA2B.toInt(), inkCore = 0xFFFFD480.toInt(),
@@ -398,7 +398,7 @@ object WatchfaceThemes {
                     bannerBg = 0xFF140D07.toInt(), bannerText = 0xFFFFE5BA.toInt(),
                 ),
                 ColorPalette(
-                    id = "silver", displayName = "Prata Clássico",
+                    id = "silver", displayName = "Classic Silver",
                     bgOuter = 0xFF16191D.toInt(), panelBase = 0xFFB8C0C4.toInt(), panelAlt = 0xFFAFB7BB.toInt(),
                     panelBorder = 0xFF8F989C.toInt(), ghost = 0xFFA5AEB2.toInt(), rule = 0xFF757E84.toInt(),
                     dropShadow = 0xFF949DA2.toInt(), ink = 0xFF161A1D.toInt(), inkCore = 0xFF161A1D.toInt(),
@@ -406,7 +406,7 @@ object WatchfaceThemes {
                     bannerBg = 0xFF14181C.toInt(), bannerText = 0xFFF1F5F9.toInt(),
                 ),
                 ColorPalette(
-                    id = "stealth", displayName = "Stealth Escuro",
+                    id = "stealth", displayName = "Dark Stealth",
                     bgOuter = 0xFF0A0C0F.toInt(), panelBase = 0xFF13171B.toInt(), panelAlt = 0xFF101418.toInt(),
                     panelBorder = 0xFF273039.toInt(), ghost = 0xFF222A31.toInt(), rule = 0xFF394652.toInt(),
                     dropShadow = 0xFF090B0D.toInt(), ink = 0xFFD9F99D.toInt(), inkCore = 0xFFECFCCB.toInt(),
@@ -426,7 +426,7 @@ object WatchfaceThemes {
             supportsGhosts = true,
             palettes = listOf(
                 ColorPalette(
-                    id = "nothing_white", displayName = "Nothing Branco",
+                    id = "nothing_white", displayName = "Nothing White",
                     bgOuter = 0xFF000000.toInt(), panelBase = 0xFF050506.toInt(), panelAlt = 0xFF0D0E10.toInt(),
                     panelBorder = 0xFF262629.toInt(), ghost = 0xFF1A1B1E.toInt(), rule = 0xFF2E3036.toInt(),
                     dropShadow = 0xFF000000.toInt(), ink = 0xFFF5F5F7.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -435,7 +435,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFD71921.toInt(),
                 ),
                 ColorPalette(
-                    id = "nothing_red", displayName = "Vermelho Glyph",
+                    id = "nothing_red", displayName = "Glyph Red",
                     bgOuter = 0xFF000000.toInt(), panelBase = 0xFF060405.toInt(), panelAlt = 0xFF120A0C.toInt(),
                     panelBorder = 0xFF3A181C.toInt(), ghost = 0xFF241013.toInt(), rule = 0xFF471C22.toInt(),
                     dropShadow = 0xFF000000.toInt(), ink = 0xFFFF3B45.toInt(), inkCore = 0xFFFF8A90.toInt(),
@@ -443,7 +443,7 @@ object WatchfaceThemes {
                     bannerBg = 0xFF000000.toInt(), bannerText = 0xFFFFFFFF.toInt(),
                 ),
                 ColorPalette(
-                    id = "nothing_ice", displayName = "Gelo Minimal",
+                    id = "nothing_ice", displayName = "Minimal Ice",
                     bgOuter = 0xFF000000.toInt(), panelBase = 0xFF04070A.toInt(), panelAlt = 0xFF0A1218.toInt(),
                     panelBorder = 0xFF1D303F.toInt(), ghost = 0xFF14212C.toInt(), rule = 0xFF264052.toInt(),
                     dropShadow = 0xFF000000.toInt(), ink = 0xFFBAE6FD.toInt(), inkCore = 0xFFE0F2FE.toInt(),
@@ -451,7 +451,7 @@ object WatchfaceThemes {
                     bannerBg = 0xFF000000.toInt(), bannerText = 0xFFE0F2FE.toInt(),
                 ),
                 ColorPalette(
-                    id = "nothing_gold", displayName = "Ouro Puro",
+                    id = "nothing_gold", displayName = "Pure Gold",
                     bgOuter = 0xFF000000.toInt(), panelBase = 0xFF070604.toInt(), panelAlt = 0xFF12100A.toInt(),
                     panelBorder = 0xFF3B311B.toInt(), ghost = 0xFF231D11.toInt(), rule = 0xFF4F4124.toInt(),
                     dropShadow = 0xFF000000.toInt(), ink = 0xFFFDE047.toInt(), inkCore = 0xFFFEF08A.toInt(),
@@ -471,7 +471,7 @@ object WatchfaceThemes {
             supportsGhosts = true,
             palettes = listOf(
                 ColorPalette(
-                    id = "cyber_cyan", displayName = "Neon Ciano",
+                    id = "cyber_cyan", displayName = "Neon Cyan",
                     bgOuter = 0xFF050A12.toInt(), panelBase = 0xFF08111E.toInt(), panelAlt = 0xFF0D1B2E.toInt(),
                     panelBorder = 0xFF00E5FF.toInt(), ghost = 0xFF122840.toInt(), rule = 0xFF164E63.toInt(),
                     dropShadow = 0xFF042F3D.toInt(), ink = 0xFF00F0FF.toInt(), inkCore = 0xFFB8FBFF.toInt(),
@@ -517,7 +517,7 @@ object WatchfaceThemes {
             supportsGhosts = false,
             palettes = listOf(
                 ColorPalette(
-                    id = "crt_vault", displayName = "Vault Verde",
+                    id = "crt_vault", displayName = "Vault Green",
                     bgOuter = 0xFF040A05.toInt(), panelBase = 0xFF07150A.toInt(), panelAlt = 0xFF0B1F0F.toInt(),
                     panelBorder = 0xFF1C6B2D.toInt(), ghost = 0xFF123018.toInt(), rule = 0xFF1E5E2B.toInt(),
                     dropShadow = 0xFF0D3816.toInt(), ink = 0xFF33FF66.toInt(), inkCore = 0xFFB8FFCA.toInt(),
@@ -525,7 +525,7 @@ object WatchfaceThemes {
                     bannerBg = 0xFF061209.toInt(), bannerText = 0xFF33FF66.toInt(),
                 ),
                 ColorPalette(
-                    id = "crt_amber", displayName = "Fósforo Âmbar",
+                    id = "crt_amber", displayName = "Amber Phosphor",
                     bgOuter = 0xFF0B0702.toInt(), panelBase = 0xFF160E04.toInt(), panelAlt = 0xFF211506.toInt(),
                     panelBorder = 0xFF7A480B.toInt(), ghost = 0xFF332009.toInt(), rule = 0xFF6B3E0A.toInt(),
                     dropShadow = 0xFF3D2306.toInt(), ink = 0xFFFFB000.toInt(), inkCore = 0xFFFFE08A.toInt(),
@@ -533,7 +533,7 @@ object WatchfaceThemes {
                     bannerBg = 0xFF140C03.toInt(), bannerText = 0xFFFFB000.toInt(),
                 ),
                 ColorPalette(
-                    id = "crt_ibm", displayName = "IBM Azul",
+                    id = "crt_ibm", displayName = "IBM Blue",
                     bgOuter = 0xFF040812.toInt(), panelBase = 0xFF081224.toInt(), panelAlt = 0xFF0D1B36.toInt(),
                     panelBorder = 0xFF2563EB.toInt(), ghost = 0xFF15294F.toInt(), rule = 0xFF1D4ED8.toInt(),
                     dropShadow = 0xFF102447.toInt(), ink = 0xFF60A5FA.toInt(), inkCore = 0xFFDBEAFE.toInt(),
@@ -541,7 +541,7 @@ object WatchfaceThemes {
                     bannerBg = 0xFF071020.toInt(), bannerText = 0xFF93C5FD.toInt(),
                 ),
                 ColorPalette(
-                    id = "crt_vt100", displayName = "VT100 Branco",
+                    id = "crt_vt100", displayName = "VT100 White",
                     bgOuter = 0xFF07080A.toInt(), panelBase = 0xFF101215.toInt(), panelAlt = 0xFF181B20.toInt(),
                     panelBorder = 0xFF525864.toInt(), ghost = 0xFF262A30.toInt(), rule = 0xFF474D57.toInt(),
                     dropShadow = 0xFF22262C.toInt(), ink = 0xFFE5E7EB.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -561,7 +561,7 @@ object WatchfaceThemes {
             supportsGhosts = true,
             palettes = listOf(
                 ColorPalette(
-                    id = "gshock_red", displayName = "Stealth Vermelho",
+                    id = "gshock_red", displayName = "Stealth Red",
                     bgOuter = 0xFF101214.toInt(), panelBase = 0xFF181B1F.toInt(), panelAlt = 0xFF22262C.toInt(),
                     panelBorder = 0xFF383E47.toInt(), ghost = 0xFF262B31.toInt(), rule = 0xFF434A54.toInt(),
                     dropShadow = 0xFF0A0C0E.toInt(), ink = 0xFFF3F4F6.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -570,7 +570,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFEF4444.toInt(),
                 ),
                 ColorPalette(
-                    id = "gshock_olive", displayName = "Oliva Militar",
+                    id = "gshock_olive", displayName = "Military Olive",
                     bgOuter = 0xFF1B1F16.toInt(), panelBase = 0xFF262C1E.toInt(), panelAlt = 0xFF313928.toInt(),
                     panelBorder = 0xFF4D583F.toInt(), ghost = 0xFF363E2C.toInt(), rule = 0xFF5D6B4C.toInt(),
                     dropShadow = 0xFF12160E.toInt(), ink = 0xFFE7EDDA.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -579,7 +579,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFF59E0B.toInt(),
                 ),
                 ColorPalette(
-                    id = "gshock_rescue", displayName = "Laranja Resgate",
+                    id = "gshock_rescue", displayName = "Rescue Orange",
                     bgOuter = 0xFF141416.toInt(), panelBase = 0xFF1B1C20.toInt(), panelAlt = 0xFF25272C.toInt(),
                     panelBorder = 0xFFEA580C.toInt(), ghost = 0xFF2B2D33.toInt(), rule = 0xFF4B4F58.toInt(),
                     dropShadow = 0xFF0B0B0D.toInt(), ink = 0xFFFFEDD5.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -588,7 +588,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFF97316.toInt(),
                 ),
                 ColorPalette(
-                    id = "gshock_navy", displayName = "Azul Tático",
+                    id = "gshock_navy", displayName = "Tactical Blue",
                     bgOuter = 0xFF0C121D.toInt(), panelBase = 0xFF121B2B.toInt(), panelAlt = 0xFF1A263D.toInt(),
                     panelBorder = 0xFF334E7A.toInt(), ghost = 0xFF1F2E47.toInt(), rule = 0xFF3B5A8C.toInt(),
                     dropShadow = 0xFF080D16.toInt(), ink = 0xFFE2EEFF.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -609,7 +609,7 @@ object WatchfaceThemes {
             supportsGhosts = true,
             palettes = listOf(
                 ColorPalette(
-                    id = "nixie_orange", displayName = "Nixie Laranja",
+                    id = "nixie_orange", displayName = "Nixie Orange",
                     bgOuter = 0xFF0C0705.toInt(), panelBase = 0xFF160D09.toInt(), panelAlt = 0xFF21140E.toInt(),
                     panelBorder = 0xFF5C351E.toInt(), ghost = 0xFF2E1C12.toInt(), rule = 0xFF4F2C18.toInt(),
                     dropShadow = 0xFF7A2800.toInt(), ink = 0xFFFF6A00.toInt(), inkCore = 0xFFFFE6A8.toInt(),
@@ -617,7 +617,7 @@ object WatchfaceThemes {
                     bannerBg = 0xFF120B07.toInt(), bannerText = 0xFFFFCFA3.toInt(),
                 ),
                 ColorPalette(
-                    id = "vfd_cyan", displayName = "VFD Ciano 80s",
+                    id = "vfd_cyan", displayName = "VFD Cyan 80s",
                     bgOuter = 0xFF050B0D.toInt(), panelBase = 0xFF081418.toInt(), panelAlt = 0xFF0D2026.toInt(),
                     panelBorder = 0xFF1E5A68.toInt(), ghost = 0xFF142D34.toInt(), rule = 0xFF1C4E59.toInt(),
                     dropShadow = 0xFF0A4D52.toInt(), ink = 0xFF38F8E2.toInt(), inkCore = 0xFFD8FFF9.toInt(),
@@ -625,7 +625,7 @@ object WatchfaceThemes {
                     bannerBg = 0xFF071114.toInt(), bannerText = 0xFFCCFBF1.toInt(),
                 ),
                 ColorPalette(
-                    id = "vfd_emerald", displayName = "VFD Esmeralda",
+                    id = "vfd_emerald", displayName = "VFD Emerald",
                     bgOuter = 0xFF050C08.toInt(), panelBase = 0xFF08170F.toInt(), panelAlt = 0xFF0E2619.toInt(),
                     panelBorder = 0xFF1F6641.toInt(), ghost = 0xFF143322.toInt(), rule = 0xFF1C5738.toInt(),
                     dropShadow = 0xFF0B4A27.toInt(), ink = 0xFF34F595.toInt(), inkCore = 0xFFD4FFE8.toInt(),
@@ -633,7 +633,7 @@ object WatchfaceThemes {
                     bannerBg = 0xFF07130C.toInt(), bannerText = 0xFFD1FAE5.toInt(),
                 ),
                 ColorPalette(
-                    id = "nixie_ruby", displayName = "Tubo Rubi",
+                    id = "nixie_ruby", displayName = "Ruby Tube",
                     bgOuter = 0xFF0D0507.toInt(), panelBase = 0xFF190A0E.toInt(), panelAlt = 0xFF261016.toInt(),
                     panelBorder = 0xFF6B2437.toInt(), ghost = 0xFF36141E.toInt(), rule = 0xFF591D2E.toInt(),
                     dropShadow = 0xFF6E0E26.toInt(), ink = 0xFFFF3366.toInt(), inkCore = 0xFFFFC2D1.toInt(),
@@ -653,7 +653,7 @@ object WatchfaceThemes {
             supportsGhosts = true,
             palettes = listOf(
                 ColorPalette(
-                    id = "arcade_neon", displayName = "Fliperama 84",
+                    id = "arcade_neon", displayName = "Arcade 84",
                     bgOuter = 0xFF0A061C.toInt(), panelBase = 0xFF120C2E.toInt(), panelAlt = 0xFF1C1345.toInt(),
                     panelBorder = 0xFF7C3AED.toInt(), ghost = 0xFF241954.toInt(), rule = 0xFF4C1D95.toInt(),
                     dropShadow = 0xFFEC4899.toInt(), ink = 0xFF38BDF8.toInt(), inkCore = 0xFFFDE047.toInt(),
@@ -662,7 +662,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFFDE047.toInt(),
                 ),
                 ColorPalette(
-                    id = "arcade_snes", displayName = "SNES Clássico",
+                    id = "arcade_snes", displayName = "SNES Classic",
                     bgOuter = 0xFF1D1B2A.toInt(), panelBase = 0xFF272538.toInt(), panelAlt = 0xFF33304A.toInt(),
                     panelBorder = 0xFF7E78B8.toInt(), ghost = 0xFF3A3654.toInt(), rule = 0xFF5C5687.toInt(),
                     dropShadow = 0xFF4F46E5.toInt(), ink = 0xFFF8FAFC.toInt(), inkCore = 0xFF93C5FD.toInt(),
@@ -709,7 +709,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFF10B981.toInt(),
                 ),
                 ColorPalette(
-                    id = "av_night", displayName = "Noturno NVG",
+                    id = "av_night", displayName = "NVG Night",
                     bgOuter = 0xFF090405.toInt(), panelBase = 0xFF12080A.toInt(), panelAlt = 0xFF1C0C0F.toInt(),
                     panelBorder = 0xFF661A24.toInt(), ghost = 0xFF291015.toInt(), rule = 0xFF591822.toInt(),
                     dropShadow = 0xFF080304.toInt(), ink = 0xFFFF4D5A.toInt(), inkCore = 0xFFFFB3B8.toInt(),
@@ -717,7 +717,7 @@ object WatchfaceThemes {
                     bannerBg = 0xFF0E0608.toInt(), bannerText = 0xFFFFCDD2.toInt(),
                 ),
                 ColorPalette(
-                    id = "av_amber", displayName = "Cockpit Âmbar",
+                    id = "av_amber", displayName = "Cockpit Amber",
                     bgOuter = 0xFF0B0906.toInt(), panelBase = 0xFF14110B.toInt(), panelAlt = 0xFF1E1910.toInt(),
                     panelBorder = 0xFF664F24.toInt(), ghost = 0xFF2B2316.toInt(), rule = 0xFF57441F.toInt(),
                     dropShadow = 0xFF0A0805.toInt(), ink = 0xFFFBBF24.toInt(), inkCore = 0xFFFEF3C7.toInt(),
@@ -725,7 +725,7 @@ object WatchfaceThemes {
                     bannerBg = 0xFF100E09.toInt(), bannerText = 0xFFFEF3C7.toInt(),
                 ),
                 ColorPalette(
-                    id = "av_buhr", displayName = "B-Uhr Branco",
+                    id = "av_buhr", displayName = "B-Uhr White",
                     bgOuter = 0xFF090A0C.toInt(), panelBase = 0xFF101216.toInt(), panelAlt = 0xFF181B21.toInt(),
                     panelBorder = 0xFF475569.toInt(), ghost = 0xFF232830.toInt(), rule = 0xFF475569.toInt(),
                     dropShadow = 0xFF050608.toInt(), ink = 0xFFF8FAFC.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -746,7 +746,7 @@ object WatchfaceThemes {
             supportsGhosts = true,
             palettes = listOf(
                 ColorPalette(
-                    id = "race_f1", displayName = "F1 Vermelho",
+                    id = "race_f1", displayName = "F1 Red",
                     bgOuter = 0xFF0C0C0E.toInt(), panelBase = 0xFF131317.toInt(), panelAlt = 0xFF1D1D23.toInt(),
                     panelBorder = 0xFFDC2626.toInt(), ghost = 0xFF24242B.toInt(), rule = 0xFF42424F.toInt(),
                     dropShadow = 0xFF08080A.toInt(), ink = 0xFFF8FAFC.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -755,7 +755,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFEF4444.toInt(),
                 ),
                 ColorPalette(
-                    id = "race_gt3", displayName = "GT3 Amarelo",
+                    id = "race_gt3", displayName = "GT3 Yellow",
                     bgOuter = 0xFF0C0C0C.toInt(), panelBase = 0xFF141414.toInt(), panelAlt = 0xFF1E1E1E.toInt(),
                     panelBorder = 0xFFEAB308.toInt(), ghost = 0xFF262626.toInt(), rule = 0xFF474747.toInt(),
                     dropShadow = 0xFF080808.toInt(), ink = 0xFFFDE047.toInt(), inkCore = 0xFFFEF9C3.toInt(),
@@ -763,7 +763,7 @@ object WatchfaceThemes {
                     bannerBg = 0xFF18160C.toInt(), bannerText = 0xFFFDE047.toInt(),
                 ),
                 ColorPalette(
-                    id = "race_gulf", displayName = "Gulf Clássico",
+                    id = "race_gulf", displayName = "Gulf Classic",
                     bgOuter = 0xFF0C1722.toInt(), panelBase = 0xFF122233.toInt(), panelAlt = 0xFF1A314A.toInt(),
                     panelBorder = 0xFF38BDF8.toInt(), ghost = 0xFF1F3B59.toInt(), rule = 0xFF3B6691.toInt(),
                     dropShadow = 0xFF09121C.toInt(), ink = 0xFFE0F2FE.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -772,7 +772,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFF97316.toInt(),
                 ),
                 ColorPalette(
-                    id = "race_carbon", displayName = "Carbono Verde",
+                    id = "race_carbon", displayName = "Carbon Green",
                     bgOuter = 0xFF090D0B.toInt(), panelBase = 0xFF101714.toInt(), panelAlt = 0xFF18241F.toInt(),
                     panelBorder = 0xFF10B981.toInt(), ghost = 0xFF1E2E27.toInt(), rule = 0xFF355447.toInt(),
                     dropShadow = 0xFF060A08.toInt(), ink = 0xFF6EE7B7.toInt(), inkCore = 0xFFD1FAE5.toInt(),
@@ -783,7 +783,7 @@ object WatchfaceThemes {
         ),
 
         EINK_PAPER(
-            displayName = "E-Ink Papel",
+            displayName = "E-Ink Paper",
             defaultTitle = "PAPER-01",
             defaultSubtitle = "E-INK · BAUHAUS",
             digitStyle = DigitStyle.BAUHAUS_SANS,
@@ -792,7 +792,7 @@ object WatchfaceThemes {
             supportsGhosts = false,
             palettes = listOf(
                 ColorPalette(
-                    id = "eink_warm", displayName = "Papel Quente",
+                    id = "eink_warm", displayName = "Warm Paper",
                     bgOuter = 0xFFD9D3C5.toInt(), panelBase = 0xFFEBE6DA.toInt(), panelAlt = 0xFFE2DCCE.toInt(),
                     panelBorder = 0xFF23211E.toInt(), ghost = 0xFFD4CEC0.toInt(), rule = 0xFF9C9588.toInt(),
                     dropShadow = 0xFFCFC8B8.toInt(), ink = 0xFF181715.toInt(), inkCore = 0xFF181715.toInt(),
@@ -801,7 +801,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFC43A31.toInt(),
                 ),
                 ColorPalette(
-                    id = "eink_pure", displayName = "E-Ink Puro",
+                    id = "eink_pure", displayName = "Pure E-Ink",
                     bgOuter = 0xFFD4D7DC.toInt(), panelBase = 0xFFECEEF1.toInt(), panelAlt = 0xFFE1E4E8.toInt(),
                     panelBorder = 0xFF111315.toInt(), ghost = 0xFFD2D6DC.toInt(), rule = 0xFF8C939E.toInt(),
                     dropShadow = 0xFFC7CCD4.toInt(), ink = 0xFF0D0F12.toInt(), inkCore = 0xFF0D0F12.toInt(),
@@ -809,7 +809,7 @@ object WatchfaceThemes {
                     bannerBg = 0xFF111315.toInt(), bannerText = 0xFFF8FAFC.toInt(),
                 ),
                 ColorPalette(
-                    id = "eink_sepia", displayName = "Jornal Sépia",
+                    id = "eink_sepia", displayName = "Sepia Newspaper",
                     bgOuter = 0xFFCBBBA0.toInt(), panelBase = 0xFFE6D9C2.toInt(), panelAlt = 0xFFDACAB0.toInt(),
                     panelBorder = 0xFF3D2E1E.toInt(), ghost = 0xFFCEBE9F.toInt(), rule = 0xFF968065.toInt(),
                     dropShadow = 0xFFC5B395.toInt(), ink = 0xFF2B2014.toInt(), inkCore = 0xFF2B2014.toInt(),
@@ -818,7 +818,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFF9A3412.toInt(),
                 ),
                 ColorPalette(
-                    id = "eink_blueprint", displayName = "Blueprint Azul",
+                    id = "eink_blueprint", displayName = "Blueprint Blue",
                     bgOuter = 0xFF102A54.toInt(), panelBase = 0xFF163A70.toInt(), panelAlt = 0xFF1B4482.toInt(),
                     panelBorder = 0xFF93C5FD.toInt(), ghost = 0xFF245294.toInt(), rule = 0xFF3B73B8.toInt(),
                     dropShadow = 0xFF0D2345.toInt(), ink = 0xFFF0F9FF.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -837,7 +837,7 @@ object WatchfaceThemes {
             layoutMode = LayoutMode.CHARACTER_STAGE,
             animMode = 1,
             supportsGhosts = true,
-            animLabel = "Animação nativa ARM (piscar olhos + sorriso)",
+            animLabel = "Native ARM animation (blinking eyes + smile)",
             customAnimRects = listOf(
                 Dial15LiveHook.AnimRect(42, 58, 20, 20, useAnimColor = true),
                 Dial15LiveHook.AnimRect(110, 58, 20, 20, useAnimColor = true),
@@ -847,7 +847,7 @@ object WatchfaceThemes {
             ),
             palettes = listOf(
                 ColorPalette(
-                    id = "bot_mint", displayName = "Menta Retrô",
+                    id = "bot_mint", displayName = "Retro Mint",
                     bgOuter = 0xFF3D9E91.toInt(), panelBase = 0xFFC7F0DC.toInt(), panelAlt = 0xFFBAE6D1.toInt(),
                     panelBorder = 0xFF246960.toInt(), ghost = 0xFFAAD8C2.toInt(), rule = 0xFF5FA18E.toInt(),
                     dropShadow = 0xFF91C7B0.toInt(), ink = 0xFF153830.toInt(), inkCore = 0xFF1F5246.toInt(),
@@ -856,7 +856,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFF153830.toInt(),
                 ),
                 ColorPalette(
-                    id = "bot_lavender", displayName = "Lavanda Bot",
+                    id = "bot_lavender", displayName = "Lavender Bot",
                     bgOuter = 0xFF7A68C4.toInt(), panelBase = 0xFFEBE4FF.toInt(), panelAlt = 0xFFDFD5FC.toInt(),
                     panelBorder = 0xFF4C3E8F.toInt(), ghost = 0xFFD0C4F5.toInt(), rule = 0xFF8B7CC4.toInt(),
                     dropShadow = 0xFFB8A9E8.toInt(), ink = 0xFF231847.toInt(), inkCore = 0xFF37286B.toInt(),
@@ -865,7 +865,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFF231847.toInt(),
                 ),
                 ColorPalette(
-                    id = "bot_peach", displayName = "Pêssego Pop",
+                    id = "bot_peach", displayName = "Peach Pop",
                     bgOuter = 0xFFE07A5F.toInt(), panelBase = 0xFFFFF1DC.toInt(), panelAlt = 0xFFF7E5C8.toInt(),
                     panelBorder = 0xFF9C4B36.toInt(), ghost = 0xFFEAD5B5.toInt(), rule = 0xFFB58E68.toInt(),
                     dropShadow = 0xFFD9BE98.toInt(), ink = 0xFF381E14.toInt(), inkCore = 0xFF573021.toInt(),
@@ -874,7 +874,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFF381E14.toInt(),
                 ),
                 ColorPalette(
-                    id = "bot_classic", displayName = "Console Cinza",
+                    id = "bot_classic", displayName = "Gray Console",
                     bgOuter = 0xFFC4C3BA.toInt(), panelBase = 0xFFB5CCA8.toInt(), panelAlt = 0xFFA9C29B.toInt(),
                     panelBorder = 0xFF5B6356.toInt(), ghost = 0xFF9AB38D.toInt(), rule = 0xFF67785E.toInt(),
                     dropShadow = 0xFF88A17B.toInt(), ink = 0xFF1A2418.toInt(), inkCore = 0xFF2B3B28.toInt(),
@@ -886,7 +886,7 @@ object WatchfaceThemes {
         ),
 
         PORTAL_SCIFI(
-            displayName = "Portal Sci-Fi",
+            displayName = "Sci-Fi Portal",
             defaultTitle = "DIM-C99",
             defaultSubtitle = "VORTEX · LAB SYNC",
             digitStyle = DigitStyle.PORTAL_NEON,
@@ -895,7 +895,7 @@ object WatchfaceThemes {
             supportsGhosts = true,
             palettes = listOf(
                 ColorPalette(
-                    id = "portal_green", displayName = "Vórtice Verde",
+                    id = "portal_green", displayName = "Green Vortex",
                     bgOuter = 0xFF0A0614.toInt(), panelBase = 0xFF110B22.toInt(), panelAlt = 0xFF1A1233.toInt(),
                     panelBorder = 0xFF39FF14.toInt(), ghost = 0xFF1F2B20.toInt(), rule = 0xFF2E6B28.toInt(),
                     dropShadow = 0xFF134D0D.toInt(), ink = 0xFF66FF33.toInt(), inkCore = 0xFFDCFFB8.toInt(),
@@ -904,7 +904,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFF39FF14.toInt(),
                 ),
                 ColorPalette(
-                    id = "portal_violet", displayName = "Dimensão Roxo",
+                    id = "portal_violet", displayName = "Purple Dimension",
                     bgOuter = 0xFF0D0518.toInt(), panelBase = 0xFF170A29.toInt(), panelAlt = 0xFF241040.toInt(),
                     panelBorder = 0xFFC084FC.toInt(), ghost = 0xFF2F194D.toInt(), rule = 0xFF6B21A8.toInt(),
                     dropShadow = 0xFF3B0764.toInt(), ink = 0xFFD8B4FE.toInt(), inkCore = 0xFFFAF5FF.toInt(),
@@ -913,7 +913,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFF84CC16.toInt(),
                 ),
                 ColorPalette(
-                    id = "portal_cyan", displayName = "Plasma Ciano",
+                    id = "portal_cyan", displayName = "Cyan Plasma",
                     bgOuter = 0xFF040D17.toInt(), panelBase = 0xFF081829.toInt(), panelAlt = 0xFF0E2742.toInt(),
                     panelBorder = 0xFF22D3EE.toInt(), ghost = 0xFF13334F.toInt(), rule = 0xFF0E7490.toInt(),
                     dropShadow = 0xFF083344.toInt(), ink = 0xFF38BDF8.toInt(), inkCore = 0xFFE0F2FE.toInt(),
@@ -922,7 +922,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFF43F5E.toInt(),
                 ),
                 ColorPalette(
-                    id = "portal_solar", displayName = "Fenda Solar",
+                    id = "portal_solar", displayName = "Solar Rift",
                     bgOuter = 0xFF140805.toInt(), panelBase = 0xFF210E08.toInt(), panelAlt = 0xFF33170D.toInt(),
                     panelBorder = 0xFFFB923C.toInt(), ghost = 0xFF401E11.toInt(), rule = 0xFF9A3412.toInt(),
                     dropShadow = 0xFF431407.toInt(), ink = 0xFFFDBA74.toInt(), inkCore = 0xFFFEF08A.toInt(),
@@ -941,7 +941,7 @@ object WatchfaceThemes {
             layoutMode = LayoutMode.CHARACTER_STAGE,
             animMode = 2,
             supportsGhosts = true,
-            animLabel = "Animação nativa ARM (pulo do pet + coração)",
+            animLabel = "Native ARM animation (pet jump + heart)",
             customAnimRects = listOf(
                 Dial15LiveHook.AnimRect(48, 66, 12, 8, useAnimColor = false),
                 Dial15LiveHook.AnimRect(112, 66, 12, 8, useAnimColor = false),
@@ -951,7 +951,7 @@ object WatchfaceThemes {
             ),
             palettes = listOf(
                 ColorPalette(
-                    id = "pet_pink", displayName = "Rosa Chiclete",
+                    id = "pet_pink", displayName = "Bubblegum Pink",
                     bgOuter = 0xFFEC4899.toInt(), panelBase = 0xFFDCE8D5.toInt(), panelAlt = 0xFFD0DEC8.toInt(),
                     panelBorder = 0xFFBE185D.toInt(), ghost = 0xFFC0CEB8.toInt(), rule = 0xFF7B8E74.toInt(),
                     dropShadow = 0xFFAAB8A2.toInt(), ink = 0xFF1A241A.toInt(), inkCore = 0xFF1A241A.toInt(),
@@ -960,7 +960,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFE11D48.toInt(),
                 ),
                 ColorPalette(
-                    id = "pet_sky", displayName = "Azul Céu 97",
+                    id = "pet_sky", displayName = "Sky Blue 97",
                     bgOuter = 0xFF0EA5E9.toInt(), panelBase = 0xFFDDE8F0.toInt(), panelAlt = 0xFFD1DFE8.toInt(),
                     panelBorder = 0xFF0369A1.toInt(), ghost = 0xFFBFD0DC.toInt(), rule = 0xFF6B8499.toInt(),
                     dropShadow = 0xFFA8BAC7.toInt(), ink = 0xFF122338.toInt(), inkCore = 0xFF122338.toInt(),
@@ -969,7 +969,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFF0369A1.toInt(),
                 ),
                 ColorPalette(
-                    id = "pet_lemon", displayName = "Amarelo Limão",
+                    id = "pet_lemon", displayName = "Lemon Yellow",
                     bgOuter = 0xFFEAB308.toInt(), panelBase = 0xFFE6EED6.toInt(), panelAlt = 0xFFDCE6C8.toInt(),
                     panelBorder = 0xFFA16207.toInt(), ghost = 0xFFCAD6B4.toInt(), rule = 0xFF7D8C62.toInt(),
                     dropShadow = 0xFFB8C4A3.toInt(), ink = 0xFF1F2614.toInt(), inkCore = 0xFF1F2614.toInt(),
@@ -978,7 +978,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFF1F2614.toInt(),
                 ),
                 ColorPalette(
-                    id = "pet_atomic", displayName = "Roxo 90s",
+                    id = "pet_atomic", displayName = "Purple 90s",
                     bgOuter = 0xFF7C3AED.toInt(), panelBase = 0xFFE4E0F2.toInt(), panelAlt = 0xFFD9D3EB.toInt(),
                     panelBorder = 0xFF5B21B6.toInt(), ghost = 0xFFC7BFE0.toInt(), rule = 0xFF7C70A3.toInt(),
                     dropShadow = 0xFFB5ACD4.toInt(), ink = 0xFF1E1338.toInt(), inkCore = 0xFF1E1338.toInt(),
@@ -999,7 +999,7 @@ object WatchfaceThemes {
             supportsGhosts = false,
             palettes = listOf(
                 ColorPalette(
-                    id = "comic_hero", displayName = "Herói Clássico",
+                    id = "comic_hero", displayName = "Classic Hero",
                     bgOuter = 0xFFFACC15.toInt(), panelBase = 0xFFFAF5E6.toInt(), panelAlt = 0xFFEDE4CE.toInt(),
                     panelBorder = 0xFF111111.toInt(), ghost = 0xFFDDD4BC.toInt(), rule = 0xFF111111.toInt(),
                     dropShadow = 0xFF0EA5E9.toInt(), ink = 0xFF111111.toInt(), inkCore = 0xFFEF4444.toInt(),
@@ -1008,7 +1008,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFEF4444.toInt(),
                 ),
                 ColorPalette(
-                    id = "comic_manga", displayName = "Mangá P&B",
+                    id = "comic_manga", displayName = "B&W Manga",
                     bgOuter = 0xFF18181B.toInt(), panelBase = 0xFFF4F4F5.toInt(), panelAlt = 0xFFE4E4E7.toInt(),
                     panelBorder = 0xFF09090B.toInt(), ghost = 0xFFD4D4D8.toInt(), rule = 0xFF18181B.toInt(),
                     dropShadow = 0xFFA1A1AA.toInt(), ink = 0xFF09090B.toInt(), inkCore = 0xFF09090B.toInt(),
@@ -1047,7 +1047,7 @@ object WatchfaceThemes {
             supportsGhosts = false,
             palettes = listOf(
                 ColorPalette(
-                    id = "flip_braun", displayName = "Braun Preto",
+                    id = "flip_braun", displayName = "Braun Black",
                     bgOuter = 0xFF0A0B0D.toInt(), panelBase = 0xFF14161A.toInt(), panelAlt = 0xFF1E2228.toInt(),
                     panelBorder = 0xFF333842.toInt(), ghost = 0xFF23272F.toInt(), rule = 0xFF474E5C.toInt(),
                     dropShadow = 0xFF08090B.toInt(), ink = 0xFFF5F6F8.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -1056,7 +1056,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFFF6A00.toInt(),
                 ),
                 ColorPalette(
-                    id = "flip_airport", displayName = "Aeroporto 70s",
+                    id = "flip_airport", displayName = "Airport 70s",
                     bgOuter = 0xFF121417.toInt(), panelBase = 0xFF1C2026.toInt(), panelAlt = 0xFF252A32.toInt(),
                     panelBorder = 0xFF4B5563.toInt(), ghost = 0xFF2E3440.toInt(), rule = 0xFF6B7280.toInt(),
                     dropShadow = 0xFF0D0F12.toInt(), ink = 0xFFFFF8E1.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -1065,7 +1065,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFF59E0B.toInt(),
                 ),
                 ColorPalette(
-                    id = "flip_cream", displayName = "Creme 1974",
+                    id = "flip_cream", displayName = "Cream 1974",
                     bgOuter = 0xFFD8D1C1.toInt(), panelBase = 0xFF2C2621.toInt(), panelAlt = 0xFF1A1613.toInt(),
                     panelBorder = 0xFF574D43.toInt(), ghost = 0xFF3E362F.toInt(), rule = 0xFF7D7062.toInt(),
                     dropShadow = 0xFF120F0D.toInt(), ink = 0xFFF7F2E7.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -1074,7 +1074,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFD9381E.toInt(),
                 ),
                 ColorPalette(
-                    id = "flip_olive", displayName = "Oliva Campo",
+                    id = "flip_olive", displayName = "Field Olive",
                     bgOuter = 0xFF171C15.toInt(), panelBase = 0xFF22291E.toInt(), panelAlt = 0xFF141812.toInt(),
                     panelBorder = 0xFF4A5741.toInt(), ghost = 0xFF303B2A.toInt(), rule = 0xFF6B7D5E.toInt(),
                     dropShadow = 0xFF0E110C.toInt(), ink = 0xFFEDE8D5.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -1086,14 +1086,14 @@ object WatchfaceThemes {
         ),
 
         CASSETTE_80S(
-            displayName = "Fita K7 80s",
+            displayName = "Cassette Tape 80s",
             defaultTitle = "MIX-90",
             defaultSubtitle = "HI-FI · STEREO",
             digitStyle = DigitStyle.COCKPIT_TECH,
             layoutMode = LayoutMode.CHARACTER_STAGE,
             animMode = 2,
             supportsGhosts = true,
-            animLabel = "Animação nativa ARM (carretéis girando + LED PLAY)",
+            animLabel = "Native ARM animation (spinning reels + PLAY LED)",
             // Mode 2: spinning cassette spokes centered at (52, 103) & (120, 103) + REC/PLAY LED on label
             customAnimRects = listOf(
                 Dial15LiveHook.AnimRect(50, 91, 4, 24, useAnimColor = false),
@@ -1104,7 +1104,7 @@ object WatchfaceThemes {
             ),
             palettes = listOf(
                 ColorPalette(
-                    id = "k7_walkman", displayName = "Walkman Azul",
+                    id = "k7_walkman", displayName = "Walkman Blue",
                     bgOuter = 0xFF1B3B6F.toInt(), panelBase = 0xFF142136.toInt(), panelAlt = 0xFF203454.toInt(),
                     panelBorder = 0xFF60A5FA.toInt(), ghost = 0xFF223654.toInt(), rule = 0xFF476A96.toInt(),
                     dropShadow = 0xFF0A1220.toInt(), ink = 0xFFEFF6FF.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -1113,7 +1113,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFFF6B1A.toInt(),
                 ),
                 ColorPalette(
-                    id = "k7_tdk", displayName = "TDK Preto & Ouro",
+                    id = "k7_tdk", displayName = "TDK Black & Gold",
                     bgOuter = 0xFF101114.toInt(), panelBase = 0xFF181A1F.toInt(), panelAlt = 0xFF23262E.toInt(),
                     panelBorder = 0xFFD4AF37.toInt(), ghost = 0xFF282B34.toInt(), rule = 0xFF6E5C25.toInt(),
                     dropShadow = 0xFF08090B.toInt(), ink = 0xFFF8FAFC.toInt(), inkCore = 0xFFFEF08A.toInt(),
@@ -1122,7 +1122,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFD4AF37.toInt(),
                 ),
                 ColorPalette(
-                    id = "k7_maxell", displayName = "Maxell Laranja",
+                    id = "k7_maxell", displayName = "Maxell Orange",
                     bgOuter = 0xFF1F1814.toInt(), panelBase = 0xFF29201A.toInt(), panelAlt = 0xFF382C24.toInt(),
                     panelBorder = 0xFFF97316.toInt(), ghost = 0xFF3D3027.toInt(), rule = 0xFF8C5B38.toInt(),
                     dropShadow = 0xFF120D0A.toInt(), ink = 0xFFFFF7ED.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -1161,7 +1161,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFF2CFF88.toInt(),
                 ),
                 ColorPalette(
-                    id = "apollo_saturn", displayName = "Saturn V Branco",
+                    id = "apollo_saturn", displayName = "Saturn V White",
                     bgOuter = 0xFFD9DCE0.toInt(), panelBase = 0xFF121820.toInt(), panelAlt = 0xFF1A222D.toInt(),
                     panelBorder = 0xFF4B5563.toInt(), ghost = 0xFF1D2A38.toInt(), rule = 0xFF385069.toInt(),
                     dropShadow = 0xFF0B1016.toInt(), ink = 0xFF38BDF8.toInt(), inkCore = 0xFFE0F2FE.toInt(),
@@ -1170,7 +1170,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFF38BDF8.toInt(),
                 ),
                 ColorPalette(
-                    id = "apollo_kapton", displayName = "Lunar Ouro",
+                    id = "apollo_kapton", displayName = "Lunar Gold",
                     bgOuter = 0xFF1A160B.toInt(), panelBase = 0xFF0C0A05.toInt(), panelAlt = 0xFF171309.toInt(),
                     panelBorder = 0xFFD4AF37.toInt(), ghost = 0xFF29210C.toInt(), rule = 0xFF6B561A.toInt(),
                     dropShadow = 0xFF1C1606.toInt(), ink = 0xFFA3E635.toInt(), inkCore = 0xFFECFCCB.toInt(),
@@ -1179,7 +1179,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFD4AF37.toInt(),
                 ),
                 ColorPalette(
-                    id = "apollo_iss", displayName = "ISS Noturno",
+                    id = "apollo_iss", displayName = "ISS Night",
                     bgOuter = 0xFF16181C.toInt(), panelBase = 0xFF0A0708.toInt(), panelAlt = 0xFF140D0E.toInt(),
                     panelBorder = 0xFF525866.toInt(), ghost = 0xFF291417.toInt(), rule = 0xFF5C242B.toInt(),
                     dropShadow = 0xFF1F0A0D.toInt(), ink = 0xFFFF4D5A.toInt(), inkCore = 0xFFFFB3B9.toInt(),
@@ -1198,7 +1198,7 @@ object WatchfaceThemes {
             layoutMode = LayoutMode.CHARACTER_STAGE,
             animMode = 2,
             supportsGhosts = false,
-            animLabel = "Animação nativa ARM (estrelas cintilantes + pulso)",
+            animLabel = "Native ARM animation (twinkling stars + pulse)",
             // Mode 2: twinkling twilight stars + sun pulse in full-bleed Outrun vista y=0..126
             customAnimRects = listOf(
                 Dial15LiveHook.AnimRect(20, 34, 4, 4, useAnimColor = false),
@@ -1227,7 +1227,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFFB7185.toInt(),
                 ),
                 ColorPalette(
-                    id = "synth_laser", displayName = "Laser Ouro",
+                    id = "synth_laser", displayName = "Laser Gold",
                     bgOuter = 0xFF160B18.toInt(), panelBase = 0xFF211024.toInt(), panelAlt = 0xFF331838.toInt(),
                     panelBorder = 0xFFF59E0B.toInt(), ghost = 0xFF421F4A.toInt(), rule = 0xFF9D174D.toInt(),
                     dropShadow = 0xFFA855F7.toInt(), ink = 0xFFFDE047.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -1236,7 +1236,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFF59E0B.toInt(),
                 ),
                 ColorPalette(
-                    id = "synth_violet", displayName = "Turbo Violeta",
+                    id = "synth_violet", displayName = "Turbo Violet",
                     bgOuter = 0xFF0D0824.toInt(), panelBase = 0xFF150E38.toInt(), panelAlt = 0xFF211654.toInt(),
                     panelBorder = 0xFFC084FC.toInt(), ghost = 0xFF2E206E.toInt(), rule = 0xFF7C3AED.toInt(),
                     dropShadow = 0xFFEC4899.toInt(), ink = 0xFFE879F9.toInt(), inkCore = 0xFFFAF5FF.toInt(),
@@ -1255,7 +1255,7 @@ object WatchfaceThemes {
             layoutMode = LayoutMode.CHARACTER_STAGE,
             animMode = 2,
             supportsGhosts = true,
-            animLabel = "Animação nativa ARM (blips do radar + ping central)",
+            animLabel = "Native ARM animation (radar blips + center ping)",
             // Mode 2: pulsing sonar contacts inside giant 66px-radius submarine scope centered at (86, 90)
             customAnimRects = listOf(
                 Dial15LiveHook.AnimRect(108, 60, 7, 7, useAnimColor = true),
@@ -1266,7 +1266,7 @@ object WatchfaceThemes {
             ),
             palettes = listOf(
                 ColorPalette(
-                    id = "sonar_green", displayName = "Submarino Verde",
+                    id = "sonar_green", displayName = "Submarine Green",
                     bgOuter = 0xFF040D08.toInt(), panelBase = 0xFF07170F.toInt(), panelAlt = 0xFF0C2618.toInt(),
                     panelBorder = 0xFF16A34A.toInt(), ghost = 0xFF0F2E1E.toInt(), rule = 0xFF1E5C3A.toInt(),
                     dropShadow = 0xFF062916.toInt(), ink = 0xFF4ADE80.toInt(), inkCore = 0xFFDCFCE7.toInt(),
@@ -1275,7 +1275,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFF00FF66.toInt(),
                 ),
                 ColorPalette(
-                    id = "sonar_amber", displayName = "Âmbar Tático",
+                    id = "sonar_amber", displayName = "Tactical Amber",
                     bgOuter = 0xFF100A04.toInt(), panelBase = 0xFF1A1107.toInt(), panelAlt = 0xFF291B0B.toInt(),
                     panelBorder = 0xFFD97706.toInt(), ghost = 0xFF33210D.toInt(), rule = 0xFF784414.toInt(),
                     dropShadow = 0xFF261606.toInt(), ink = 0xFFFBBF24.toInt(), inkCore = 0xFFFEF3C7.toInt(),
@@ -1284,7 +1284,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFF59E0B.toInt(),
                 ),
                 ColorPalette(
-                    id = "sonar_arctic", displayName = "Ártico Ciano",
+                    id = "sonar_arctic", displayName = "Arctic Cyan",
                     bgOuter = 0xFF040B14.toInt(), panelBase = 0xFF071526.toInt(), panelAlt = 0xFF0C223D.toInt(),
                     panelBorder = 0xFF0284C7.toInt(), ghost = 0xFF102A4A.toInt(), rule = 0xFF1E4E7A.toInt(),
                     dropShadow = 0xFF061E36.toInt(), ink = 0xFF38BDF8.toInt(), inkCore = 0xFFE0F2FE.toInt(),
@@ -1293,7 +1293,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFF38BDF8.toInt(),
                 ),
                 ColorPalette(
-                    id = "sonar_red", displayName = "Noturno Vermelho",
+                    id = "sonar_red", displayName = "Night Red",
                     bgOuter = 0xFF0F0406.toInt(), panelBase = 0xFF1A070A.toInt(), panelAlt = 0xFF2B0C11.toInt(),
                     panelBorder = 0xFFDC2626.toInt(), ghost = 0xFF361016.toInt(), rule = 0xFF7F1D1D.toInt(),
                     dropShadow = 0xFF29080D.toInt(), ink = 0xFFFF4D5A.toInt(), inkCore = 0xFFFFCBD0.toInt(),
@@ -1305,7 +1305,7 @@ object WatchfaceThemes {
         ),
 
         UKIYOE_ZEN(
-            displayName = "Sol Nascente",
+            displayName = "Rising Sun",
             defaultTitle = "FUJI-09",
             defaultSubtitle = "UKIYOE · ZEN",
             digitStyle = DigitStyle.BAUHAUS_SANS,
@@ -1314,7 +1314,7 @@ object WatchfaceThemes {
             supportsGhosts = false,
             palettes = listOf(
                 ColorPalette(
-                    id = "zen_washi", displayName = "Washi Carmesim",
+                    id = "zen_washi", displayName = "Crimson Washi",
                     bgOuter = 0xFFD9CEB8.toInt(), panelBase = 0xFFF2EAD8.toInt(), panelAlt = 0xFFE6DCC6.toInt(),
                     panelBorder = 0xFF231F20.toInt(), ghost = 0xFFDDD2BC.toInt(), rule = 0xFF9C8F78.toInt(),
                     dropShadow = 0xFFD4C8B0.toInt(), ink = 0xFF1C191A.toInt(), inkCore = 0xFF1C191A.toInt(),
@@ -1323,7 +1323,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFC9362B.toInt(),
                 ),
                 ColorPalette(
-                    id = "zen_indigo", displayName = "Índigo Hokusai",
+                    id = "zen_indigo", displayName = "Hokusai Indigo",
                     bgOuter = 0xFF0F2038.toInt(), panelBase = 0xFF172E4F.toInt(), panelAlt = 0xFF21406B.toInt(),
                     panelBorder = 0xFFD9C7A3.toInt(), ghost = 0xFF24436E.toInt(), rule = 0xFF4A73A8.toInt(),
                     dropShadow = 0xFF0D1B2E.toInt(), ink = 0xFFF5EFE0.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -1332,7 +1332,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFE6B422.toInt(),
                 ),
                 ColorPalette(
-                    id = "zen_sakura", displayName = "Noite Sakura",
+                    id = "zen_sakura", displayName = "Sakura Night",
                     bgOuter = 0xFF17131A.toInt(), panelBase = 0xFF231C26.toInt(), panelAlt = 0xFF302636.toInt(),
                     panelBorder = 0xFFF4B6C2.toInt(), ghost = 0xFF362B3D.toInt(), rule = 0xFF7D5D73.toInt(),
                     dropShadow = 0xFF140F17.toInt(), ink = 0xFFFFF0F3.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -1353,8 +1353,8 @@ object WatchfaceThemes {
         ),
 
         METRO_SWISS(
-            displayName = "Metrô Suíço",
-            defaultTitle = "LINHA 09",
+            displayName = "Swiss Metro",
+            defaultTitle = "LINE 09",
             defaultSubtitle = "EXPRESS · CENTRAL",
             digitStyle = DigitStyle.BAUHAUS_SANS,
             layoutMode = LayoutMode.ASYMMETRIC_EDITORIAL,
@@ -1362,7 +1362,7 @@ object WatchfaceThemes {
             supportsGhosts = false,
             palettes = listOf(
                 ColorPalette(
-                    id = "metro_sp", displayName = "Metrô SP",
+                    id = "metro_sp", displayName = "São Paulo Metro",
                     bgOuter = 0xFF0F141A.toInt(), panelBase = 0xFF171E26.toInt(), panelAlt = 0xFF212B36.toInt(),
                     panelBorder = 0xFFE2E8F0.toInt(), ghost = 0xFF293440.toInt(), rule = 0xFF475569.toInt(),
                     dropShadow = 0xFF0A0E12.toInt(), ink = 0xFFF8FAFC.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -1380,7 +1380,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFEE352E.toInt(),
                 ),
                 ColorPalette(
-                    id = "metro_tokyo", displayName = "Tóquio Yamanote",
+                    id = "metro_tokyo", displayName = "Tokyo Yamanote",
                     bgOuter = 0xFFDADEE3.toInt(), panelBase = 0xFFF4F6F8.toInt(), panelAlt = 0xFFE6EAEE.toInt(),
                     panelBorder = 0xFF181C20.toInt(), ghost = 0xFFD5DBE0.toInt(), rule = 0xFF8C96A0.toInt(),
                     dropShadow = 0xFFC5CCD4.toInt(), ink = 0xFF14181C.toInt(), inkCore = 0xFF14181C.toInt(),
@@ -1389,7 +1389,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFF80C342.toInt(),
                 ),
                 ColorPalette(
-                    id = "metro_sbb", displayName = "Suíça SBB",
+                    id = "metro_sbb", displayName = "Swiss SBB",
                     bgOuter = 0xFFD4D7DC.toInt(), panelBase = 0xFFECEEF2.toInt(), panelAlt = 0xFFE0E3E8.toInt(),
                     panelBorder = 0xFF111315.toInt(), ghost = 0xFFD0D4DC.toInt(), rule = 0xFF7D8590.toInt(),
                     dropShadow = 0xFFC2C7D0.toInt(), ink = 0xFF0D0F12.toInt(), inkCore = 0xFF0D0F12.toInt(),
@@ -1401,7 +1401,7 @@ object WatchfaceThemes {
         ),
 
         ART_DECO(
-            displayName = "Art Déco 1925",
+            displayName = "Art Deco 1925",
             defaultTitle = "GATSBY-25",
             defaultSubtitle = "CHRONO · PARIS",
             digitStyle = DigitStyle.DECO_DOUBLE,
@@ -1410,7 +1410,7 @@ object WatchfaceThemes {
             supportsGhosts = false,
             palettes = listOf(
                 ColorPalette(
-                    id = "deco_gatsby", displayName = "Gatsby Ouro",
+                    id = "deco_gatsby", displayName = "Gatsby Gold",
                     bgOuter = 0xFF0A0B0D.toInt(), panelBase = 0xFF101318.toInt(), panelAlt = 0xFF1A1F28.toInt(),
                     panelBorder = 0xFFD4AF37.toInt(), ghost = 0xFF2B2618.toInt(), rule = 0xFF8C7328.toInt(),
                     dropShadow = 0xFF0F1217.toInt(), ink = 0xFFF3D478.toInt(), inkCore = 0xFFFFF3C4.toInt(),
@@ -1419,7 +1419,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFD4AF37.toInt(),
                 ),
                 ColorPalette(
-                    id = "deco_emerald", displayName = "Esmeralda 1925",
+                    id = "deco_emerald", displayName = "Emerald 1925",
                     bgOuter = 0xFF061410.toInt(), panelBase = 0xFF0B211B.toInt(), panelAlt = 0xFF12332A.toInt(),
                     panelBorder = 0xFFD4AF37.toInt(), ghost = 0xFF173D32.toInt(), rule = 0xFF8F772B.toInt(),
                     dropShadow = 0xFF0A1D18.toInt(), ink = 0xFFF2D680.toInt(), inkCore = 0xFFFEF3C7.toInt(),
@@ -1428,7 +1428,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFF34D399.toInt(),
                 ),
                 ColorPalette(
-                    id = "deco_ivory", displayName = "Mármore Marfim",
+                    id = "deco_ivory", displayName = "Ivory Marble",
                     bgOuter = 0xFF24211E.toInt(), panelBase = 0xFFF2EBDC.toInt(), panelAlt = 0xFFE5DCC8.toInt(),
                     panelBorder = 0xFFB08D32.toInt(), ghost = 0xFFD8CEB8.toInt(), rule = 0xFF9C8446.toInt(),
                     dropShadow = 0xFFF2EBDC.toInt(), ink = 0xFF1F1C18.toInt(), inkCore = 0xFFB08D32.toInt(),
@@ -1437,7 +1437,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFB08D32.toInt(),
                 ),
                 ColorPalette(
-                    id = "deco_ruby", displayName = "Noir Rubi",
+                    id = "deco_ruby", displayName = "Ruby Noir",
                     bgOuter = 0xFF12070A.toInt(), panelBase = 0xFF1C0B10.toInt(), panelAlt = 0xFF2B1119.toInt(),
                     panelBorder = 0xFFE2B659.toInt(), ghost = 0xFF381721.toInt(), rule = 0xFF8C5A3C.toInt(),
                     dropShadow = 0xFF1A0A0F.toInt(), ink = 0xFFF5D896.toInt(), inkCore = 0xFFFFF1D0.toInt(),
@@ -1449,14 +1449,14 @@ object WatchfaceThemes {
         ),
 
         HIFI_EQ(
-            displayName = "Equalizador Hi-Fi",
+            displayName = "Hi-Fi Equalizer",
             defaultTitle = "DECK-900",
             defaultSubtitle = "STEREO · SPECTRUM",
             digitStyle = DigitStyle.CYBER_ANGULAR,
             layoutMode = LayoutMode.CHARACTER_STAGE,
             animMode = 2,
             supportsGhosts = true,
-            animLabel = "Animação nativa ARM (barras do equalizador dançando)",
+            animLabel = "Native ARM animation (dancing equalizer bars)",
             // Mode 2: dancing peak LED blocks across 5 tall stereo EQ columns at x=18,46,74,102,130
             customAnimRects = listOf(
                 Dial15LiveHook.AnimRect(18, 62, 22, 28, useAnimColor = false),
@@ -1467,7 +1467,7 @@ object WatchfaceThemes {
             ),
             palettes = listOf(
                 ColorPalette(
-                    id = "eq_studio", displayName = "Estúdio VU",
+                    id = "eq_studio", displayName = "VU Studio",
                     bgOuter = 0xFF0A0C0E.toInt(), panelBase = 0xFF111519.toInt(), panelAlt = 0xFF1A2026.toInt(),
                     panelBorder = 0xFF334155.toInt(), ghost = 0xFF1E2924.toInt(), rule = 0xFF475569.toInt(),
                     dropShadow = 0xFF06080A.toInt(), ink = 0xFF4ADE80.toInt(), inkCore = 0xFFDCFCE7.toInt(),
@@ -1485,7 +1485,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFF22D3EE.toInt(),
                 ),
                 ColorPalette(
-                    id = "eq_marantz", displayName = "Marantz Azul",
+                    id = "eq_marantz", displayName = "Marantz Blue",
                     bgOuter = 0xFF090D14.toInt(), panelBase = 0xFF0F1826.toInt(), panelAlt = 0xFF17253B.toInt(),
                     panelBorder = 0xFF94A3B8.toInt(), ghost = 0xFF1B2D47.toInt(), rule = 0xFF3B6691.toInt(),
                     dropShadow = 0xFF060A10.toInt(), ink = 0xFF38BDF8.toInt(), inkCore = 0xFFE0F2FE.toInt(),
@@ -1494,7 +1494,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFF38BDF8.toInt(),
                 ),
                 ColorPalette(
-                    id = "eq_gold", displayName = "Vinil Dourado",
+                    id = "eq_gold", displayName = "Golden Vinyl",
                     bgOuter = 0xFF120E08.toInt(), panelBase = 0xFF1C160C.toInt(), panelAlt = 0xFF2B2212.toInt(),
                     panelBorder = 0xFFD97706.toInt(), ghost = 0xFF332814.toInt(), rule = 0xFF854D0E.toInt(),
                     dropShadow = 0xFF0D0A05.toInt(), ink = 0xFFFDE047.toInt(), inkCore = 0xFFFEF9C3.toInt(),
@@ -1506,7 +1506,7 @@ object WatchfaceThemes {
         ),
 
         MIL_COMPASS(
-            displayName = "Bússola Militar",
+            displayName = "Military Compass",
             defaultTitle = "TAC-360",
             defaultSubtitle = "HDG 000° · FIELD",
             digitStyle = DigitStyle.STENCIL_MIL,
@@ -1515,7 +1515,7 @@ object WatchfaceThemes {
             supportsGhosts = false,
             palettes = listOf(
                 ColorPalette(
-                    id = "mil_olive", displayName = "Oliva Tático",
+                    id = "mil_olive", displayName = "Tactical Olive",
                     bgOuter = 0xFF121710.toInt(), panelBase = 0xFF1B2318.toInt(), panelAlt = 0xFF263022.toInt(),
                     panelBorder = 0xFF6B7F59.toInt(), ghost = 0xFF2C3826.toInt(), rule = 0xFF546646.toInt(),
                     dropShadow = 0xFF0C100B.toInt(), ink = 0xFFE6EAD8.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -1524,7 +1524,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFA3E635.toInt(),
                 ),
                 ColorPalette(
-                    id = "mil_desert", displayName = "Areia Deserto",
+                    id = "mil_desert", displayName = "Desert Sand",
                     bgOuter = 0xFF241E16.toInt(), panelBase = 0xFF332B20.toInt(), panelAlt = 0xFF42382A.toInt(),
                     panelBorder = 0xFFB59E7A.toInt(), ghost = 0xFF4A3F30.toInt(), rule = 0xFF8C785B.toInt(),
                     dropShadow = 0xFF1A1510.toInt(), ink = 0xFFF7EEDB.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -1533,7 +1533,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFEA580C.toInt(),
                 ),
                 ColorPalette(
-                    id = "mil_nvg", displayName = "Visão Noturna",
+                    id = "mil_nvg", displayName = "Night Vision",
                     bgOuter = 0xFF040A05.toInt(), panelBase = 0xFF08140A.toInt(), panelAlt = 0xFF0E2412.toInt(),
                     panelBorder = 0xFF22C55E.toInt(), ghost = 0xFF112E16.toInt(), rule = 0xFF1F6331.toInt(),
                     dropShadow = 0xFF030804.toInt(), ink = 0xFF4ADE80.toInt(), inkCore = 0xFFBBF7D0.toInt(),
@@ -1542,7 +1542,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFF4ADE80.toInt(),
                 ),
                 ColorPalette(
-                    id = "mil_navy", displayName = "Marinha Cinza",
+                    id = "mil_navy", displayName = "Navy Gray",
                     bgOuter = 0xFF0F141B.toInt(), panelBase = 0xFF18202B.toInt(), panelAlt = 0xFF222E3D.toInt(),
                     panelBorder = 0xFF64748B.toInt(), ghost = 0xFF273445.toInt(), rule = 0xFF475569.toInt(),
                     dropShadow = 0xFF0A0E14.toInt(), ink = 0xFFF1F5F9.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -1554,14 +1554,14 @@ object WatchfaceThemes {
         ),
 
         PIXEL_AQUARIUM(
-            displayName = "Aquário Pixel",
+            displayName = "Pixel Aquarium",
             defaultTitle = "REEF-09",
             defaultSubtitle = "PIXEL · TANK",
             digitStyle = DigitStyle.PET_PIXEL,
             layoutMode = LayoutMode.CHARACTER_STAGE,
             animMode = 2,
             supportsGhosts = true,
-            animLabel = "Animação nativa ARM (bolhas subindo + nadadeira)",
+            animLabel = "Native ARM animation (rising bubbles + fin)",
             // Mode 2: rising air bubbles + tail flutter inside panoramic aquarium y=6..202
             customAnimRects = listOf(
                 Dial15LiveHook.AnimRect(122, 82, 6, 6, useAnimColor = false),
@@ -1572,7 +1572,7 @@ object WatchfaceThemes {
             ),
             palettes = listOf(
                 ColorPalette(
-                    id = "aqua_reef", displayName = "Recife Tropical",
+                    id = "aqua_reef", displayName = "Tropical Reef",
                     bgOuter = 0xFF062038.toInt(), panelBase = 0xFF0B3559.toInt(), panelAlt = 0xFF114B7A.toInt(),
                     panelBorder = 0xFF38BDF8.toInt(), ghost = 0xFF154973.toInt(), rule = 0xFF2574A9.toInt(),
                     dropShadow = 0xFF051A2E.toInt(), ink = 0xFFE0F7FF.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -1581,7 +1581,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFF38BDF8.toInt(),
                 ),
                 ColorPalette(
-                    id = "aqua_abyss", displayName = "Abismo Azul",
+                    id = "aqua_abyss", displayName = "Blue Abyss",
                     bgOuter = 0xFF030B1A.toInt(), panelBase = 0xFF071633.toInt(), panelAlt = 0xFF0D2552.toInt(),
                     panelBorder = 0xFF60A5FA.toInt(), ghost = 0xFF102A5C.toInt(), rule = 0xFF1E488F.toInt(),
                     dropShadow = 0xFF020712.toInt(), ink = 0xFF93C5FD.toInt(), inkCore = 0xFFEFF6FF.toInt(),
@@ -1590,7 +1590,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFF22D3EE.toInt(),
                 ),
                 ColorPalette(
-                    id = "aqua_koi", displayName = "Koi Dourado",
+                    id = "aqua_koi", displayName = "Golden Koi",
                     bgOuter = 0xFF091D21.toInt(), panelBase = 0xFF0F2F36.toInt(), panelAlt = 0xFF17454F.toInt(),
                     panelBorder = 0xFF5EEAD4.toInt(), ghost = 0xFF1A4A54.toInt(), rule = 0xFF2B6F7D.toInt(),
                     dropShadow = 0xFF061518.toInt(), ink = 0xFFF0FDFA.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -1599,7 +1599,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFF59E0B.toInt(),
                 ),
                 ColorPalette(
-                    id = "aqua_bio", displayName = "Bioluminescente",
+                    id = "aqua_bio", displayName = "Bioluminescent",
                     bgOuter = 0xFF05061A.toInt(), panelBase = 0xFF0B0E33.toInt(), panelAlt = 0xFF141954.toInt(),
                     panelBorder = 0xFF2DD4BF.toInt(), ghost = 0xFF1A2066.toInt(), rule = 0xFF313D99.toInt(),
                     dropShadow = 0xFF040514.toInt(), ink = 0xFF5EEAD4.toInt(), inkCore = 0xFFCCFBF1.toInt(),
@@ -1611,7 +1611,7 @@ object WatchfaceThemes {
         ),
 
         RAILWAY_CHRONO(
-            displayName = "Ferroviário",
+            displayName = "Railway",
             defaultTitle = "CHRONO 19",
             defaultSubtitle = "RAILWAY · PRECISION",
             digitStyle = DigitStyle.BOLD_SPORT,
@@ -1629,7 +1629,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFB91C1C.toInt(),
                 ),
                 ColorPalette(
-                    id = "rail_orient", displayName = "Expresso Orient",
+                    id = "rail_orient", displayName = "Orient Express",
                     bgOuter = 0xFF0C1524.toInt(), panelBase = 0xFF132238.toInt(), panelAlt = 0xFF1B304F.toInt(),
                     panelBorder = 0xFFD4AF37.toInt(), ghost = 0xFF1E3659.toInt(), rule = 0xFF476A96.toInt(),
                     dropShadow = 0xFF09101C.toInt(), ink = 0xFFF7EFE0.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -1638,7 +1638,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFD4AF37.toInt(),
                 ),
                 ColorPalette(
-                    id = "rail_swiss", displayName = "Prata Suíça",
+                    id = "rail_swiss", displayName = "Swiss Silver",
                     bgOuter = 0xFF20242A.toInt(), panelBase = 0xFFECEFF2.toInt(), panelAlt = 0xFFDFE4E8.toInt(),
                     panelBorder = 0xFF4B5563.toInt(), ghost = 0xFFD3D9DF.toInt(), rule = 0xFF8C96A0.toInt(),
                     dropShadow = 0xFFC7CFD6.toInt(), ink = 0xFF111315.toInt(), inkCore = 0xFF111315.toInt(),
@@ -1647,7 +1647,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFDC2626.toInt(),
                 ),
                 ColorPalette(
-                    id = "rail_night", displayName = "Ferrovia Noturna",
+                    id = "rail_night", displayName = "Night Railway",
                     bgOuter = 0xFF0D0F12.toInt(), panelBase = 0xFF15191F.toInt(), panelAlt = 0xFF1E242D.toInt(),
                     panelBorder = 0xFF6B7280.toInt(), ghost = 0xFF242B36.toInt(), rule = 0xFF4B5563.toInt(),
                     dropShadow = 0xFF090B0E.toInt(), ink = 0xFFE5E7EB.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -1659,14 +1659,14 @@ object WatchfaceThemes {
         ),
 
         OSCILLOSCOPE(
-            displayName = "Osciloscópio",
+            displayName = "Oscilloscope",
             defaultTitle = "OSC-1KHZ",
             defaultSubtitle = "CH1 5V · TRIG",
             digitStyle = DigitStyle.CRT_MONO,
             layoutMode = LayoutMode.CHARACTER_STAGE,
             animMode = 2,
             supportsGhosts = false,
-            animLabel = "Animação nativa ARM (cursores da onda + LED TRIG)",
+            animLabel = "Native ARM animation (wave cursors + TRIG LED)",
             // Mode 2: glowing waveform sample dots tracking sine curve (y=86 +/- 38) + LED TRIG
             customAnimRects = listOf(
                 Dial15LiveHook.AnimRect(28, 46, 6, 6, useAnimColor = true),
@@ -1677,7 +1677,7 @@ object WatchfaceThemes {
             ),
             palettes = listOf(
                 ColorPalette(
-                    id = "osc_p31", displayName = "Fósforo P31",
+                    id = "osc_p31", displayName = "P31 Phosphor",
                     bgOuter = 0xFF040D08.toInt(), panelBase = 0xFF071A10.toInt(), panelAlt = 0xFF0D2E1D.toInt(),
                     panelBorder = 0xFF22C55E.toInt(), ghost = 0xFF113622.toInt(), rule = 0xFF1E5E3B.toInt(),
                     dropShadow = 0xFF04140B.toInt(), ink = 0xFF4ADE80.toInt(), inkCore = 0xFFDCFCE7.toInt(),
@@ -1686,7 +1686,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFF4ADE80.toInt(),
                 ),
                 ColorPalette(
-                    id = "osc_tek", displayName = "Tektronix Ciano",
+                    id = "osc_tek", displayName = "Tektronix Cyan",
                     bgOuter = 0xFF040B14.toInt(), panelBase = 0xFF081726.toInt(), panelAlt = 0xFF0E2842.toInt(),
                     panelBorder = 0xFF06B6D4.toInt(), ghost = 0xFF12304F.toInt(), rule = 0xFF1D547A.toInt(),
                     dropShadow = 0xFF030912.toInt(), ink = 0xFF22D3EE.toInt(), inkCore = 0xFFCFFAFE.toInt(),
@@ -1695,7 +1695,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFF22D3EE.toInt(),
                 ),
                 ColorPalette(
-                    id = "osc_amber", displayName = "Âmbar Lab",
+                    id = "osc_amber", displayName = "Lab Amber",
                     bgOuter = 0xFF120B04.toInt(), panelBase = 0xFF1F1307.toInt(), panelAlt = 0xFF33200B.toInt(),
                     panelBorder = 0xFFF59E0B.toInt(), ghost = 0xFF3D270E.toInt(), rule = 0xFF784B16.toInt(),
                     dropShadow = 0xFF0D0803.toInt(), ink = 0xFFFBBF24.toInt(), inkCore = 0xFFFEF3C7.toInt(),
@@ -1716,14 +1716,14 @@ object WatchfaceThemes {
         ),
 
         ORBITAL_HUD(
-            displayName = "Estação Orbital",
+            displayName = "Space Station",
             defaultTitle = "LEO-408",
             defaultSubtitle = "ORBIT · TELEMETRY",
             digitStyle = DigitStyle.PORTAL_NEON,
             layoutMode = LayoutMode.CHARACTER_STAGE,
             animMode = 2,
             supportsGhosts = true,
-            animLabel = "Animação nativa ARM (satélite em órbita + beacon)",
+            animLabel = "Native ARM animation (orbiting satellite + beacon)",
             // Mode 2: orbiting satellite along elliptical ring around curved planet in y=6..178
             customAnimRects = listOf(
                 Dial15LiveHook.AnimRect(36, 74, 7, 7, useAnimColor = true),
@@ -1734,7 +1734,7 @@ object WatchfaceThemes {
             ),
             palettes = listOf(
                 ColorPalette(
-                    id = "orb_leo", displayName = "Órbita Baixa",
+                    id = "orb_leo", displayName = "Low Orbit",
                     bgOuter = 0xFF040812.toInt(), panelBase = 0xFF081124.toInt(), panelAlt = 0xFF0F1E3D.toInt(),
                     panelBorder = 0xFF38BDF8.toInt(), ghost = 0xFF13264D.toInt(), rule = 0xFF1E4C80.toInt(),
                     dropShadow = 0xFF051C36.toInt(), ink = 0xFF7DD3FC.toInt(), inkCore = 0xFFF0F9FF.toInt(),
@@ -1743,7 +1743,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFF38BDF8.toInt(),
                 ),
                 ColorPalette(
-                    id = "orb_mars", displayName = "Marte 2049",
+                    id = "orb_mars", displayName = "Mars 2049",
                     bgOuter = 0xFF120705.toInt(), panelBase = 0xFF1F0C08.toInt(), panelAlt = 0xFF33150E.toInt(),
                     panelBorder = 0xFFFB923C.toInt(), ghost = 0xFF401B12.toInt(), rule = 0xFF8C361E.toInt(),
                     dropShadow = 0xFF361108.toInt(), ink = 0xFFFDBA74.toInt(), inkCore = 0xFFFFF7ED.toInt(),
@@ -1752,7 +1752,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFFB923C.toInt(),
                 ),
                 ColorPalette(
-                    id = "orb_nebula", displayName = "Nebulosa Violeta",
+                    id = "orb_nebula", displayName = "Violet Nebula",
                     bgOuter = 0xFF090514.toInt(), panelBase = 0xFF120A26.toInt(), panelAlt = 0xFF1F1240.toInt(),
                     panelBorder = 0xFFC084FC.toInt(), ghost = 0xFF281852.toInt(), rule = 0xFF6B21A8.toInt(),
                     dropShadow = 0xFF290C4D.toInt(), ink = 0xFFD8B4FE.toInt(), inkCore = 0xFFFAF5FF.toInt(),
@@ -1761,7 +1761,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFEC4899.toInt(),
                 ),
                 ColorPalette(
-                    id = "orb_eclipse", displayName = "Eclipse Solar",
+                    id = "orb_eclipse", displayName = "Solar Eclipse",
                     bgOuter = 0xFF08080A.toInt(), panelBase = 0xFF111116.toInt(), panelAlt = 0xFF1D1D26.toInt(),
                     panelBorder = 0xFFFACC15.toInt(), ghost = 0xFF29261A.toInt(), rule = 0xFF786318.toInt(),
                     dropShadow = 0xFF332908.toInt(), ink = 0xFFFEF08A.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -1773,7 +1773,7 @@ object WatchfaceThemes {
         ),
 
         MATRIX_RAIN(
-            displayName = "Chuva Matrix",
+            displayName = "Matrix Rain",
             defaultTitle = "ZION-01",
             defaultSubtitle = "ROOT · STREAM",
             digitStyle = DigitStyle.CRT_MONO,
@@ -1782,7 +1782,7 @@ object WatchfaceThemes {
             supportsGhosts = false,
             palettes = listOf(
                 ColorPalette(
-                    id = "mtx_zion", displayName = "Zion Verde",
+                    id = "mtx_zion", displayName = "Zion Green",
                     bgOuter = 0xFF020804.toInt(), panelBase = 0xFF041007.toInt(), panelAlt = 0xFF09210F.toInt(),
                     panelBorder = 0xFF22C55E.toInt(), ghost = 0xFF0D2E15.toInt(), rule = 0xFF166534.toInt(),
                     dropShadow = 0xFF062610.toInt(), ink = 0xFF4ADE80.toInt(), inkCore = 0xFFDCFCE7.toInt(),
@@ -1791,7 +1791,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFF22C55E.toInt(),
                 ),
                 ColorPalette(
-                    id = "mtx_kernel", displayName = "Ciano Kernel",
+                    id = "mtx_kernel", displayName = "Kernel Cyan",
                     bgOuter = 0xFF02070D.toInt(), panelBase = 0xFF05111C.toInt(), panelAlt = 0xFF0A2136.toInt(),
                     panelBorder = 0xFF06B6D4.toInt(), ghost = 0xFF0E2C47.toInt(), rule = 0xFF155E75.toInt(),
                     dropShadow = 0xFF052030.toInt(), ink = 0xFF22D3EE.toInt(), inkCore = 0xFFCFFAFE.toInt(),
@@ -1800,7 +1800,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFF22D3EE.toInt(),
                 ),
                 ColorPalette(
-                    id = "mtx_firewall", displayName = "Rubi Firewall",
+                    id = "mtx_firewall", displayName = "Firewall Ruby",
                     bgOuter = 0xFF0D0204.toInt(), panelBase = 0xFF1A0509.toInt(), panelAlt = 0xFF300A11.toInt(),
                     panelBorder = 0xFFEF4444.toInt(), ghost = 0xFF3D0E16.toInt(), rule = 0xFF991B1B.toInt(),
                     dropShadow = 0xFF2E070D.toInt(), ink = 0xFFF87171.toInt(), inkCore = 0xFFFEE2E2.toInt(),
@@ -1809,7 +1809,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFEF4444.toInt(),
                 ),
                 ColorPalette(
-                    id = "mtx_ghost", displayName = "Branco Fantasma",
+                    id = "mtx_ghost", displayName = "Ghost White",
                     bgOuter = 0xFF050608.toInt(), panelBase = 0xFF0C0E12.toInt(), panelAlt = 0xFF181C24.toInt(),
                     panelBorder = 0xFF94A3B8.toInt(), ghost = 0xFF222833.toInt(), rule = 0xFF475569.toInt(),
                     dropShadow = 0xFF171B22.toInt(), ink = 0xFFF1F5F9.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -1848,7 +1848,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFF472B6.toInt(),
                 ),
                 ColorPalette(
-                    id = "vw_mac", displayName = "Mac Clássico",
+                    id = "vw_mac", displayName = "Mac Classic",
                     bgOuter = 0xFF4B5563.toInt(), panelBase = 0xFFE8E6DF.toInt(), panelAlt = 0xFFD9D6CC.toInt(),
                     panelBorder = 0xFF18181B.toInt(), ghost = 0xFFC7C4BA.toInt(), rule = 0xFF71717A.toInt(),
                     dropShadow = 0xFF38BDF8.toInt(), ink = 0xFF18181B.toInt(), inkCore = 0xFF8B5CF6.toInt(),
@@ -1869,7 +1869,7 @@ object WatchfaceThemes {
         ),
 
         NORDIC_MINIMAL(
-            displayName = "Nórdico Minimal",
+            displayName = "Nordic Minimal",
             defaultTitle = "FJORD-09",
             defaultSubtitle = "OSLO · STUDIO",
             digitStyle = DigitStyle.BAUHAUS_SANS,
@@ -1878,7 +1878,7 @@ object WatchfaceThemes {
             supportsGhosts = false,
             palettes = listOf(
                 ColorPalette(
-                    id = "nord_slate", displayName = "Fjord Ardósia",
+                    id = "nord_slate", displayName = "Fjord Slate",
                     bgOuter = 0xFF12161A.toInt(), panelBase = 0xFF1B2127.toInt(), panelAlt = 0xFF232B33.toInt(),
                     panelBorder = 0xFF36424D.toInt(), ghost = 0xFF28313B.toInt(), rule = 0xFF475563.toInt(),
                     dropShadow = 0xFF12161A.toInt(), ink = 0xFFEDF2F7.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -1887,7 +1887,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFD97757.toInt(),
                 ),
                 ColorPalette(
-                    id = "nord_sand", displayName = "Areia Nórdica",
+                    id = "nord_sand", displayName = "Nordic Sand",
                     bgOuter = 0xFFD8D1C7.toInt(), panelBase = 0xFFEBE5DC.toInt(), panelAlt = 0xFFE0D8CC.toInt(),
                     panelBorder = 0xFFB8AEA0.toInt(), ghost = 0xFFD5CDC0.toInt(), rule = 0xFF9E9486.toInt(),
                     dropShadow = 0xFFEBE5DC.toInt(), ink = 0xFF2B2825.toInt(), inkCore = 0xFF2B2825.toInt(),
@@ -1896,7 +1896,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFC2593F.toInt(),
                 ),
                 ColorPalette(
-                    id = "nord_pine", displayName = "Pinho Escuro",
+                    id = "nord_pine", displayName = "Dark Pine",
                     bgOuter = 0xFF0E1715.toInt(), panelBase = 0xFF162421.toInt(), panelAlt = 0xFF1E302C.toInt(),
                     panelBorder = 0xFF334D46.toInt(), ghost = 0xFF233833.toInt(), rule = 0xFF4A6960.toInt(),
                     dropShadow = 0xFF0E1715.toInt(), ink = 0xFFE6EFEA.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -1905,7 +1905,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFE0A96D.toInt(),
                 ),
                 ColorPalette(
-                    id = "nord_snow", displayName = "Neve Ártica",
+                    id = "nord_snow", displayName = "Arctic Snow",
                     bgOuter = 0xFFDCE2E8.toInt(), panelBase = 0xFFF2F5F8.toInt(), panelAlt = 0xFFE6EBF0.toInt(),
                     panelBorder = 0xFFBAC5D0.toInt(), ghost = 0xFFD8E0E8.toInt(), rule = 0xFF95A3B3.toInt(),
                     dropShadow = 0xFFF2F5F8.toInt(), ink = 0xFF1A242F.toInt(), inkCore = 0xFF1A242F.toInt(),
@@ -1935,7 +1935,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFF34D399.toInt(),
                 ),
                 ColorPalette(
-                    id = "at_brass", displayName = "Titânio Latão",
+                    id = "at_brass", displayName = "Titanium Brass",
                     bgOuter = 0xFF0E0D0B.toInt(), panelBase = 0xFF171512.toInt(), panelAlt = 0xFF24201B.toInt(),
                     panelBorder = 0xFF4A4030.toInt(), ghost = 0xFF2D271E.toInt(), rule = 0xFF6B5B42.toInt(),
                     dropShadow = 0xFF0E0D0B.toInt(), ink = 0xFFF5F0E6.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -1944,7 +1944,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFD4AF37.toInt(),
                 ),
                 ColorPalette(
-                    id = "at_copper", displayName = "Grafite Cobre",
+                    id = "at_copper", displayName = "Graphite Copper",
                     bgOuter = 0xFF0C0E10.toInt(), panelBase = 0xFF15181C.toInt(), panelAlt = 0xFF1F242A.toInt(),
                     panelBorder = 0xFF3A414A.toInt(), ghost = 0xFF272C33.toInt(), rule = 0xFF525B66.toInt(),
                     dropShadow = 0xFF0C0E10.toInt(), ink = 0xFFF8FAFC.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -1953,7 +1953,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFE07A5F.toInt(),
                 ),
                 ColorPalette(
-                    id = "at_ivory", displayName = "Marfim Suíço",
+                    id = "at_ivory", displayName = "Swiss Ivory",
                     bgOuter = 0xFFD5D2CA.toInt(), panelBase = 0xFFF4F1EA.toInt(), panelAlt = 0xFFE8E4DA.toInt(),
                     panelBorder = 0xFF22262B.toInt(), ghost = 0xFFDCD8CE.toInt(), rule = 0xFF8E8A80.toInt(),
                     dropShadow = 0xFFF4F1EA.toInt(), ink = 0xFF15181C.toInt(), inkCore = 0xFF15181C.toInt(),
@@ -1967,14 +1967,14 @@ object WatchfaceThemes {
         ULTRA_ECO_1HZ(
             displayName = "Ultra Eco 1Hz",
             defaultTitle = "ECO · 1HZ",
-            defaultSubtitle = "MAX AUTONOMIA",
+            defaultSubtitle = "MAX BATTERY",
             digitStyle = DigitStyle.BAUHAUS_SANS,
             layoutMode = LayoutMode.STACKED_BIG,
             animMode = 0,
             supportsGhosts = false,
             palettes = listOf(
                 ColorPalette(
-                    id = "eco_oled", displayName = "Preto Puro",
+                    id = "eco_oled", displayName = "Pure Black",
                     bgOuter = 0xFF000000.toInt(), panelBase = 0xFF000000.toInt(), panelAlt = 0xFF0B0D10.toInt(),
                     panelBorder = 0xFF1E242B.toInt(), ghost = 0xFF161B22.toInt(), rule = 0xFF2D3640.toInt(),
                     dropShadow = 0xFF000000.toInt(), ink = 0xFFFFFFFF.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -1983,7 +1983,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFF34D399.toInt(),
                 ),
                 ColorPalette(
-                    id = "eco_mint", displayName = "Menta Suave",
+                    id = "eco_mint", displayName = "Soft Mint",
                     bgOuter = 0xFF000000.toInt(), panelBase = 0xFF030806.toInt(), panelAlt = 0xFF091410.toInt(),
                     panelBorder = 0xFF163329.toInt(), ghost = 0xFF10261F.toInt(), rule = 0xFF1E4739.toInt(),
                     dropShadow = 0xFF000000.toInt(), ink = 0xFFA7F3D0.toInt(), inkCore = 0xFFECFDF5.toInt(),
@@ -1992,7 +1992,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFF10B981.toInt(),
                 ),
                 ColorPalette(
-                    id = "eco_amber", displayName = "Âmbar Noturno",
+                    id = "eco_amber", displayName = "Night Amber",
                     bgOuter = 0xFF000000.toInt(), panelBase = 0xFF080502.toInt(), panelAlt = 0xFF140D05.toInt(),
                     panelBorder = 0xFF33200A.toInt(), ghost = 0xFF241707.toInt(), rule = 0xFF4D3110.toInt(),
                     dropShadow = 0xFF000000.toInt(), ink = 0xFFFDE68A.toInt(), inkCore = 0xFFFEF3C7.toInt(),
@@ -2001,7 +2001,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFF59E0B.toInt(),
                 ),
                 ColorPalette(
-                    id = "eco_paper", displayName = "Papel Branco",
+                    id = "eco_paper", displayName = "White Paper",
                     bgOuter = 0xFFE5E7EB.toInt(), panelBase = 0xFFF8FAFC.toInt(), panelAlt = 0xFFE2E8F0.toInt(),
                     panelBorder = 0xFF1E293B.toInt(), ghost = 0xFFCBD5E1.toInt(), rule = 0xFF64748B.toInt(),
                     dropShadow = 0xFFF8FAFC.toInt(), ink = 0xFF0F172A.toInt(), inkCore = 0xFF0F172A.toInt(),
@@ -2013,7 +2013,7 @@ object WatchfaceThemes {
         ),
 
         SYNTH_OP1(
-            displayName = "Sintetizador OP-1",
+            displayName = "OP-1 Synthesizer",
             defaultTitle = "OP-1 FIELD",
             defaultSubtitle = "SYNTH · 1HZ",
             digitStyle = DigitStyle.BAUHAUS_SANS,
@@ -2031,7 +2031,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFFF5500.toInt(),
                 ),
                 ColorPalette(
-                    id = "op1_orange", displayName = "Laranja Int.",
+                    id = "op1_orange", displayName = "Int. Orange",
                     bgOuter = 0xFF1C1917.toInt(), panelBase = 0xFF292524.toInt(), panelAlt = 0xFF1C1917.toInt(),
                     panelBorder = 0xFFFF5500.toInt(), ghost = 0xFF44403C.toInt(), rule = 0xFF78716C.toInt(),
                     dropShadow = 0xFF14110F.toInt(), ink = 0xFFFAFAF9.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -2040,7 +2040,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFFF5500.toInt(),
                 ),
                 ColorPalette(
-                    id = "op1_klein", displayName = "Azul Klein",
+                    id = "op1_klein", displayName = "Klein Blue",
                     bgOuter = 0xFF0A1438.toInt(), panelBase = 0xFF0E1E59.toInt(), panelAlt = 0xFF162C7A.toInt(),
                     panelBorder = 0xFF60A5FA.toInt(), ghost = 0xFF1F3894.toInt(), rule = 0xFF3B82F6.toInt(),
                     dropShadow = 0xFF08102E.toInt(), ink = 0xFFF8FAFC.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -2061,7 +2061,7 @@ object WatchfaceThemes {
         ),
 
         BOARDING_PASS(
-            displayName = "Cartão de Embarque",
+            displayName = "Boarding Pass",
             defaultTitle = "GRU -> TYO",
             defaultSubtitle = "FLIGHT 09 · CLASS A",
             digitStyle = DigitStyle.BOLD_SPORT,
@@ -2070,7 +2070,7 @@ object WatchfaceThemes {
             supportsGhosts = false,
             palettes = listOf(
                 ColorPalette(
-                    id = "bp_panam", displayName = "Pan Am Azul",
+                    id = "bp_panam", displayName = "Pan Am Blue",
                     bgOuter = 0xFF0F294A.toInt(), panelBase = 0xFFF8FAFC.toInt(), panelAlt = 0xFFE2E8F0.toInt(),
                     panelBorder = 0xFF0284C7.toInt(), ghost = 0xFFCBD5E1.toInt(), rule = 0xFF94A3B8.toInt(),
                     dropShadow = 0xFFE2E8F0.toInt(), ink = 0xFF0F172A.toInt(), inkCore = 0xFF0F172A.toInt(),
@@ -2088,7 +2088,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFD97706.toInt(),
                 ),
                 ColorPalette(
-                    id = "bp_varig", displayName = "Varig Clássico",
+                    id = "bp_varig", displayName = "Varig Classic",
                     bgOuter = 0xFF0D2136.toInt(), panelBase = 0xFFF5F3EC.toInt(), panelAlt = 0xFFE6E2D5.toInt(),
                     panelBorder = 0xFF1D4ED8.toInt(), ghost = 0xFFD4CFC0.toInt(), rule = 0xFF787569.toInt(),
                     dropShadow = 0xFFE6E2D5.toInt(), ink = 0xFF111827.toInt(), inkCore = 0xFF111827.toInt(),
@@ -2097,7 +2097,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFF1D4ED8.toInt(),
                 ),
                 ColorPalette(
-                    id = "bp_kraft", displayName = "Kraft Noturno",
+                    id = "bp_kraft", displayName = "Night Kraft",
                     bgOuter = 0xFF14110E.toInt(), panelBase = 0xFF211C17.toInt(), panelAlt = 0xFF2E2720.toInt(),
                     panelBorder = 0xFFD6A86E.toInt(), ghost = 0xFF3A3128.toInt(), rule = 0xFF7D6B57.toInt(),
                     dropShadow = 0xFF14110E.toInt(), ink = 0xFFF7EFE4.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -2109,14 +2109,14 @@ object WatchfaceThemes {
         ),
 
         JDM_CLUSTER(
-            displayName = "Painel JDM 80s",
+            displayName = "JDM Dashboard 80s",
             defaultTitle = "S2K · AE86",
             defaultSubtitle = "DIGITAL DASH",
             digitStyle = DigitStyle.RACING_ITALIC,
             layoutMode = LayoutMode.TACHOMETER_TOP,
             animMode = 2,
             supportsGhosts = true,
-            animLabel = "Animação nativa ARM (shift-lights + LED VTEC)",
+            animLabel = "Native ARM animation (shift lights + VTEC LED)",
             customAnimRects = listOf(
                 Dial15LiveHook.AnimRect(114, 14, 8, 8, useAnimColor = false),
                 Dial15LiveHook.AnimRect(126, 14, 8, 8, useAnimColor = true),
@@ -2126,7 +2126,7 @@ object WatchfaceThemes {
             ),
             palettes = listOf(
                 ColorPalette(
-                    id = "jdm_ae86", displayName = "AE86 Verde",
+                    id = "jdm_ae86", displayName = "AE86 Green",
                     bgOuter = 0xFF050A08.toInt(), panelBase = 0xFF0A1410.toInt(), panelAlt = 0xFF12241C.toInt(),
                     panelBorder = 0xFF10B981.toInt(), ghost = 0xFF143025.toInt(), rule = 0xFF285944.toInt(),
                     dropShadow = 0xFF040D09.toInt(), ink = 0xFF34D399.toInt(), inkCore = 0xFFD1FAE5.toInt(),
@@ -2135,7 +2135,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFF34D399.toInt(),
                 ),
                 ColorPalette(
-                    id = "jdm_s2000", displayName = "S2000 Âmbar",
+                    id = "jdm_s2000", displayName = "S2000 Amber",
                     bgOuter = 0xFF0C0704.toInt(), panelBase = 0xFF170D07.toInt(), panelAlt = 0xFF26160C.toInt(),
                     panelBorder = 0xFFFF6B00.toInt(), ghost = 0xFF331E10.toInt(), rule = 0xFF6E3F1C.toInt(),
                     dropShadow = 0xFF0A0503.toInt(), ink = 0xFFFF9F1C.toInt(), inkCore = 0xFFFFEDD5.toInt(),
@@ -2144,7 +2144,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFFF7A00.toInt(),
                 ),
                 ColorPalette(
-                    id = "jdm_delorean", displayName = "DeLorean Ciano",
+                    id = "jdm_delorean", displayName = "DeLorean Cyan",
                     bgOuter = 0xFF040912.toInt(), panelBase = 0xFF091324.toInt(), panelAlt = 0xFF10223D.toInt(),
                     panelBorder = 0xFF06B6D4.toInt(), ghost = 0xFF162D4F.toInt(), rule = 0xFF255080.toInt(),
                     dropShadow = 0xFF03070F.toInt(), ink = 0xFF22D3EE.toInt(), inkCore = 0xFFCFFAFE.toInt(),
@@ -2153,7 +2153,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFF22D3EE.toInt(),
                 ),
                 ColorPalette(
-                    id = "jdm_rx7", displayName = "RX-7 Vermelho",
+                    id = "jdm_rx7", displayName = "RX-7 Red",
                     bgOuter = 0xFF0F0507.toInt(), panelBase = 0xFF1A090C.toInt(), panelAlt = 0xFF2B1015.toInt(),
                     panelBorder = 0xFFEF4444.toInt(), ghost = 0xFF38161C.toInt(), rule = 0xFF7A2835.toInt(),
                     dropShadow = 0xFF0B0305.toInt(), ink = 0xFFFCA5A5.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -2165,7 +2165,7 @@ object WatchfaceThemes {
         ),
 
         DIVER_5ATM(
-            displayName = "Mergulho 5ATM",
+            displayName = "5ATM Dive",
             defaultTitle = "SUB-50M",
             defaultSubtitle = "DIVER · 5ATM",
             digitStyle = DigitStyle.BOLD_SPORT,
@@ -2174,7 +2174,7 @@ object WatchfaceThemes {
             supportsGhosts = false,
             palettes = listOf(
                 ColorPalette(
-                    id = "diver_doxa", displayName = "Doxa Laranja",
+                    id = "diver_doxa", displayName = "Doxa Orange",
                     bgOuter = 0xFF0B1219.toInt(), panelBase = 0xFF111B26.toInt(), panelAlt = 0xFF1A2938.toInt(),
                     panelBorder = 0xFFFF6B00.toInt(), ghost = 0xFF23364A.toInt(), rule = 0xFF47637D.toInt(),
                     dropShadow = 0xFF080D12.toInt(), ink = 0xFFF8FAFC.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -2183,7 +2183,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFFF6B00.toInt(),
                 ),
                 ColorPalette(
-                    id = "diver_abyss", displayName = "Abyss Azul",
+                    id = "diver_abyss", displayName = "Abyss Blue",
                     bgOuter = 0xFF030B17.toInt(), panelBase = 0xFF07162B.toInt(), panelAlt = 0xFF0D2545.toInt(),
                     panelBorder = 0xFF0EA5E9.toInt(), ghost = 0xFF13335C.toInt(), rule = 0xFF265A91.toInt(),
                     dropShadow = 0xFF020710.toInt(), ink = 0xFFE0F2FE.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -2201,7 +2201,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFF10B981.toInt(),
                 ),
                 ColorPalette(
-                    id = "diver_lume", displayName = "Lume Ciano",
+                    id = "diver_lume", displayName = "Lume Cyan",
                     bgOuter = 0xFF040D12.toInt(), panelBase = 0xFF081921.toInt(), panelAlt = 0xFF0F2B38.toInt(),
                     panelBorder = 0xFF2DD4BF.toInt(), ghost = 0xFF143A4A.toInt(), rule = 0xFF246175.toInt(),
                     dropShadow = 0xFF030A0E.toInt(), ink = 0xFF5EEAD4.toInt(), inkCore = 0xFFCCFBF1.toInt(),
@@ -2213,7 +2213,7 @@ object WatchfaceThemes {
         ),
 
         CELESTIAL_MOON(
-            displayName = "Lua Celeste",
+            displayName = "Celestial Moon",
             defaultTitle = "SELENA-09",
             defaultSubtitle = "PLANISPHERE",
             digitStyle = DigitStyle.DECO_DOUBLE,
@@ -2222,7 +2222,7 @@ object WatchfaceThemes {
             supportsGhosts = false,
             palettes = listOf(
                 ColorPalette(
-                    id = "moon_indigo", displayName = "Índigo Estelar",
+                    id = "moon_indigo", displayName = "Star Indigo",
                     bgOuter = 0xFF06091A.toInt(), panelBase = 0xFF0C122E.toInt(), panelAlt = 0xFF16204A.toInt(),
                     panelBorder = 0xFFD4AF37.toInt(), ghost = 0xFF1F2B5E.toInt(), rule = 0xFF526296.toInt(),
                     dropShadow = 0xFF050814.toInt(), ink = 0xFFF5E6C8.toInt(), inkCore = 0xFFFFFBEB.toInt(),
@@ -2231,7 +2231,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFD4AF37.toInt(),
                 ),
                 ColorPalette(
-                    id = "moon_gold", displayName = "Ouro Astrônomo",
+                    id = "moon_gold", displayName = "Astronomer Gold",
                     bgOuter = 0xFF0A0908.toInt(), panelBase = 0xFF141210.toInt(), panelAlt = 0xFF24201A.toInt(),
                     panelBorder = 0xFFE8C86B.toInt(), ghost = 0xFF302A22.toInt(), rule = 0xFF78684B.toInt(),
                     dropShadow = 0xFF080706.toInt(), ink = 0xFFF5DE95.toInt(), inkCore = 0xFFFFF8DC.toInt(),
@@ -2240,7 +2240,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFE8C86B.toInt(),
                 ),
                 ColorPalette(
-                    id = "moon_blood", displayName = "Lua de Sangue",
+                    id = "moon_blood", displayName = "Blood Moon",
                     bgOuter = 0xFF12060A.toInt(), panelBase = 0xFF1F0A10.toInt(), panelAlt = 0xFF36121C.toInt(),
                     panelBorder = 0xFFFB7185.toInt(), ghost = 0xFF471825.toInt(), rule = 0xFF8C3248.toInt(),
                     dropShadow = 0xFF0D0407.toInt(), ink = 0xFFFECDD3.toInt(), inkCore = 0xFFFFF1F2.toInt(),
@@ -2249,7 +2249,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFFB7185.toInt(),
                 ),
                 ColorPalette(
-                    id = "moon_silver", displayName = "Prata Lunar",
+                    id = "moon_silver", displayName = "Lunar Silver",
                     bgOuter = 0xFF090C12.toInt(), panelBase = 0xFF111621.toInt(), panelAlt = 0xFF1E2638.toInt(),
                     panelBorder = 0xFF94A3B8.toInt(), ghost = 0xFF29344A.toInt(), rule = 0xFF64748B.toInt(),
                     dropShadow = 0xFF070A0F.toInt(), ink = 0xFFE2E8F0.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -2261,9 +2261,9 @@ object WatchfaceThemes {
         ),
 
         BRASIL_MODERN(
-            displayName = "Brasil Modernista",
-            defaultTitle = "BRASIL · 60",
-            defaultSubtitle = "MODERNISMO",
+            displayName = "Modernist Brazil",
+            defaultTitle = "BRAZIL · 60",
+            defaultSubtitle = "MODERNISM",
             digitStyle = DigitStyle.BAUHAUS_SANS,
             layoutMode = LayoutMode.CHARACTER_STAGE,
             animMode = 0,
@@ -2279,7 +2279,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFF0284C7.toInt(),
                 ),
                 ColorPalette(
-                    id = "br_brasilia", displayName = "Brasília Azul",
+                    id = "br_brasilia", displayName = "Brasília Blue",
                     bgOuter = 0xFF0B2545.toInt(), panelBase = 0xFFF5F7FA.toInt(), panelAlt = 0xFFE2E8F0.toInt(),
                     panelBorder = 0xFF1D4ED8.toInt(), ghost = 0xFFCBD5E1.toInt(), rule = 0xFF64748B.toInt(),
                     dropShadow = 0xFFE2E8F0.toInt(), ink = 0xFF0F172A.toInt(), inkCore = 0xFF0F172A.toInt(),
@@ -2288,7 +2288,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFF2563EB.toInt(),
                 ),
                 ColorPalette(
-                    id = "br_ouro", displayName = "Ouro & Mata",
+                    id = "br_ouro", displayName = "Gold & Forest",
                     bgOuter = 0xFF062118.toInt(), panelBase = 0xFF0B3024.toInt(), panelAlt = 0xFF134534.toInt(),
                     panelBorder = 0xFFFACC15.toInt(), ghost = 0xFF195440.toInt(), rule = 0xFF3B8569.toInt(),
                     dropShadow = 0xFF051C14.toInt(), ink = 0xFFFEFCE8.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -2297,7 +2297,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFFACC15.toInt(),
                 ),
                 ColorPalette(
-                    id = "br_terracota", displayName = "Terracota",
+                    id = "br_terracota", displayName = "Terracotta",
                     bgOuter = 0xFF2B140E.toInt(), panelBase = 0xFFF7EFE6.toInt(), panelAlt = 0xFFEBDCD0.toInt(),
                     panelBorder = 0xFFB45309.toInt(), ghost = 0xFFD9C5B4.toInt(), rule = 0xFF8C6E58.toInt(),
                     dropShadow = 0xFFEBDCD0.toInt(), ink = 0xFF2B140E.toInt(), inkCore = 0xFF2B140E.toInt(),
@@ -2309,16 +2309,16 @@ object WatchfaceThemes {
         ),
 
         CHRONO_ANALOG(
-            displayName = "Analógico Clássico",
+            displayName = "Classic Analog",
             defaultTitle = "CHRONO-9",
-            defaultSubtitle = "ANALOG · CLIMA",
+            defaultSubtitle = "ANALOG · WEATHER",
             digitStyle = DigitStyle.BAUHAUS_SANS,
             layoutMode = LayoutMode.ASYMMETRIC_EDITORIAL,
             animMode = 0,
             supportsGhosts = false,
             palettes = listOf(
                 ColorPalette(
-                    id = "ana_obsidian", displayName = "Obsidian Ouro",
+                    id = "ana_obsidian", displayName = "Obsidian Gold",
                     bgOuter = 0xFF070A0F.toInt(), panelBase = 0xFF0F141D.toInt(), panelAlt = 0xFF17202D.toInt(),
                     panelBorder = 0xFFD4AF37.toInt(), ghost = 0xFF1F2A3A.toInt(), rule = 0xFF475569.toInt(),
                     dropShadow = 0xFF070A0F.toInt(), ink = 0xFFF8FAFC.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -2327,7 +2327,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFD4AF37.toInt(),
                 ),
                 ColorPalette(
-                    id = "ana_midnight", displayName = "Meia-Noite Prata",
+                    id = "ana_midnight", displayName = "Midnight Silver",
                     bgOuter = 0xFF060B18.toInt(), panelBase = 0xFF0C152B.toInt(), panelAlt = 0xFF142242.toInt(),
                     panelBorder = 0xFF94A3B8.toInt(), ghost = 0xFF1C2D54.toInt(), rule = 0xFF475F8C.toInt(),
                     dropShadow = 0xFF050A14.toInt(), ink = 0xFFE2E8F0.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -2336,7 +2336,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFF38BDF8.toInt(),
                 ),
                 ColorPalette(
-                    id = "ana_ivory", displayName = "Marfim Clássico",
+                    id = "ana_ivory", displayName = "Classic Ivory",
                     bgOuter = 0xFFD6D0C4.toInt(), panelBase = 0xFFF6F2E8.toInt(), panelAlt = 0xFFEAE3D3.toInt(),
                     panelBorder = 0xFF2B2620.toInt(), ghost = 0xFFDDD5C3.toInt(), rule = 0xFF948A78.toInt(),
                     dropShadow = 0xFFEAE3D3.toInt(), ink = 0xFF1A1815.toInt(), inkCore = 0xFF1A1815.toInt(),
@@ -2345,7 +2345,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFB91C1C.toInt(),
                 ),
                 ColorPalette(
-                    id = "ana_emerald", displayName = "Esmeralda Lume",
+                    id = "ana_emerald", displayName = "Emerald Lume",
                     bgOuter = 0xFF05130E.toInt(), panelBase = 0xFF0A2118.toInt(), panelAlt = 0xFF123326.toInt(),
                     panelBorder = 0xFF34D399.toInt(), ghost = 0xFF174030.toInt(), rule = 0xFF2E6B53.toInt(),
                     dropShadow = 0xFF05130E.toInt(), ink = 0xFFECFDF5.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -2357,16 +2357,16 @@ object WatchfaceThemes {
         ),
 
         BAUHAUS_ANALOG(
-            displayName = "Bauhaus Analógico",
+            displayName = "Bauhaus Analog",
             defaultTitle = "BAUHAUS",
-            defaultSubtitle = "DESIGN · CLIMA",
+            defaultSubtitle = "DESIGN · WEATHER",
             digitStyle = DigitStyle.BAUHAUS_SANS,
             layoutMode = LayoutMode.ASYMMETRIC_EDITORIAL,
             animMode = 0,
             supportsGhosts = false,
             palettes = listOf(
                 ColorPalette(
-                    id = "bau_braun", displayName = "Braun Branco",
+                    id = "bau_braun", displayName = "Braun White",
                     bgOuter = 0xFFE2E5EA.toInt(), panelBase = 0xFFF8F9FA.toInt(), panelAlt = 0xFFE9ECEF.toInt(),
                     panelBorder = 0xFF18181B.toInt(), ghost = 0xFFD4D8DE.toInt(), rule = 0xFF9CA3AF.toInt(),
                     dropShadow = 0xFFE9ECEF.toInt(), ink = 0xFF111315.toInt(), inkCore = 0xFF111315.toInt(),
@@ -2375,7 +2375,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFEB0000.toInt(),
                 ),
                 ColorPalette(
-                    id = "bau_matte", displayName = "Matte Preto",
+                    id = "bau_matte", displayName = "Matte Black",
                     bgOuter = 0xFF08090B.toInt(), panelBase = 0xFF101216.toInt(), panelAlt = 0xFF191C22.toInt(),
                     panelBorder = 0xFF3F4652.toInt(), ghost = 0xFF232730.toInt(), rule = 0xFF525B6B.toInt(),
                     dropShadow = 0xFF08090B.toInt(), ink = 0xFFF8FAFC.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -2384,7 +2384,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFFF5500.toInt(),
                 ),
                 ColorPalette(
-                    id = "bau_klein", displayName = "Azul Klein",
+                    id = "bau_klein", displayName = "Klein Blue",
                     bgOuter = 0xFF071236.toInt(), panelBase = 0xFF0B1C54.toInt(), panelAlt = 0xFF122A78.toInt(),
                     panelBorder = 0xFF60A5FA.toInt(), ghost = 0xFF183694.toInt(), rule = 0xFF3B82F6.toInt(),
                     dropShadow = 0xFF071236.toInt(), ink = 0xFFFFFFFF.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -2393,7 +2393,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFFACC15.toInt(),
                 ),
                 ColorPalette(
-                    id = "bau_cream", displayName = "Creme Vintage",
+                    id = "bau_cream", displayName = "Vintage Cream",
                     bgOuter = 0xFFD9D1C1.toInt(), panelBase = 0xFFF2EBDC.toInt(), panelAlt = 0xFFE5DCC8.toInt(),
                     panelBorder = 0xFF332E27.toInt(), ghost = 0xFFD6CCB6.toInt(), rule = 0xFF8C8270.toInt(),
                     dropShadow = 0xFFE5DCC8.toInt(), ink = 0xFF231F1A.toInt(), inkCore = 0xFF231F1A.toInt(),
@@ -2405,9 +2405,9 @@ object WatchfaceThemes {
         ),
 
         PILOT_CHRONO(
-            displayName = "Piloto Aviação",
+            displayName = "Aviation Pilot",
             defaultTitle = "FLIEGER-9",
-            defaultSubtitle = "COCKPIT · CLIMA",
+            defaultSubtitle = "COCKPIT · WEATHER",
             digitStyle = DigitStyle.BOLD_SPORT,
             layoutMode = LayoutMode.TACHOMETER_TOP,
             animMode = 0,
@@ -2432,7 +2432,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFEF4444.toInt(),
                 ),
                 ColorPalette(
-                    id = "plt_amber", displayName = "Âmbar Radar",
+                    id = "plt_amber", displayName = "Radar Amber",
                     bgOuter = 0xFF100B05.toInt(), panelBase = 0xFF1A1208.toInt(), panelAlt = 0xFF2B1D0D.toInt(),
                     panelBorder = 0xFFD97706.toInt(), ghost = 0xFF382610.toInt(), rule = 0xFF785120.toInt(),
                     dropShadow = 0xFF100B05.toInt(), ink = 0xFFFDE68A.toInt(), inkCore = 0xFFFFFBEB.toInt(),
@@ -2441,7 +2441,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFF59E0B.toInt(),
                 ),
                 ColorPalette(
-                    id = "plt_silver", displayName = "Prata Flieger",
+                    id = "plt_silver", displayName = "Flieger Silver",
                     bgOuter = 0xFF141920.toInt(), panelBase = 0xFF1D2530.toInt(), panelAlt = 0xFF283342.toInt(),
                     panelBorder = 0xFF94A3B8.toInt(), ghost = 0xFF313F52.toInt(), rule = 0xFF64748B.toInt(),
                     dropShadow = 0xFF0F141A.toInt(), ink = 0xFFF8FAFC.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -2453,8 +2453,8 @@ object WatchfaceThemes {
         ),
 
         WEATHER_HORIZON(
-            displayName = "Horizonte Clima",
-            defaultTitle = "CLIMA LIVE",
+            displayName = "Weather Horizon",
+            defaultTitle = "WEATHER LIVE",
             defaultSubtitle = "HORIZON · 1HZ",
             digitStyle = DigitStyle.BAUHAUS_SANS,
             layoutMode = LayoutMode.STACKED_BIG,
@@ -2462,7 +2462,7 @@ object WatchfaceThemes {
             supportsGhosts = false,
             palettes = listOf(
                 ColorPalette(
-                    id = "wx_sky", displayName = "Céu Azul",
+                    id = "wx_sky", displayName = "Blue Sky",
                     bgOuter = 0xFF081426.toInt(), panelBase = 0xFF0E2240.toInt(), panelAlt = 0xFF173561.toInt(),
                     panelBorder = 0xFF38BDF8.toInt(), ghost = 0xFF1D4173.toInt(), rule = 0xFF2E5C99.toInt(),
                     dropShadow = 0xFF071120.toInt(), ink = 0xFFF8FAFC.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -2471,7 +2471,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFF38BDF8.toInt(),
                 ),
                 ColorPalette(
-                    id = "wx_sunset", displayName = "Pôr do Sol",
+                    id = "wx_sunset", displayName = "Sunset",
                     bgOuter = 0xFF1A0D18.toInt(), panelBase = 0xFF2B1424.toInt(), panelAlt = 0xFF451E32.toInt(),
                     panelBorder = 0xFFFB923C.toInt(), ghost = 0xFF54253B.toInt(), rule = 0xFF9E4458.toInt(),
                     dropShadow = 0xFF140912.toInt(), ink = 0xFFFFF7ED.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -2480,7 +2480,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFFB923C.toInt(),
                 ),
                 ColorPalette(
-                    id = "wx_night", displayName = "Noite Clara",
+                    id = "wx_night", displayName = "Clear Night",
                     bgOuter = 0xFF05070D.toInt(), panelBase = 0xFF0B101D.toInt(), panelAlt = 0xFF141C30.toInt(),
                     panelBorder = 0xFF818CF8.toInt(), ghost = 0xFF1C2742.toInt(), rule = 0xFF3E4E7A.toInt(),
                     dropShadow = 0xFF04060B.toInt(), ink = 0xFFF1F5F9.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -2489,7 +2489,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFF818CF8.toInt(),
                 ),
                 ColorPalette(
-                    id = "wx_mint", displayName = "Menta Fresca",
+                    id = "wx_mint", displayName = "Fresh Mint",
                     bgOuter = 0xFF061614.toInt(), panelBase = 0xFF0B2421.toInt(), panelAlt = 0xFF123833.toInt(),
                     panelBorder = 0xFF2DD4BF.toInt(), ghost = 0xFF184741.toInt(), rule = 0xFF287369.toInt(),
                     dropShadow = 0xFF051210.toInt(), ink = 0xFFF0FDFA.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -2501,16 +2501,16 @@ object WatchfaceThemes {
         ),
 
         SKY_MINIMAL(
-            displayName = "Céu Minimal 1Hz",
+            displayName = "Minimal Sky 1Hz",
             defaultTitle = "SKY · 1HZ",
-            defaultSubtitle = "CLIMA · ECO",
+            defaultSubtitle = "WEATHER · ECO",
             digitStyle = DigitStyle.BAUHAUS_SANS,
             layoutMode = LayoutMode.ASYMMETRIC_EDITORIAL,
             animMode = 0,
             supportsGhosts = false,
             palettes = listOf(
                 ColorPalette(
-                    id = "sky_obsidian", displayName = "Obsidiana",
+                    id = "sky_obsidian", displayName = "Obsidian",
                     bgOuter = 0xFF000000.toInt(), panelBase = 0xFF070A0F.toInt(), panelAlt = 0xFF111722.toInt(),
                     panelBorder = 0xFF273447.toInt(), ghost = 0xFF18202E.toInt(), rule = 0xFF334155.toInt(),
                     dropShadow = 0xFF000000.toInt(), ink = 0xFFFFFFFF.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -2519,7 +2519,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFF38BDF8.toInt(),
                 ),
                 ColorPalette(
-                    id = "sky_snow", displayName = "Neve Limpa",
+                    id = "sky_snow", displayName = "Clean Snow",
                     bgOuter = 0xFFDCE4EC.toInt(), panelBase = 0xFFF5F8FB.toInt(), panelAlt = 0xFFE6EDF4.toInt(),
                     panelBorder = 0xFF94A3B8.toInt(), ghost = 0xFFD4DFE9.toInt(), rule = 0xFF94A3B8.toInt(),
                     dropShadow = 0xFFE6EDF4.toInt(), ink = 0xFF0F172A.toInt(), inkCore = 0xFF0F172A.toInt(),
@@ -2528,7 +2528,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFF0284C7.toInt(),
                 ),
                 ColorPalette(
-                    id = "sky_leaf", displayName = "Verde Folha",
+                    id = "sky_leaf", displayName = "Leaf Green",
                     bgOuter = 0xFF07140F.toInt(), panelBase = 0xFF0D2119.toInt(), panelAlt = 0xFF163327.toInt(),
                     panelBorder = 0xFF34D399.toInt(), ghost = 0xFF1B3D2F.toInt(), rule = 0xFF2C614B.toInt(),
                     dropShadow = 0xFF07140F.toInt(), ink = 0xFFECFDF5.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -2537,7 +2537,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFF34D399.toInt(),
                 ),
                 ColorPalette(
-                    id = "sky_sand", displayName = "Areia Quente",
+                    id = "sky_sand", displayName = "Warm Sand",
                     bgOuter = 0xFFD8CEBF.toInt(), panelBase = 0xFFF3ECE1.toInt(), panelAlt = 0xFFE6DCD0.toInt(),
                     panelBorder = 0xFFB8A994.toInt(), ghost = 0xFFD9CFC0.toInt(), rule = 0xFF9C8D78.toInt(),
                     dropShadow = 0xFFE6DCD0.toInt(), ink = 0xFF29241E.toInt(), inkCore = 0xFF29241E.toInt(),
@@ -2549,16 +2549,16 @@ object WatchfaceThemes {
         ),
 
         MARATONA_PRO(
-            displayName = "Corrida Pro",
+            displayName = "Running Pro",
             defaultTitle = "PACE · PRO",
-            defaultSubtitle = "MARATONA",
+            defaultSubtitle = "MARATHON",
             digitStyle = DigitStyle.BOLD_SPORT,
             layoutMode = LayoutMode.TACHOMETER_TOP,
             animMode = 0,
             supportsGhosts = false,
             palettes = listOf(
                 ColorPalette(
-                    id = "run_volt", displayName = "Volt Noturno",
+                    id = "run_volt", displayName = "Volt Night",
                     bgOuter = 0xFF090C0A.toInt(), panelBase = 0xFF101512.toInt(), panelAlt = 0xFF19221C.toInt(),
                     panelBorder = 0xFF2F4236.toInt(), ghost = 0xFF213026.toInt(), rule = 0xFF7C9A86.toInt(),
                     dropShadow = 0xFF070A08.toInt(), ink = 0xFFF8FAFC.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -2567,7 +2567,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFA3E635.toInt(),
                 ),
                 ColorPalette(
-                    id = "run_garmin", displayName = "Pista Ciano",
+                    id = "run_garmin", displayName = "Track Cyan",
                     bgOuter = 0xFF070B12.toInt(), panelBase = 0xFF0D1420.toInt(), panelAlt = 0xFF162133.toInt(),
                     panelBorder = 0xFF2A3E5C.toInt(), ghost = 0xFF1D2C42.toInt(), rule = 0xFF6B85A8.toInt(),
                     dropShadow = 0xFF05080D.toInt(), ink = 0xFFEFF6FF.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -2576,7 +2576,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFF38BDF8.toInt(),
                 ),
                 ColorPalette(
-                    id = "run_daylight", displayName = "Sol Alto Contraste",
+                    id = "run_daylight", displayName = "High-Contrast Sun",
                     bgOuter = 0xFFE2E8F0.toInt(), panelBase = 0xFFF8FAFC.toInt(), panelAlt = 0xFFEDF2F7.toInt(),
                     panelBorder = 0xFF0F172A.toInt(), ghost = 0xFFCBD5E1.toInt(), rule = 0xFF475569.toInt(),
                     dropShadow = 0xFFCBD5E1.toInt(), ink = 0xFF0F172A.toInt(), inkCore = 0xFF0F172A.toInt(),
@@ -2585,7 +2585,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFEA580C.toInt(),
                 ),
                 ColorPalette(
-                    id = "run_trail", displayName = "Trilha Coral",
+                    id = "run_trail", displayName = "Coral Trail",
                     bgOuter = 0xFF140D0B.toInt(), panelBase = 0xFF1D1310.toInt(), panelAlt = 0xFF2B1C18.toInt(),
                     panelBorder = 0xFF4A312A.toInt(), ghost = 0xFF33211C.toInt(), rule = 0xFFA1786C.toInt(),
                     dropShadow = 0xFF0E0907.toInt(), ink = 0xFFFFF7ED.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -2597,14 +2597,14 @@ object WatchfaceThemes {
         ),
 
         AURORA_BOREAL(
-            displayName = "Aurora Boreal",
+            displayName = "Northern Lights",
             defaultTitle = "AURORA · 69",
             defaultSubtitle = "BOREALIS",
             digitStyle = DigitStyle.BAUHAUS_SANS,
             layoutMode = LayoutMode.CHARACTER_STAGE,
             animMode = 2,
             supportsGhosts = false,
-            animLabel = "Estrelas cintilando",
+            animLabel = "Twinkling stars",
             customAnimRects = listOf(
                 Dial15LiveHook.AnimRect(26, 22, 4, 4, true),
                 Dial15LiveHook.AnimRect(64, 34, 3, 3, false),
@@ -2614,7 +2614,7 @@ object WatchfaceThemes {
             ),
             palettes = listOf(
                 ColorPalette(
-                    id = "aur_emerald", displayName = "Esmeralda Ártica",
+                    id = "aur_emerald", displayName = "Arctic Emerald",
                     bgOuter = 0xFF050D12.toInt(), panelBase = 0xFF0A1B24.toInt(), panelAlt = 0xFF122C3A.toInt(),
                     panelBorder = 0xFF2DD4BF.toInt(), ghost = 0xFF193C4D.toInt(), rule = 0xFF64B5AC.toInt(),
                     dropShadow = 0xFF04090D.toInt(), ink = 0xFFECFDF5.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -2623,7 +2623,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFF34D399.toInt(),
                 ),
                 ColorPalette(
-                    id = "aur_violet", displayName = "Violeta Polar",
+                    id = "aur_violet", displayName = "Polar Violet",
                     bgOuter = 0xFF090614.toInt(), panelBase = 0xFF130E26.toInt(), panelAlt = 0xFF20183D.toInt(),
                     panelBorder = 0xFFA78BFA.toInt(), ghost = 0xFF2B2052.toInt(), rule = 0xFF9684C9.toInt(),
                     dropShadow = 0xFF06040D.toInt(), ink = 0xFFF5F3FF.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -2632,7 +2632,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFC084FC.toInt(),
                 ),
                 ColorPalette(
-                    id = "aur_solar", displayName = "Tempestade Solar",
+                    id = "aur_solar", displayName = "Solar Storm",
                     bgOuter = 0xFF080D14.toInt(), panelBase = 0xFF101926.toInt(), panelAlt = 0xFF1B283C.toInt(),
                     panelBorder = 0xFFFB7185.toInt(), ghost = 0xFF243652.toInt(), rule = 0xFF9BA3B8.toInt(),
                     dropShadow = 0xFF05090E.toInt(), ink = 0xFFFFF1F2.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -2641,7 +2641,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFF4ADE80.toInt(),
                 ),
                 ColorPalette(
-                    id = "aur_arctic", displayName = "Gelo Azul",
+                    id = "aur_arctic", displayName = "Blue Ice",
                     bgOuter = 0xFF050B14.toInt(), panelBase = 0xFF0B1829.toInt(), panelAlt = 0xFF152A44.toInt(),
                     panelBorder = 0xFF60A5FA.toInt(), ghost = 0xFF1E3A5C.toInt(), rule = 0xFF7FAAD8.toInt(),
                     dropShadow = 0xFF04080E.toInt(), ink = 0xFFEFF6FF.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -2653,8 +2653,8 @@ object WatchfaceThemes {
         ),
 
         BOTANICA_ZEN(
-            displayName = "Botânica Zen",
-            defaultTitle = "BOTANICA",
+            displayName = "Zen Botanical",
+            defaultTitle = "BOTANICAL",
             defaultSubtitle = "FLORA · 1HZ",
             digitStyle = DigitStyle.BAUHAUS_SANS,
             layoutMode = LayoutMode.CHARACTER_STAGE,
@@ -2662,7 +2662,7 @@ object WatchfaceThemes {
             supportsGhosts = false,
             palettes = listOf(
                 ColorPalette(
-                    id = "bot_monstera", displayName = "Monstera & Linho",
+                    id = "bot_monstera", displayName = "Monstera & Linen",
                     bgOuter = 0xFFE7E2D5.toInt(), panelBase = 0xFFF5F1E6.toInt(), panelAlt = 0xFFEBE4D4.toInt(),
                     panelBorder = 0xFF2D5A3D.toInt(), ghost = 0xFFD6CEBC.toInt(), rule = 0xFF5D6B5D.toInt(),
                     dropShadow = 0xFFE0D9C8.toInt(), ink = 0xFF193022.toInt(), inkCore = 0xFF193022.toInt(),
@@ -2671,7 +2671,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFF2D6A4F.toInt(),
                 ),
                 ColorPalette(
-                    id = "bot_sakura", displayName = "Sakura Papel",
+                    id = "bot_sakura", displayName = "Sakura Paper",
                     bgOuter = 0xFFEDE2E4.toInt(), panelBase = 0xFFFCF6F7.toInt(), panelAlt = 0xFFF3E7EA.toInt(),
                     panelBorder = 0xFFB85D78.toInt(), ghost = 0xFFE4CFD4.toInt(), rule = 0xFF7E5A63.toInt(),
                     dropShadow = 0xFFE8D8DC.toInt(), ink = 0xFF331820.toInt(), inkCore = 0xFF331820.toInt(),
@@ -2680,7 +2680,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFBE185D.toInt(),
                 ),
                 ColorPalette(
-                    id = "bot_matcha", displayName = "Floresta Noturna",
+                    id = "bot_matcha", displayName = "Night Forest",
                     bgOuter = 0xFF0A1410.toInt(), panelBase = 0xFF12241C.toInt(), panelAlt = 0xFF1B3329.toInt(),
                     panelBorder = 0xFF6EE7B7.toInt(), ghost = 0xFF254538.toInt(), rule = 0xFF76A893.toInt(),
                     dropShadow = 0xFF070F0B.toInt(), ink = 0xFFECFDF5.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -2689,7 +2689,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFF6EE7B7.toInt(),
                 ),
                 ColorPalette(
-                    id = "bot_terracota", displayName = "Oliva & Terracota",
+                    id = "bot_terracota", displayName = "Olive & Terracotta",
                     bgOuter = 0xFFE8DFD3.toInt(), panelBase = 0xFFF7F1E8.toInt(), panelAlt = 0xFFEDE2D3.toInt(),
                     panelBorder = 0xFF9A3412.toInt(), ghost = 0xFFDCCBB6.toInt(), rule = 0xFF7A6151.toInt(),
                     dropShadow = 0xFFE2D4C3.toInt(), ink = 0xFF2E1E16.toInt(), inkCore = 0xFF2E1E16.toInt(),
@@ -2701,14 +2701,14 @@ object WatchfaceThemes {
         ),
 
         LOFI_WINDOW(
-            displayName = "Janela Lo-Fi",
+            displayName = "Lo-Fi Window",
             defaultTitle = "LO-FI · 00",
             defaultSubtitle = "CHILL BEATS",
             digitStyle = DigitStyle.POCKET_ROUND,
             layoutMode = LayoutMode.CHARACTER_STAGE,
             animMode = 2,
             supportsGhosts = false,
-            animLabel = "Vapor do café",
+            animLabel = "Coffee steam",
             customAnimRects = listOf(
                 Dial15LiveHook.AnimRect(114, 132, 4, 8, true),
                 Dial15LiveHook.AnimRect(122, 124, 4, 8, false),
@@ -2718,7 +2718,7 @@ object WatchfaceThemes {
             ),
             palettes = listOf(
                 ColorPalette(
-                    id = "lofi_dusk", displayName = "Crepúsculo Âmbar",
+                    id = "lofi_dusk", displayName = "Amber Twilight",
                     bgOuter = 0xFF140E21.toInt(), panelBase = 0xFF1E1730.toInt(), panelAlt = 0xFF2C2245.toInt(),
                     panelBorder = 0xFFF59E0B.toInt(), ghost = 0xFF392D59.toInt(), rule = 0xFFA594C2.toInt(),
                     dropShadow = 0xFF0E0917.toInt(), ink = 0xFFFEF3C7.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -2727,7 +2727,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFFBBF24.toInt(),
                 ),
                 ColorPalette(
-                    id = "lofi_rain", displayName = "Chuva Azul",
+                    id = "lofi_rain", displayName = "Blue Rain",
                     bgOuter = 0xFF0B1320.toInt(), panelBase = 0xFF132036.toInt(), panelAlt = 0xFF1E314F.toInt(),
                     panelBorder = 0xFF60A5FA.toInt(), ghost = 0xFF273F63.toInt(), rule = 0xFF8AA8CC.toInt(),
                     dropShadow = 0xFF070D17.toInt(), ink = 0xFFF1F5F9.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -2736,7 +2736,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFF38BDF8.toInt(),
                 ),
                 ColorPalette(
-                    id = "lofi_sunset", displayName = "Café Pêssego",
+                    id = "lofi_sunset", displayName = "Peach Coffee",
                     bgOuter = 0xFF1F1118.toInt(), panelBase = 0xFF2B1821.toInt(), panelAlt = 0xFF3D2330.toInt(),
                     panelBorder = 0xFFFB923C.toInt(), ghost = 0xFF4F2E3E.toInt(), rule = 0xFFBA8D9A.toInt(),
                     dropShadow = 0xFF170C12.toInt(), ink = 0xFFFFF7ED.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -2745,7 +2745,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFFB923C.toInt(),
                 ),
                 ColorPalette(
-                    id = "lofi_midnight", displayName = "Meia-Noite Verde",
+                    id = "lofi_midnight", displayName = "Midnight Green",
                     bgOuter = 0xFF0B1412.toInt(), panelBase = 0xFF12211D.toInt(), panelAlt = 0xFF1B322C.toInt(),
                     panelBorder = 0xFF34D399.toInt(), ghost = 0xFF23423A.toInt(), rule = 0xFF77A89B.toInt(),
                     dropShadow = 0xFF070E0C.toInt(), ink = 0xFFECFDF5.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -2757,7 +2757,7 @@ object WatchfaceThemes {
         ),
 
         CAMERA_35MM(
-            displayName = "Visor 35mm",
+            displayName = "35mm Viewfinder",
             defaultTitle = "M6 · 35MM",
             defaultSubtitle = "ISO 400",
             digitStyle = DigitStyle.COCKPIT_TECH,
@@ -2793,7 +2793,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFFACC15.toInt(),
                 ),
                 ColorPalette(
-                    id = "cam_fuji", displayName = "Fuji Prata",
+                    id = "cam_fuji", displayName = "Fuji Silver",
                     bgOuter = 0xFFCBD5E1.toInt(), panelBase = 0xFFF1F5F9.toInt(), panelAlt = 0xFFE2E8F0.toInt(),
                     panelBorder = 0xFF334155.toInt(), ghost = 0xFFCBD5E1.toInt(), rule = 0xFF475569.toInt(),
                     dropShadow = 0xFFCBD5E1.toInt(), ink = 0xFF0F172A.toInt(), inkCore = 0xFF0F172A.toInt(),
@@ -2814,7 +2814,7 @@ object WatchfaceThemes {
             supportsGhosts = false,
             palettes = listOf(
                 ColorPalette(
-                    id = "braun_et66", displayName = "ET66 Clássico",
+                    id = "braun_et66", displayName = "ET66 Classic",
                     bgOuter = 0xFF0A0A0B.toInt(), panelBase = 0xFF1C1D20.toInt(), panelAlt = 0xFF282A2E.toInt(),
                     panelBorder = 0xFF4B4E54.toInt(), ghost = 0xFF35383E.toInt(), rule = 0xFF9CA3AF.toInt(),
                     dropShadow = 0xFF111214.toInt(), ink = 0xFFF9FAFB.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -2823,7 +2823,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFF97316.toInt(),
                 ),
                 ColorPalette(
-                    id = "braun_ivory", displayName = "DN40 Marfim",
+                    id = "braun_ivory", displayName = "DN40 Ivory",
                     bgOuter = 0xFFD9D6CE.toInt(), panelBase = 0xFFF2EFE9.toInt(), panelAlt = 0xFFE6E1D8.toInt(),
                     panelBorder = 0xFF4A4843.toInt(), ghost = 0xFFD4CFC4.toInt(), rule = 0xFF6B675E.toInt(),
                     dropShadow = 0xFFDCD6CC.toInt(), ink = 0xFF1C1B19.toInt(), inkCore = 0xFF1C1B19.toInt(),
@@ -2832,7 +2832,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFEA580C.toInt(),
                 ),
                 ColorPalette(
-                    id = "braun_atelier", displayName = "Grafite Atelier",
+                    id = "braun_atelier", displayName = "Atelier Graphite",
                     bgOuter = 0xFF121417.toInt(), panelBase = 0xFF23272D.toInt(), panelAlt = 0xFF30353D.toInt(),
                     panelBorder = 0xFF64748B.toInt(), ghost = 0xFF3E4550.toInt(), rule = 0xFF94A3B8.toInt(),
                     dropShadow = 0xFF14171B.toInt(), ink = 0xFFF1F5F9.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -2841,7 +2841,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFEAB308.toInt(),
                 ),
                 ColorPalette(
-                    id = "braun_sage", displayName = "Sálvia 77",
+                    id = "braun_sage", displayName = "Sage 77",
                     bgOuter = 0xFFD0D6D0.toInt(), panelBase = 0xFFE9EEE9.toInt(), panelAlt = 0xFFDCE3DC.toInt(),
                     panelBorder = 0xFF425246.toInt(), ghost = 0xFFC7D0C7.toInt(), rule = 0xFF566B5B.toInt(),
                     dropShadow = 0xFFCED6CE.toInt(), ink = 0xFF18221B.toInt(), inkCore = 0xFF18221B.toInt(),
@@ -2853,14 +2853,14 @@ object WatchfaceThemes {
         ),
 
         VINIL_TURNTABLE(
-            displayName = "Vinil Hi-Fi",
+            displayName = "Hi-Fi Vinyl",
             defaultTitle = "SL-1200",
             defaultSubtitle = "33 RPM",
             digitStyle = DigitStyle.FLIP_CARD,
             layoutMode = LayoutMode.CHARACTER_STAGE,
             animMode = 2,
             supportsGhosts = false,
-            animLabel = "Estrobo 33 RPM",
+            animLabel = "33 RPM strobe",
             customAnimRects = listOf(
                 Dial15LiveHook.AnimRect(14, 154, 5, 5, true),
                 Dial15LiveHook.AnimRect(24, 162, 5, 5, false),
@@ -2870,7 +2870,7 @@ object WatchfaceThemes {
             ),
             palettes = listOf(
                 ColorPalette(
-                    id = "vin_technics", displayName = "SL-1200 Prata",
+                    id = "vin_technics", displayName = "SL-1200 Silver",
                     bgOuter = 0xFF0B0D10.toInt(), panelBase = 0xFF171A1F.toInt(), panelAlt = 0xFF232830.toInt(),
                     panelBorder = 0xFF64748B.toInt(), ghost = 0xFF333A45.toInt(), rule = 0xFF94A3B8.toInt(),
                     dropShadow = 0xFF080A0C.toInt(), ink = 0xFFF1F5F9.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -2879,7 +2879,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFEF4444.toInt(),
                 ),
                 ColorPalette(
-                    id = "vin_gold", displayName = "Edição Ouro",
+                    id = "vin_gold", displayName = "Gold Edition",
                     bgOuter = 0xFF0E0B07.toInt(), panelBase = 0xFF1C160E.toInt(), panelAlt = 0xFF2B2216.toInt(),
                     panelBorder = 0xFFD97706.toInt(), ghost = 0xFF3D3120.toInt(), rule = 0xFFC2A878.toInt(),
                     dropShadow = 0xFF0A0805.toInt(), ink = 0xFFFEF3C7.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -2888,7 +2888,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFFBBF24.toInt(),
                 ),
                 ColorPalette(
-                    id = "vin_walnut", displayName = "Nogueira Jazz",
+                    id = "vin_walnut", displayName = "Walnut Jazz",
                     bgOuter = 0xFF140D09.toInt(), panelBase = 0xFF241710.toInt(), panelAlt = 0xFF362319.toInt(),
                     panelBorder = 0xFFB45309.toInt(), ghost = 0xFF472F22.toInt(), rule = 0xFFB89682.toInt(),
                     dropShadow = 0xFF0F0906.toInt(), ink = 0xFFFAF0E6.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -2897,7 +2897,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFFB923C.toInt(),
                 ),
                 ColorPalette(
-                    id = "vin_acid", displayName = "Clube House",
+                    id = "vin_acid", displayName = "House Club",
                     bgOuter = 0xFF090B0E.toInt(), panelBase = 0xFF11161C.toInt(), panelAlt = 0xFF1C242E.toInt(),
                     panelBorder = 0xFFA3E635.toInt(), ghost = 0xFF293542.toInt(), rule = 0xFF8AA89C.toInt(),
                     dropShadow = 0xFF06080A.toInt(), ink = 0xFFF7FEE7.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -2909,7 +2909,7 @@ object WatchfaceThemes {
         ),
 
         BLUEPRINT_CAD(
-            displayName = "Planta Blueprint",
+            displayName = "Blueprint Plan",
             defaultTitle = "DWG · B9",
             defaultSubtitle = "SCALE 1:1",
             digitStyle = DigitStyle.STENCIL_MIL,
@@ -2918,7 +2918,7 @@ object WatchfaceThemes {
             supportsGhosts = false,
             palettes = listOf(
                 ColorPalette(
-                    id = "bp_prussian", displayName = "Azul Prússia",
+                    id = "bp_prussian", displayName = "Prussian Blue",
                     bgOuter = 0xFF0B2545.toInt(), panelBase = 0xFF103766.toInt(), panelAlt = 0xFF164780.toInt(),
                     panelBorder = 0xFF93C5FD.toInt(), ghost = 0xFF1E5699.toInt(), rule = 0xFFBFDBFE.toInt(),
                     dropShadow = 0xFF0B2545.toInt(), ink = 0xFFFFFFFF.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -2927,7 +2927,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFFDE047.toInt(),
                 ),
                 ColorPalette(
-                    id = "bp_cyan", displayName = "Cianotipo",
+                    id = "bp_cyan", displayName = "Cyanotype",
                     bgOuter = 0xFF063240.toInt(), panelBase = 0xFF0A4A5E.toInt(), panelAlt = 0xFF0F5E78.toInt(),
                     panelBorder = 0xFF67E8F9.toInt(), ghost = 0xFF167291.toInt(), rule = 0xFFA5F3FC.toInt(),
                     dropShadow = 0xFF063240.toInt(), ink = 0xFFECFEFF.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -2945,7 +2945,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFF38BDF8.toInt(),
                 ),
                 ColorPalette(
-                    id = "bp_sepia", displayName = "Sépia Técnico",
+                    id = "bp_sepia", displayName = "Technical Sepia",
                     bgOuter = 0xFFE3D7C3.toInt(), panelBase = 0xFFF4ECDE.toInt(), panelAlt = 0xFFE8DEC9.toInt(),
                     panelBorder = 0xFF6B4F3A.toInt(), ghost = 0xFFD9CBB2.toInt(), rule = 0xFF7D624C.toInt(),
                     dropShadow = 0xFFE3D7C3.toInt(), ink = 0xFF2C1E14.toInt(), inkCore = 0xFF2C1E14.toInt(),
@@ -2957,14 +2957,14 @@ object WatchfaceThemes {
         ),
 
         GAMEBOY_DMG(
-            displayName = "Portátil 89",
+            displayName = "Handheld 89",
             defaultTitle = "DMG-01",
             defaultSubtitle = "DOT MATRIX",
             digitStyle = DigitStyle.PIXEL_8BIT,
             layoutMode = LayoutMode.CHARACTER_STAGE,
             animMode = 2,
             supportsGhosts = false,
-            animLabel = "LED Bateria + Blocos",
+            animLabel = "Battery LED + Blocks",
             customAnimRects = listOf(
                 Dial15LiveHook.AnimRect(10, 82, 5, 5, true),
                 Dial15LiveHook.AnimRect(44, 166, 8, 8, false),
@@ -2974,7 +2974,7 @@ object WatchfaceThemes {
             ),
             palettes = listOf(
                 ColorPalette(
-                    id = "gb_dmg", displayName = "DMG-01 Oliva",
+                    id = "gb_dmg", displayName = "DMG-01 Olive",
                     bgOuter = 0xFF2C2C30.toInt(), panelBase = 0xFF9BBC0F.toInt(), panelAlt = 0xFFCBC9C3.toInt(),
                     panelBorder = 0xFF6B6A66.toInt(), ghost = 0xFF7E9910.toInt(), rule = 0xFF4C4C52.toInt(),
                     dropShadow = 0xFF8BAC0F.toInt(), ink = 0xFF0F380F.toInt(), inkCore = 0xFF0F380F.toInt(),
@@ -2983,7 +2983,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFF306230.toInt(),
                 ),
                 ColorPalette(
-                    id = "gb_pocket", displayName = "Pocket Cinza",
+                    id = "gb_pocket", displayName = "Pocket Gray",
                     bgOuter = 0xFF1F2426.toInt(), panelBase = 0xFFB8C4B8.toInt(), panelAlt = 0xFFD9DEE0.toInt(),
                     panelBorder = 0xFF647078.toInt(), ghost = 0xFF9AA89A.toInt(), rule = 0xFF485258.toInt(),
                     dropShadow = 0xFFA4B0A4.toInt(), ink = 0xFF1C241C.toInt(), inkCore = 0xFF1C241C.toInt(),
@@ -2992,7 +2992,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFF334155.toInt(),
                 ),
                 ColorPalette(
-                    id = "gb_atomic", displayName = "Atomic Roxo",
+                    id = "gb_atomic", displayName = "Atomic Purple",
                     bgOuter = 0xFF1C142B.toInt(), panelBase = 0xFFC7D3B8.toInt(), panelAlt = 0xFF6A558A.toInt(),
                     panelBorder = 0xFF463561.toInt(), ghost = 0xFFAAB89C.toInt(), rule = 0xFF3A2B52.toInt(),
                     dropShadow = 0xFFB0BEA2.toInt(), ink = 0xFF1D2618.toInt(), inkCore = 0xFF1D2618.toInt(),
@@ -3001,7 +3001,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFF3B0764.toInt(),
                 ),
                 ColorPalette(
-                    id = "gb_famicom", displayName = "Edição Famicom",
+                    id = "gb_famicom", displayName = "Famicom Edition",
                     bgOuter = 0xFF2E1215.toInt(), panelBase = 0xFFE9DBB4.toInt(), panelAlt = 0xFFF0E4CA.toInt(),
                     panelBorder = 0xFF7A1922.toInt(), ghost = 0xFFD4C294.toInt(), rule = 0xFF5C1118.toInt(),
                     dropShadow = 0xFFD8C69C.toInt(), ink = 0xFF2B180E.toInt(), inkCore = 0xFF2B180E.toInt(),
@@ -3013,14 +3013,14 @@ object WatchfaceThemes {
         ),
 
         NEON_TOKYO(
-            displayName = "Tóquio Neon",
+            displayName = "Neon Tokyo",
             defaultTitle = "SHINJUKU",
             defaultSubtitle = "TOKYO 2099",
             digitStyle = DigitStyle.CYBER_ANGULAR,
             layoutMode = LayoutMode.CHARACTER_STAGE,
             animMode = 2,
             supportsGhosts = false,
-            animLabel = "Letreiros & reflexos",
+            animLabel = "Signs & reflections",
             customAnimRects = listOf(
                 Dial15LiveHook.AnimRect(24, 38, 6, 14, true),
                 Dial15LiveHook.AnimRect(142, 46, 6, 14, false),
@@ -3030,7 +3030,7 @@ object WatchfaceThemes {
             ),
             palettes = listOf(
                 ColorPalette(
-                    id = "tok_shinjuku", displayName = "Shinjuku Rosa",
+                    id = "tok_shinjuku", displayName = "Shinjuku Pink",
                     bgOuter = 0xFF07040F.toInt(), panelBase = 0xFF120B21.toInt(), panelAlt = 0xFF211338.toInt(),
                     panelBorder = 0xFFF43F5E.toInt(), ghost = 0xFF2E1B4F.toInt(), rule = 0xFFA28AC9.toInt(),
                     dropShadow = 0xFF05020A.toInt(), ink = 0xFFE0F2FE.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -3039,7 +3039,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFF22D3EE.toInt(),
                 ),
                 ColorPalette(
-                    id = "tok_izakaya", displayName = "Beco Izakaya",
+                    id = "tok_izakaya", displayName = "Izakaya Alley",
                     bgOuter = 0xFF0F0607.toInt(), panelBase = 0xFF1C0C0E.toInt(), panelAlt = 0xFF301518.toInt(),
                     panelBorder = 0xFFFB7185.toInt(), ghost = 0xFF421C20.toInt(), rule = 0xFFB8888D.toInt(),
                     dropShadow = 0xFF0A0405.toInt(), ink = 0xFFFFF1F2.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -3048,7 +3048,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFFBBF24.toInt(),
                 ),
                 ColorPalette(
-                    id = "tok_akiba", displayName = "Akihabara Elétrico",
+                    id = "tok_akiba", displayName = "Electric Akihabara",
                     bgOuter = 0xFF050814.toInt(), panelBase = 0xFF0D142B.toInt(), panelAlt = 0xFF18244A.toInt(),
                     panelBorder = 0xFF38BDF8.toInt(), ghost = 0xFF213163.toInt(), rule = 0xFF8199CC.toInt(),
                     dropShadow = 0xFF03050D.toInt(), ink = 0xFFF0F9FF.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -3057,7 +3057,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFE879F9.toInt(),
                 ),
                 ColorPalette(
-                    id = "tok_blade", displayName = "Chuva Âmbar 2049",
+                    id = "tok_blade", displayName = "Amber Rain 2049",
                     bgOuter = 0xFF0A0C12.toInt(), panelBase = 0xFF141824.toInt(), panelAlt = 0xFF21283B.toInt(),
                     panelBorder = 0xFFFB923C.toInt(), ghost = 0xFF2D374F.toInt(), rule = 0xFF8F99B3.toInt(),
                     dropShadow = 0xFF07080D.toInt(), ink = 0xFFFEF3C7.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -3069,7 +3069,7 @@ object WatchfaceThemes {
         ),
 
         VINTAGE_GAZETTE(
-            displayName = "Gazeta Editorial",
+            displayName = "Editorial Gazette",
             defaultTitle = "CHRONO GAZETTE",
             defaultSubtitle = "VOL. L",
             digitStyle = DigitStyle.DECO_DOUBLE,
@@ -3078,7 +3078,7 @@ object WatchfaceThemes {
             supportsGhosts = false,
             palettes = listOf(
                 ColorPalette(
-                    id = "gaz_newsprint", displayName = "Jornal Clássico",
+                    id = "gaz_newsprint", displayName = "Classic Newspaper",
                     bgOuter = 0xFFE0DDD4.toInt(), panelBase = 0xFFF4F1E8.toInt(), panelAlt = 0xFFE8E3D6.toInt(),
                     panelBorder = 0xFF1E1E1C.toInt(), ghost = 0xFFD4CEC0.toInt(), rule = 0xFF57534E.toInt(),
                     dropShadow = 0xFFDAD5C8.toInt(), ink = 0xFF1C1917.toInt(), inkCore = 0xFF1C1917.toInt(),
@@ -3087,7 +3087,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFF991B1B.toInt(),
                 ),
                 ColorPalette(
-                    id = "gaz_ft", displayName = "Salmão Financeiro",
+                    id = "gaz_ft", displayName = "Financial Salmon",
                     bgOuter = 0xFFE6C8B8.toInt(), panelBase = 0xFFF7DFD1.toInt(), panelAlt = 0xFFEDD0BE.toInt(),
                     panelBorder = 0xFF3B241A.toInt(), ghost = 0xFFDDBCA8.toInt(), rule = 0xFF6E4B3A.toInt(),
                     dropShadow = 0xFFE3C2AE.toInt(), ink = 0xFF26140D.toInt(), inkCore = 0xFF26140D.toInt(),
@@ -3096,7 +3096,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFF0F766E.toInt(),
                 ),
                 ColorPalette(
-                    id = "gaz_noir", displayName = "Edição Noir",
+                    id = "gaz_noir", displayName = "Noir Edition",
                     bgOuter = 0xFF0A0A0A.toInt(), panelBase = 0xFF141414.toInt(), panelAlt = 0xFF212121.toInt(),
                     panelBorder = 0xFFD4AF37.toInt(), ghost = 0xFF2E2E2E.toInt(), rule = 0xFFA3A3A3.toInt(),
                     dropShadow = 0xFF0A0A0A.toInt(), ink = 0xFFFAF9F6.toInt(), inkCore = 0xFFFFFFFF.toInt(),
@@ -3105,7 +3105,7 @@ object WatchfaceThemes {
                     liveBarInk = 0xFFD4AF37.toInt(),
                 ),
                 ColorPalette(
-                    id = "gaz_ivory", displayName = "Marfim & Azul",
+                    id = "gaz_ivory", displayName = "Ivory & Blue",
                     bgOuter = 0xFFDDDDE2.toInt(), panelBase = 0xFFF7F7FA.toInt(), panelAlt = 0xFFEAEAF0.toInt(),
                     panelBorder = 0xFF1E3A8A.toInt(), ghost = 0xFFD5D7E0.toInt(), rule = 0xFF475569.toInt(),
                     dropShadow = 0xFFE2E2EA.toInt(), ink = 0xFF0F172A.toInt(), inkCore = 0xFF0F172A.toInt(),

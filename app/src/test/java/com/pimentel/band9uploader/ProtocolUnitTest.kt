@@ -789,7 +789,7 @@ class ProtocolUnitTest {
         assertEquals(GoogleMapsNavigationParser.Maneuver.RIGHT, ptTurn!!.maneuver)
         assertEquals(250, ptTurn.distanceMeters)
         assertEquals("250 m", ptTurn.distanceLabel)
-        assertEquals("👉 250 m · Vire à direita", ptTurn.watchTitle())
+        assertEquals("👉 250 m · Turn right", ptTurn.watchTitle())
         assertTrue(ptTurn.watchBody().contains("Av. Paulista"))
         assertTrue(ptTurn.watchBody().contains("12 min · 4,2 km · Chegada 14:35"))
 
@@ -816,7 +816,7 @@ class ProtocolUnitTest {
         assertNotNull(iconTurn)
         assertEquals(GoogleMapsNavigationParser.Maneuver.LEFT, iconTurn!!.maneuver)
         assertEquals(1200, iconTurn.distanceMeters)
-        assertEquals("👈 1,2 km · Vire à esquerda", iconTurn.watchTitle())
+        assertEquals("👈 1,2 km · Turn left", iconTurn.watchTitle())
 
         // 3. Roundabout, U-turn & Arrival detection
         assertEquals(GoogleMapsNavigationParser.Maneuver.ROUNDABOUT, GoogleMapsNavigationParser.detectManeuverFromText("Na rotatória, pegue a 2ª saída"))
@@ -880,7 +880,7 @@ class ProtocolUnitTest {
 
         val alarmBytes = XiaomiProto.buildPhoneAlarmAlertProbe()
         assertTrue(XiaomiProto.summarizePacketForProbe(alarmBytes).startsWith("t=17 s=16 "))
-        assertTrue(alarmBytes.decodeToString().contains("Alarme Teste"))
+        assertTrue(alarmBytes.decodeToString().contains("Test Alarm"))
 
         val storageBytes = XiaomiProto.buildSimpleQuery(2, 62)
         assertTrue(XiaomiProto.summarizePacketForProbe(storageBytes).startsWith("t=2 s=62 "))

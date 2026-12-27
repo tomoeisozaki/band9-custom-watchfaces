@@ -42,7 +42,7 @@ object SignatureThemes {
         )
 
         ThemeStyle.BOARDING_PASS -> ThemeLayoutSpec(
-            label = "Ticket Aéreo",
+            label = "Airline Ticket",
             timeW = 34, timeH = 76,
             timeX = intArrayOf(10, 46, 92, 128),
             timeY = intArrayOf(82, 82, 82, 82),
@@ -62,7 +62,7 @@ object SignatureThemes {
         )
 
         ThemeStyle.JDM_CLUSTER -> ThemeLayoutSpec(
-            label = "Cluster JDM 80s",
+            label = "JDM Cluster 80s",
             timeW = 32, timeH = 74,
             timeX = intArrayOf(12, 47, 93, 128),
             timeY = intArrayOf(144, 144, 144, 144),
@@ -82,7 +82,7 @@ object SignatureThemes {
         )
 
         ThemeStyle.DIVER_5ATM -> ThemeLayoutSpec(
-            label = "Profundímetro 5ATM",
+            label = "Depth Gauge 5ATM",
             timeW = 48, timeH = 82,
             timeX = intArrayOf(36, 86, 36, 86),
             timeY = intArrayOf(46, 46, 138, 138),
@@ -101,7 +101,7 @@ object SignatureThemes {
         )
 
         ThemeStyle.CELESTIAL_MOON -> ThemeLayoutSpec(
-            label = "Planisfério Lunar",
+            label = "Moon Planisphere",
             timeW = 28, timeH = 58,
             timeX = intArrayOf(16, 48, 96, 128),
             timeY = intArrayOf(204, 204, 204, 204),
@@ -120,7 +120,7 @@ object SignatureThemes {
         )
 
         ThemeStyle.BRASIL_MODERN -> ThemeLayoutSpec(
-            label = "Mosaico Modernista",
+            label = "Modernist Mosaic",
             timeW = 28, timeH = 58,
             timeX = intArrayOf(16, 48, 96, 128),
             timeY = intArrayOf(204, 204, 204, 204),

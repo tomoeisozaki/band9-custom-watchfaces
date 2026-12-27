@@ -24,7 +24,7 @@ object StageArtThemes {
 
     private fun rawSpecFor(theme: ThemeStyle): ThemeLayoutSpec? = when (theme) {
         ThemeStyle.POCKET_BOT -> ThemeLayoutSpec(
-            label = "Console BMO",
+            label = "BMO Console",
             timeW = 28, timeH = 58,
             timeX = intArrayOf(16, 48, 96, 128),
             timeY = intArrayOf(198, 198, 198, 198),
@@ -41,7 +41,7 @@ object StageArtThemes {
         )
 
         ThemeStyle.VIRTUAL_PET -> ThemeLayoutSpec(
-            label = "Ovo Tamagotchi",
+            label = "Tamagotchi Egg",
             timeW = 28, timeH = 58,
             timeX = intArrayOf(16, 48, 96, 128),
             timeY = intArrayOf(198, 198, 198, 198),
@@ -58,7 +58,7 @@ object StageArtThemes {
         )
 
         ThemeStyle.SYNTHWAVE_80S -> ThemeLayoutSpec(
-            label = "Horizonte Outrun",
+            label = "Outrun Horizon",
             timeW = 28, timeH = 60,
             timeX = intArrayOf(16, 48, 96, 128),
             timeY = intArrayOf(212, 212, 212, 212),
@@ -75,7 +75,7 @@ object StageArtThemes {
         )
 
         ThemeStyle.UKIYOE_ZEN -> ThemeLayoutSpec(
-            label = "Gravura Ukiyo-e",
+            label = "Ukiyo-e Print",
             timeW = 28, timeH = 60,
             timeX = intArrayOf(16, 48, 96, 128),
             timeY = intArrayOf(218, 218, 218, 218),
@@ -93,7 +93,7 @@ object StageArtThemes {
         )
 
         ThemeStyle.PIXEL_AQUARIUM -> ThemeLayoutSpec(
-            label = "Aquário Hero",
+            label = "Hero Aquarium",
             timeW = 28, timeH = 58,
             timeX = intArrayOf(16, 48, 96, 128),
             timeY = intArrayOf(212, 212, 212, 212),
@@ -110,7 +110,7 @@ object StageArtThemes {
         )
 
         ThemeStyle.HIFI_EQ -> ThemeLayoutSpec(
-            label = "Rack Estéreo Hi-Fi",
+            label = "Hi-Fi Stereo Rack",
             timeW = 30, timeH = 64,
             timeX = intArrayOf(14, 46, 96, 128),
             timeY = intArrayOf(192, 192, 192, 192),
@@ -127,7 +127,7 @@ object StageArtThemes {
         )
 
         ThemeStyle.SONAR_RADAR -> ThemeLayoutSpec(
-            label = "Radar Submarino",
+            label = "Submarine Radar",
             timeW = 30, timeH = 64,
             timeX = intArrayOf(14, 46, 96, 128),
             timeY = intArrayOf(188, 188, 188, 188),
@@ -144,7 +144,7 @@ object StageArtThemes {
         )
 
         ThemeStyle.OSCILLOSCOPE -> ThemeLayoutSpec(
-            label = "Osciloscópio CRT",
+            label = "CRT Oscilloscope",
             timeW = 30, timeH = 64,
             timeX = intArrayOf(14, 46, 96, 128),
             timeY = intArrayOf(196, 196, 196, 196),
@@ -161,7 +161,7 @@ object StageArtThemes {
         )
 
         ThemeStyle.ORBITAL_HUD -> ThemeLayoutSpec(
-            label = "Escotilha Orbital",
+            label = "Orbital Hatch",
             timeW = 30, timeH = 64,
             timeX = intArrayOf(14, 46, 96, 128),
             timeY = intArrayOf(192, 192, 192, 192),

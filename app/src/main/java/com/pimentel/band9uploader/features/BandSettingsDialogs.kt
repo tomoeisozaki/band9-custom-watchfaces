@@ -71,11 +71,11 @@ object BandSettingsDialogs {
     ) {
         val view = LayoutInflater.from(context).inflate(R.layout.dialog_band_settings, null)
         view.findViewById<ImageView>(R.id.ivBandDialogIcon).setImageResource(R.drawable.ic_ui_sliders)
-        view.findViewById<TextView>(R.id.tvBandDialogKicker).text = "MENU DA PULSEIRA · NATIVO"
-        view.findViewById<TextView>(R.id.tvBandDialogTitle).text = "Organizar aplicativos"
+        view.findViewById<TextView>(R.id.tvBandDialogKicker).text = "BAND MENU · NATIVE"
+        view.findViewById<TextView>(R.id.tvBandDialogTitle).text = "Arrange apps"
         val tvHint = view.findViewById<TextView>(R.id.tvBandDialogHint)
         tvHint.visibility = View.VISIBLE
-        tvHint.text = "Toque no selo para alternar entre Principal, Mais e Oculto. Use ▲/▼ para mudar a ordem no relógio."
+        tvHint.text = "Tap the badge to switch between Main, More, and Hidden. Use ▲/▼ to change the order on the band."
 
         val body = view.findViewById<LinearLayout>(R.id.containerBandDialogBody)
         val btnCancel = view.findViewById<MaterialButton>(R.id.btnBandDialogCancel)
@@ -115,10 +115,10 @@ object BandSettingsDialogs {
 
                 val pill = TextView(context).apply {
                     when {
-                        item.persist -> makePill(this, "Fixo", 0xFF1F2730.toInt(), 0xFFB0BEC5.toInt())
-                        item.hidden -> makePill(this, "Oculto", 0xFF2B1C1E.toInt(), 0xFFEF9A9A.toInt())
-                        item.inMore -> makePill(this, "Mais", 0xFF2D2514.toInt(), 0xFFE3BC67.toInt())
-                        else -> makePill(this, "Principal", 0xFF153021.toInt(), 0xFF5CE08C.toInt())
+                        item.persist -> makePill(this, "Fixed", 0xFF1F2730.toInt(), 0xFFB0BEC5.toInt())
+                        item.hidden -> makePill(this, "Hidden", 0xFF2B1C1E.toInt(), 0xFFEF9A9A.toInt())
+                        item.inMore -> makePill(this, "More", 0xFF2D2514.toInt(), 0xFFE3BC67.toInt())
+                        else -> makePill(this, "Main", 0xFF153021.toInt(), 0xFF5CE08C.toInt())
                     }
                     layoutParams = LinearLayout.LayoutParams(
                         LinearLayout.LayoutParams.WRAP_CONTENT,
@@ -206,11 +206,11 @@ object BandSettingsDialogs {
     ) {
         val view = LayoutInflater.from(activity).inflate(R.layout.dialog_band_settings, null)
         view.findViewById<ImageView>(R.id.ivBandDialogIcon).setImageResource(R.drawable.ic_ui_bolt)
-        view.findViewById<TextView>(R.id.tvBandDialogKicker).text = "TELA DA PULSEIRA · NATIVO"
-        view.findViewById<TextView>(R.id.tvBandDialogTitle).text = "Levantar pulso para acender"
+        view.findViewById<TextView>(R.id.tvBandDialogKicker).text = "BAND SCREEN · NATIVE"
+        view.findViewById<TextView>(R.id.tvBandDialogTitle).text = "Raise wrist to wake"
         val tvHint = view.findViewById<TextView>(R.id.tvBandDialogHint)
         tvHint.visibility = View.VISIBLE
-        tvHint.text = "Altera diretamente a mesma configuração nativa existente na pulseira (independente de Não Perturbe)."
+        tvHint.text = "Changes the same native setting found on the band itself (independent of Do Not Disturb)."
 
         val body = view.findViewById<LinearLayout>(R.id.containerBandDialogBody)
         val btnCancel = view.findViewById<MaterialButton>(R.id.btnBandDialogCancel)
@@ -223,12 +223,12 @@ object BandSettingsDialogs {
         var endM = current.endMin
         var sensitivity = current.sensitivity.coerceIn(XiaomiProto.WRIST_SENS_STANDARD, XiaomiProto.WRIST_SENS_HIGH)
 
-        body.addView(sectionLabel(activity, "MODO DE ATIVAÇÃO", topMarginDp = 0))
+        body.addView(sectionLabel(activity, "ACTIVATION MODE", topMarginDp = 0))
         val cgMode = ChipGroup(activity).apply { isSingleSelection = true; isSelectionRequired = true }
         val modeOptions = listOf(
-            XiaomiProto.TIMING_ALL_DAY_ON to "O dia todo",
-            XiaomiProto.TIMING_SCHEDULED to "Agendado",
-            XiaomiProto.TIMING_OFF to "Desligado",
+            XiaomiProto.TIMING_ALL_DAY_ON to "All day",
+            XiaomiProto.TIMING_SCHEDULED to "Scheduled",
+            XiaomiProto.TIMING_OFF to "Off",
         )
 
         val timeRow = LinearLayout(activity).apply {
@@ -239,22 +239,22 @@ object BandSettingsDialogs {
             ).apply { topMargin = dp(activity, 8) }
         }
         val btnStart = MaterialButton(activity, null, com.google.android.material.R.attr.materialButtonOutlinedStyle).apply {
-            text = "Início: ${fmtHm(startH, startM)}"
+            text = "Start: ${fmtHm(startH, startM)}"
             layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
             setOnClickListener {
-                ChronoDialogs.showTimePicker24h(activity, "Início (levantar pulso)", startH, startM, "wrist_start") { h, m ->
-                    startH = h; startM = m; text = "Início: ${fmtHm(h, m)}"
+                ChronoDialogs.showTimePicker24h(activity, "Start (raise to wake)", startH, startM, "wrist_start") { h, m ->
+                    startH = h; startM = m; text = "Start: ${fmtHm(h, m)}"
                 }
             }
         }
         val btnEnd = MaterialButton(activity, null, com.google.android.material.R.attr.materialButtonOutlinedStyle).apply {
-            text = "Fim: ${fmtHm(endH, endM)}"
+            text = "End: ${fmtHm(endH, endM)}"
             layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply {
                 marginStart = dp(activity, 8)
             }
             setOnClickListener {
-                ChronoDialogs.showTimePicker24h(activity, "Fim (levantar pulso)", endH, endM, "wrist_end") { h, m ->
-                    endH = h; endM = m; text = "Fim: ${fmtHm(h, m)}"
+                ChronoDialogs.showTimePicker24h(activity, "End (raise to wake)", endH, endM, "wrist_end") { h, m ->
+                    endH = h; endM = m; text = "End: ${fmtHm(h, m)}"
                 }
             }
         }
@@ -282,11 +282,11 @@ object BandSettingsDialogs {
         body.addView(timeRow)
         refreshTimeVisibility()
 
-        body.addView(sectionLabel(activity, "SENSIBILIDADE DO GESTO", topMarginDp = 14))
+        body.addView(sectionLabel(activity, "GESTURE SENSITIVITY", topMarginDp = 14))
         val cgSens = ChipGroup(activity).apply { isSingleSelection = true; isSelectionRequired = true }
         for ((sCode, sLabel) in listOf(
-            XiaomiProto.WRIST_SENS_STANDARD to "Padrão",
-            XiaomiProto.WRIST_SENS_HIGH to "Alta",
+            XiaomiProto.WRIST_SENS_STANDARD to "Default",
+            XiaomiProto.WRIST_SENS_HIGH to "High",
         )) {
             val chip = Chip(activity).apply {
                 id = View.generateViewId()
@@ -330,17 +330,17 @@ object BandSettingsDialogs {
         onSave: (XiaomiProto.HeartRateConfig) -> Unit,
     ) {
         val options = listOf(
-            Triple(false, 0, "Desligado (só medição manual)") to "Máxima economia de bateria; app de FC continua disponível na pulseira",
-            Triple(true, 0, "Inteligente (automático)") to "Ajusta a frequência conforme sua atividade",
-            Triple(true, 30, "A cada 30 minutos") to "Equilíbrio entre acompanhamento e bateria",
-            Triple(true, 10, "A cada 10 minutos") to "Medição frequente ao longo do dia",
-            Triple(true, 1, "A cada 1 minuto") to "Monitoramento contínuo (maior consumo na pulseira)",
+            Triple(false, 0, "Off (manual measurement only)") to "Maximum battery savings; the heart rate app still works on the band",
+            Triple(true, 0, "Smart (automatic)") to "Adjusts the frequency to your activity",
+            Triple(true, 30, "Every 30 minutes") to "Balance between tracking and battery",
+            Triple(true, 10, "Every 10 minutes") to "Frequent measurement throughout the day",
+            Triple(true, 1, "Every minute") to "Continuous monitoring (uses more band battery)",
         )
         showSingleChoiceList(
             context = context,
             iconRes = R.drawable.ic_ui_pulse,
-            kicker = "SENSORES · BATERIA DA PULSEIRA",
-            title = "Batimentos automáticos (FC)",
+            kicker = "SENSORS · BAND BATTERY",
+            title = "Automatic heart rate (HR)",
             options = options.map { (key, desc) ->
                 val selected = (current.autoEnabled == key.first) && (!key.first || current.frequencyMin == key.second)
                 Triple(key.third, desc, selected)
@@ -357,15 +357,15 @@ object BandSettingsDialogs {
         onSave: (XiaomiProto.Spo2Config) -> Unit,
     ) {
         val options = listOf(
-            XiaomiProto.SPO2_MODE_OFF to ("Desligado (só medição manual)" to "Economiza bastante bateria na pulseira"),
-            XiaomiProto.SPO2_MODE_SLEEP to ("Apenas durante o sono" to "Mede SpO2 automaticamente enquanto dorme"),
-            XiaomiProto.SPO2_MODE_ALL_DAY to ("O dia todo" to "Monitoramento automático contínuo de SpO2"),
+            XiaomiProto.SPO2_MODE_OFF to ("Off (manual measurement only)" to "Saves a lot of band battery"),
+            XiaomiProto.SPO2_MODE_SLEEP to ("Only during sleep" to "Measures SpO2 automatically while you sleep"),
+            XiaomiProto.SPO2_MODE_ALL_DAY to ("All day" to "Continuous automatic SpO2 monitoring"),
         )
         showSingleChoiceList(
             context = context,
             iconRes = R.drawable.ic_ui_pulse,
-            kicker = "SENSORES · BATERIA DA PULSEIRA",
-            title = "Oxigênio no sangue (SpO2)",
+            kicker = "SENSORS · BAND BATTERY",
+            title = "Blood oxygen (SpO2)",
             options = options.map { (modeCode, pair) ->
                 Triple(pair.first, pair.second, current.mode == modeCode)
             },
@@ -381,24 +381,24 @@ object BandSettingsDialogs {
     ) {
         val view = LayoutInflater.from(context).inflate(R.layout.dialog_band_settings, null)
         view.findViewById<ImageView>(R.id.ivBandDialogIcon).setImageResource(R.drawable.ic_ui_pulse)
-        view.findViewById<TextView>(R.id.tvBandDialogKicker).text = "META DIÁRIA · PULSEIRA & STUDIO"
-        view.findViewById<TextView>(R.id.tvBandDialogTitle).text = "Meta diária de passos"
+        view.findViewById<TextView>(R.id.tvBandDialogKicker).text = "DAILY GOAL · BAND & STUDIO"
+        view.findViewById<TextView>(R.id.tvBandDialogTitle).text = "Daily step goal"
         val tvHint = view.findViewById<TextView>(R.id.tvBandDialogHint)
         tvHint.visibility = View.VISIBLE
-        tvHint.text = "Sincroniza a meta na Band 9 Active e ajusta automaticamente a barra de progresso das watchfaces geradas no Studio."
+        tvHint.text = "Syncs the goal to the Band 9 Active and automatically adjusts the progress bar on watchfaces made in Studio."
 
         val body = view.findViewById<LinearLayout>(R.id.containerBandDialogBody)
         val btnCancel = view.findViewById<MaterialButton>(R.id.btnBandDialogCancel)
         val btnSave = view.findViewById<MaterialButton>(R.id.btnBandDialogSave)
-        btnSave.text = "Salvar meta"
+        btnSave.text = "Save goal"
 
-        body.addView(sectionLabel(context, "ATALHOS RÁPIDOS", topMarginDp = 0))
+        body.addView(sectionLabel(context, "QUICK PICKS", topMarginDp = 0))
         val cg = ChipGroup(context).apply { isSingleSelection = true }
         val input = com.google.android.material.textfield.TextInputEditText(context).apply {
             inputType = android.text.InputType.TYPE_CLASS_NUMBER
             setText(currentGoal.toString())
             setTextColor(ContextCompat.getColor(context, R.color.text_primary))
-            hint = "Ex.: 8000 (1.000 a 50.000)"
+            hint = "E.g. 8000 (1,000 to 50,000)"
             setHintTextColor(ContextCompat.getColor(context, R.color.text_secondary))
             setBackgroundResource(R.drawable.bg_list_row_card)
             setPadding(dp(context, 12), dp(context, 10), dp(context, 12), dp(context, 10))
@@ -409,7 +409,7 @@ object BandSettingsDialogs {
         }
 
         val presets = intArrayOf(5000, 6000, 8000, 10000, 12000, 15000)
-        val ptBr = Locale.forLanguageTag("pt-BR")
+        val ptBr = Locale.forLanguageTag("en-US")
         for (goal in presets) {
             val chip = Chip(context).apply {
                 id = View.generateViewId()
@@ -421,7 +421,7 @@ object BandSettingsDialogs {
             cg.addView(chip)
         }
         body.addView(cg)
-        body.addView(sectionLabel(context, "OU DIGITE O VALOR (1.000 – 50.000)", topMarginDp = 12))
+        body.addView(sectionLabel(context, "OR ENTER A VALUE (1,000 – 50,000)", topMarginDp = 12))
         body.addView(input)
 
         val dialog = MaterialAlertDialogBuilder(context, R.style.ThemeOverlay_Band9_Dialog)
@@ -439,7 +439,7 @@ object BandSettingsDialogs {
     }
 
     fun formatStepsGoalSummary(goal: Int): String =
-        String.format(Locale.forLanguageTag("pt-BR"), "%,d passos/dia · sincronizada na pulseira e no Studio", goal)
+        String.format(Locale.forLanguageTag("en-US"), "%,d steps/day · synced to the band and Studio", goal)
 
     private fun showSingleChoiceList(
         context: Context,
@@ -482,32 +482,32 @@ object BandSettingsDialogs {
     // Human-readable summaries for MainActivity cards
     // =========================================================================
     fun formatWristSummary(cfg: XiaomiProto.WristScreenConfig?): String {
-        if (cfg == null) return "Toque em Ler para sincronizar o estado da pulseira"
-        val sens = if (cfg.sensitivity == XiaomiProto.WRIST_SENS_HIGH) "Sensibilidade Alta" else "Sensibilidade Padrão"
+        if (cfg == null) return "Tap Read to sync the band's state"
+        val sens = if (cfg.sensitivity == XiaomiProto.WRIST_SENS_HIGH) "High sensitivity" else "Standard sensitivity"
         return when (cfg.timingMode) {
-            XiaomiProto.TIMING_ALL_DAY_ON -> "O dia todo · $sens"
-            XiaomiProto.TIMING_SCHEDULED -> "Agendado ${fmtHm(cfg.startHour, cfg.startMin)}–${fmtHm(cfg.endHour, cfg.endMin)} · $sens"
-            XiaomiProto.TIMING_OFF -> "Desligado"
-            else -> "Modo #${cfg.timingMode} · $sens"
+            XiaomiProto.TIMING_ALL_DAY_ON -> "All day · $sens"
+            XiaomiProto.TIMING_SCHEDULED -> "Scheduled ${fmtHm(cfg.startHour, cfg.startMin)}–${fmtHm(cfg.endHour, cfg.endMin)} · $sens"
+            XiaomiProto.TIMING_OFF -> "Off"
+            else -> "Mode #${cfg.timingMode} · $sens"
         }
     }
 
     fun formatHrSummary(cfg: XiaomiProto.HeartRateConfig?): String {
-        if (cfg == null) return "Não lido ainda"
-        if (!cfg.autoEnabled) return "Desligado (só manual · economia máxima)"
+        if (cfg == null) return "Not read yet"
+        if (!cfg.autoEnabled) return "Off (manual only · maximum savings)"
         return when (cfg.frequencyMin) {
-            0 -> "Automático · Inteligente"
-            else -> "Automático · a cada ${cfg.frequencyMin} min"
+            0 -> "Automatic · Smart"
+            else -> "Automatic · every ${cfg.frequencyMin} min"
         }
     }
 
     fun formatSpo2Summary(cfg: XiaomiProto.Spo2Config?): String {
-        if (cfg == null) return "Não lido ainda"
+        if (cfg == null) return "Not read yet"
         return when (cfg.mode) {
-            XiaomiProto.SPO2_MODE_OFF -> "Desligado (só manual)"
-            XiaomiProto.SPO2_MODE_SLEEP -> "Apenas durante o sono"
-            XiaomiProto.SPO2_MODE_ALL_DAY -> "Monitoramento o dia todo"
-            else -> "Modo #${cfg.mode}"
+            XiaomiProto.SPO2_MODE_OFF -> "Off (manual only)"
+            XiaomiProto.SPO2_MODE_SLEEP -> "Only during sleep"
+            XiaomiProto.SPO2_MODE_ALL_DAY -> "All-day monitoring"
+            else -> "Mode #${cfg.mode}"
         }
     }
 }

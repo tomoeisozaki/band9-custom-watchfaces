@@ -181,19 +181,19 @@ object GifFrameExtractor {
         maxCapturedFrames: Int = 24,
         maxEdgePx: Int = 344,
     ): DecodedGif {
-        require(isGif(data)) { "Arquivo não é um GIF válido (assinatura GIF87a/GIF89a ausente)." }
-        require(data.size <= MAX_INPUT_BYTES) { "GIF muito grande (limite de 24 MB)." }
+        require(isGif(data)) { "Not a valid GIF file (GIF87a/GIF89a signature missing)." }
+        require(data.size <= MAX_INPUT_BYTES) { "GIF too large (24 MB limit)." }
 
         val w = u16(data, 6)
         val h = u16(data, 8)
-        require(w in 1..4096 && h in 1..4096) { "Dimensões de GIF inválidas: ${w}x${h}" }
+        require(w in 1..4096 && h in 1..4096) { "Invalid GIF dimensions: ${w}x${h}" }
         require(w.toLong() * h.toLong() <= 8_000_000L) {
-            "Resolução do GIF muito alta (${w}x${h}). Use um GIF de até ~2800px."
+            "GIF resolution too high (${w}x${h}). Use a GIF up to ~2800px."
         }
 
         // Pass 1: fast structural scan (no LZW decode) to measure total frames & timeline delays
         val frameDelays = scanFrameDelays(data)
-        require(frameDelays.isNotEmpty()) { "Nenhum quadro encontrado no arquivo GIF." }
+        require(frameDelays.isNotEmpty()) { "No frames found in the GIF file." }
         val totalDurationMs = frameDelays.sum().coerceAtLeast(frameDelays.size * 100)
         val captureIndices = selectTimeSampledIndices(frameDelays, maxCapturedFrames.coerceIn(1, 48))
 
@@ -336,7 +336,7 @@ object GifFrameExtractor {
             }
         }
 
-        require(captured.isNotEmpty()) { "Falha ao decodificar os quadros do GIF." }
+        require(captured.isNotEmpty()) { "Could not decode the GIF frames." }
         return DecodedGif(
             sourceWidth = w,
             sourceHeight = h,

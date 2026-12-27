@@ -72,7 +72,7 @@ class QrScannerActivity : AppCompatActivity() {
         if (granted) {
             if (textureView.isAvailable) openCamera()
         } else {
-            Toast.makeText(this, "Permissão de câmera negada.", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "Camera permission denied.", Toast.LENGTH_SHORT).show()
             setResult(RESULT_CANCELED)
             finish()
         }
@@ -97,7 +97,7 @@ class QrScannerActivity : AppCompatActivity() {
         root.addView(ScannerOverlayView(this))
 
         val prompt = intent.getStringExtra(EXTRA_PROMPT)
-            ?: "Aponte para o QR Code em http://127.0.0.1:8942 no seu PC"
+            ?: "Point at the QR code at http://127.0.0.1:8942 on your PC"
         val tvPrompt = TextView(this).apply {
             text = prompt
             setTextColor(Color.WHITE)
@@ -113,7 +113,7 @@ class QrScannerActivity : AppCompatActivity() {
         root.addView(tvPrompt)
 
         val btnCancel = MaterialButton(this, null, com.google.android.material.R.attr.materialButtonOutlinedStyle).apply {
-            text = "Cancelar"
+            text = "Cancel"
             setTextColor(Color.WHITE)
             layoutParams = FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT,
@@ -184,7 +184,7 @@ class QrScannerActivity : AppCompatActivity() {
             val camId = cm.cameraIdList.firstOrNull { id ->
                 cm.getCameraCharacteristics(id).get(CameraCharacteristics.LENS_FACING) == CameraCharacteristics.LENS_FACING_BACK
             } ?: cm.cameraIdList.firstOrNull() ?: run {
-                Toast.makeText(this, "Nenhuma câmera encontrada.", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "No camera found.", Toast.LENGTH_SHORT).show()
                 finish()
                 return
             }
@@ -231,7 +231,7 @@ class QrScannerActivity : AppCompatActivity() {
                 }
             }, cameraHandler)
         } catch (e: Exception) {
-            Toast.makeText(this, "Erro ao abrir câmera: ${e.message}", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "Could not open camera: ${e.message}", Toast.LENGTH_SHORT).show()
             finish()
         }
     }

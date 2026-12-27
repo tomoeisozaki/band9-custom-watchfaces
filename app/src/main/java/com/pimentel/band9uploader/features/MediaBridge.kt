@@ -75,9 +75,9 @@ class MediaBridge(
             bindBestController(current)
             started = true
         } catch (se: SecurityException) {
-            onLog("Controle de música aguardando permissão de Acesso a Notificações.")
+            onLog("Music control is waiting for the Notification access permission.")
         } catch (e: Exception) {
-            onLog("Aviso MediaBridge: ${e.message}")
+            onLog("MediaBridge warning: ${e.message}")
         }
     }
 

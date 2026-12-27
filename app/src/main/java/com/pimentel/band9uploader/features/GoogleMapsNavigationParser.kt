@@ -19,16 +19,16 @@ object GoogleMapsNavigationParser {
     const val GOOGLE_MAPS_PACKAGE = "com.google.android.apps.maps"
 
     enum class Maneuver(val emoji: String, val shortLabel: String) {
-        STRAIGHT("🚀", "Siga em frente"),
-        LEFT("👈", "Vire à esquerda"),
-        SLIGHT_LEFT("👈", "Mantenha à esquerda"),
-        RIGHT("👉", "Vire à direita"),
-        SLIGHT_RIGHT("👉", "Mantenha à direita"),
-        UTURN("👇", "Faça o retorno"),
-        ROUNDABOUT("🔴", "Rotatória"),
-        MERGE("🚀", "Entre na via"),
-        FINISH("🎉", "Chegada ao destino"),
-        UNKNOWN("🚀", "Navegação"),
+        STRAIGHT("🚀", "Go straight"),
+        LEFT("👈", "Turn left"),
+        SLIGHT_LEFT("👈", "Keep left"),
+        RIGHT("👉", "Turn right"),
+        SLIGHT_RIGHT("👉", "Keep right"),
+        UTURN("👇", "Make a U-turn"),
+        ROUNDABOUT("🔴", "Roundabout"),
+        MERGE("🚀", "Merge"),
+        FINISH("🎉", "Arriving"),
+        UNKNOWN("🚀", "Navigation"),
     }
 
     data class RawInput(

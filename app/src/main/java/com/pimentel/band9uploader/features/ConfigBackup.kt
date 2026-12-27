@@ -231,7 +231,7 @@ object ConfigBackup {
 
     fun fromJson(json: String): Snapshot {
         val root = JsonReader(json).readAny() as? Map<*, *>
-            ?: throw IllegalArgumentException("JSON inválido (objeto raiz esperado).")
+            ?: throw IllegalArgumentException("Invalid JSON (root object expected).")
         fun bool(k: String, def: Boolean): Boolean = (root[k] as? Boolean) ?: def
         fun int(k: String, def: Int): Int = (root[k] as? Number)?.toInt() ?: def
         fun dbl(k: String, def: Double): Double = (root[k] as? Number)?.toDouble() ?: def
@@ -334,7 +334,7 @@ object ConfigBackup {
 
         fun readAny(): Any? {
             skipWs()
-            if (pos >= s.length) throw IllegalArgumentException("JSON truncado")
+            if (pos >= s.length) throw IllegalArgumentException("Truncated JSON")
             return when (val c = s[pos]) {
                 '{' -> readObject()
                 '[' -> readArray()
@@ -343,12 +343,12 @@ object ConfigBackup {
                 'f' -> { expect("false"); false }
                 'n' -> { expect("null"); null }
                 '-', in '0'..'9' -> readNumber()
-                else -> throw IllegalArgumentException("Token inesperado '$c' em $pos")
+                else -> throw IllegalArgumentException("Unexpected token '$c' at $pos")
             }
         }
 
         private fun expect(lit: String) {
-            if (!s.startsWith(lit, pos)) throw IllegalArgumentException("Esperado '$lit' em $pos")
+            if (!s.startsWith(lit, pos)) throw IllegalArgumentException("Expected '$lit' at $pos")
             pos += lit.length
         }
 
@@ -361,15 +361,15 @@ object ConfigBackup {
                 skipWs()
                 val key = readString()
                 skipWs()
-                if (pos >= s.length || s[pos] != ':') throw IllegalArgumentException("Esperado ':' em $pos")
+                if (pos >= s.length || s[pos] != ':') throw IllegalArgumentException("Expected ':' at $pos")
                 pos++
                 map[key] = readAny()
                 skipWs()
                 if (pos < s.length && s[pos] == ',') { pos++; continue }
                 if (pos < s.length && s[pos] == '}') { pos++; return map }
-                throw IllegalArgumentException("Esperado ',' ou '}' em $pos")
+                throw IllegalArgumentException("Expected ',' or '}' at $pos")
             }
-            throw IllegalArgumentException("Objeto JSON não fechado")
+            throw IllegalArgumentException("Unclosed JSON object")
         }
 
         private fun readArray(): List<Any?> {
@@ -382,13 +382,13 @@ object ConfigBackup {
                 skipWs()
                 if (pos < s.length && s[pos] == ',') { pos++; continue }
                 if (pos < s.length && s[pos] == ']') { pos++; return list }
-                throw IllegalArgumentException("Esperado ',' ou ']' em $pos")
+                throw IllegalArgumentException("Expected ',' or ']' at $pos")
             }
-            throw IllegalArgumentException("Array JSON não fechado")
+            throw IllegalArgumentException("Unclosed JSON array")
         }
 
         private fun readString(): String {
-            if (pos >= s.length || s[pos] != '"') throw IllegalArgumentException("Esperado '\"' em $pos")
+            if (pos >= s.length || s[pos] != '"') throw IllegalArgumentException("Expected '\"' at $pos")
             pos++
             val sb = StringBuilder()
             while (pos < s.length) {
@@ -411,7 +411,7 @@ object ConfigBackup {
                     sb.append(c)
                 }
             }
-            throw IllegalArgumentException("String JSON não fechada")
+            throw IllegalArgumentException("Unclosed JSON string")
         }
 
         private fun readNumber(): Number {

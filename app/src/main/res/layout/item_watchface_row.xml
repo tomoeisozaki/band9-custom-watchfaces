@@ -42,7 +42,7 @@
                 android:paddingTop="2dp"
                 android:paddingEnd="7dp"
                 android:paddingBottom="2dp"
-                android:text="● ATIVA"
+                android:text="● ACTIVE"
                 android:textSize="10sp"
                 android:textStyle="bold"
                 android:visibility="gone" />
@@ -67,7 +67,7 @@
         android:minHeight="34dp"
         android:paddingStart="12dp"
         android:paddingEnd="12dp"
-        android:text="Usar"
+        android:text="Use"
         android:textSize="11.5sp" />
 
     <com.google.android.material.button.MaterialButton

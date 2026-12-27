@@ -39,7 +39,7 @@ data class N69Watchface(
         const val ID_OFFSET = 0x74
 
         fun parse(fileName: String, bytes: ByteArray): N69Watchface {
-            require(bytes.size >= 0x80) { "Arquivo muito pequeno (${bytes.size} bytes) para ser uma watchface." }
+            require(bytes.size >= 0x80) { "File too small (${bytes.size} bytes) to be a watchface." }
 
             if (bytes.copyOfRange(0, 4).contentEquals(MAGIC_N69)) {
                 val nameSlice = bytes.copyOfRange(NAME_OFFSET, NAME_END)

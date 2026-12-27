@@ -140,9 +140,9 @@ object TotpAppBuilder {
         timeZone: TimeZone = TimeZone.getDefault(),
         nowMs: Long = System.currentTimeMillis(),
     ): ByteArray {
-        require(accounts.isNotEmpty()) { "Adicione ao menos 1 conta 2FA antes de instalar." }
+        require(accounts.isNotEmpty()) { "Add at least 1 2FA account before installing." }
         require(TotpVault.isValidPin(lockSettings.pin)) {
-            "PIN deve ter entre ${TotpVault.PIN_MIN_LEN} e ${TotpVault.PIN_MAX_LEN} dígitos."
+            "PIN must have ${TotpVault.PIN_MIN_LEN} to ${TotpVault.PIN_MAX_LEN} digits."
         }
         val activeAccounts = accounts.take(TotpVault.MAX_ACCOUNTS)
         val template = context.assets.open(ASSET_NAME).use { it.readBytes() }
@@ -199,13 +199,13 @@ object TotpAppBuilder {
         explicitSalt16: ByteArray? = null,
     ): ByteArray {
         require(sprites.size == SPRITE_COUNT) {
-            "Esperados $SPRITE_COUNT sprites no 2FA, recebidos ${sprites.size}."
+            "Expected $SPRITE_COUNT 2FA sprites, got ${sprites.size}."
         }
         require(accounts.isNotEmpty() && accounts.size <= TotpVault.MAX_ACCOUNTS) {
-            "Número de contas 2FA deve estar entre 1 e ${TotpVault.MAX_ACCOUNTS}."
+            "The number of 2FA accounts must be between 1 and ${TotpVault.MAX_ACCOUNTS}."
         }
         require(TotpVault.isValidPin(lockSettings.pin)) {
-            "PIN deve ter entre ${TotpVault.PIN_MIN_LEN} e ${TotpVault.PIN_MAX_LEN} dígitos."
+            "PIN must have ${TotpVault.PIN_MIN_LEN} to ${TotpVault.PIN_MAX_LEN} digits."
         }
         val safeFaceId = faceId.coerceIn(10, 99)
         val out = template.copyOf()
@@ -214,7 +214,7 @@ object TotpAppBuilder {
         // 1. Patch WFT9 v2 config block (0x288 bytes)
         val cfgOff = findAlignedU32Pair(out, MAGIC_WFT9, WFT9_VERSION)
         require(cfgOff >= 0 && cfgOff + WFT9_SIZE <= out.size) {
-            "Bloco WFT9 v$WFT9_VERSION não encontrado em $ASSET_NAME."
+            "WFT9 v$WFT9_VERSION block not found in $ASSET_NAME."
         }
         val amsBytes = String.format(Locale.ROOT, "dial_%02d", safeFaceId).toByteArray(Charsets.US_ASCII)
         out.fill(0, cfgOff + 0x08, cfgOff + 0x18)
@@ -241,7 +241,7 @@ object TotpAppBuilder {
         for (i in accounts.indices) {
             val acc = accounts[i]
             require(acc.secret.isNotEmpty() && acc.secret.size <= 64) {
-                "Tamanho de segredo inválido na conta #$i: ${acc.secret.size}B"
+                "Invalid secret size in account #$i: ${acc.secret.size}B"
             }
             val base = i * TotpVault.ACCOUNT_RECORD_BYTES
             System.arraycopy(acc.secret, 0, payload, base, acc.secret.size)
@@ -255,7 +255,7 @@ object TotpAppBuilder {
 
         if (pinEnabled) {
             val salt = explicitSalt16 ?: TotpVault.generateRandomSalt16()
-            require(salt.size == 16) { "Salt deve ter 16 bytes." }
+            require(salt.size == 16) { "Salt must be 16 bytes." }
             val enc = TotpVault.encryptVaultPayload(
                 plaintext544 = payload,
                 pin = lockSettings.pin,
@@ -275,7 +275,7 @@ object TotpAppBuilder {
         // 2. Patch IDT9 62-entry LVGL descriptor table
         val idbOff = findAlignedU32Pair(out, MAGIC_IDT9, SPRITE_COUNT)
         require(idbOff >= 0 && idbOff + 8 + SPRITE_COUNT * 12 <= out.size) {
-            "Tabela IDT9 ($SPRITE_COUNT sprites) não encontrada em $ASSET_NAME."
+            "IDT9 table ($SPRITE_COUNT sprites) not found in $ASSET_NAME."
         }
         val dscBase = idbOff + 8
         for (i in sprites.indices) {
@@ -346,15 +346,15 @@ object TotpAppBuilder {
         if (pinEnabled) {
             map["tp_padlock"] = renderCrtPadlock()
             map["tp_cover_lbl"] = renderCoverVaultLabel()
-            map["tp_unlock_lbl"] = renderCrtTextTag("[ DESBLOQUEAR ]", 132, 22, COL_CORE, shadowColor = COL_GLOW)
+            map["tp_unlock_lbl"] = renderCrtTextTag("[ UNLOCK ]", 132, 22, COL_CORE, shadowColor = COL_GLOW)
             for (d in 0..9) {
                 map["tp_kdig_$d"] = renderKeypadCrtDigit(d)
             }
             map["tp_kdel_lbl"] = renderCrtTextTag("DEL", 38, 14, COL_WARN_CORE, shadowColor = COL_WARN_GLOW)
             map["tp_kok_lbl"] = renderCrtTextTag("OK", 28, 14, COL_CORE, shadowColor = COL_GLOW)
-            map["tp_pin_msg_prompt"] = renderCrtTextTag("> DIGITE PIN (4-8)", 156, 16, COL_INK)
-            map["tp_pin_msg_err"] = renderCrtTextTag("ERR: PIN INVALIDO", 156, 16, COL_WARN_INK)
-            map["tp_pin_msg_wait"] = renderCrtTextTag("AGUARDE:", 104, 16, COL_WARN_INK, alignRight = true)
+            map["tp_pin_msg_prompt"] = renderCrtTextTag("> ENTER PIN (4-8)", 156, 16, COL_INK)
+            map["tp_pin_msg_err"] = renderCrtTextTag("ERR: INVALID PIN", 156, 16, COL_WARN_INK)
+            map["tp_pin_msg_wait"] = renderCrtTextTag("WAIT:", 104, 16, COL_WARN_INK, alignRight = true)
             map["tp_lck_lbl"] = renderCrtTextTag("[LCK]", 34, 12, COL_INK)
         }
 

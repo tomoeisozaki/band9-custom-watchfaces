@@ -24,31 +24,31 @@ object WeatherClient {
             apiParam = "",
             label = "Auto (Best Match)",
             shortTag = "Auto",
-            description = "Open-Meteo combina o melhor modelo para a região",
+            description = "Open-Meteo combines the best model for the region",
         ),
         ECMWF_IFS(
             apiParam = "ecmwf_ifs025",
-            label = "ECMWF (Europeu)",
+            label = "ECMWF (European)",
             shortTag = "ECMWF",
-            description = "Referência global em temperatura e frentes frias",
+            description = "Global reference for temperature and cold fronts",
         ),
         DWD_ICON(
             apiParam = "icon_seamless",
-            label = "ICON (Alemão)",
+            label = "ICON (German)",
             shortTag = "ICON",
-            description = "Alta precisão em nuvens e chuva localizada",
+            description = "High accuracy for clouds and local rain",
         ),
         NOAA_GFS(
             apiParam = "gfs_seamless",
-            label = "GFS (NOAA EUA)",
+            label = "GFS (NOAA USA)",
             shortTag = "GFS",
-            description = "Atualização frequente + índice UV completo",
+            description = "Frequent updates + full UV index",
         ),
         GEM_GLOBAL(
             apiParam = "gem_seamless",
-            label = "GEM (Canadá)",
+            label = "GEM (Canada)",
             shortTag = "GEM",
-            description = "Modelo global estável para as Américas",
+            description = "Stable global model for the Americas",
         ),
         ;
 
@@ -97,7 +97,7 @@ object WeatherClient {
 
     fun searchCities(query: String): List<GeoCity> {
         val encoded = URLEncoder.encode(query.trim(), "UTF-8")
-        val url = "https://geocoding-api.open-meteo.com/v1/search?name=$encoded&count=6&language=pt&format=json"
+        val url = "https://geocoding-api.open-meteo.com/v1/search?name=$encoded&count=6&language=en&format=json"
         val json = JSONObject(httpGet(url))
         val results = json.optJSONArray("results") ?: return emptyList()
         val list = mutableListOf<GeoCity>()
@@ -264,17 +264,17 @@ object WeatherClient {
     }
 
     fun wmoDescriptionPt(xiaomiCode: Int): String = when (xiaomiCode) {
-        0 -> "Céu limpo"
-        1 -> "Parcialmente nublado"
-        2 -> "Nublado"
-        3, 7 -> "Chuva leve"
-        4 -> "Tempestade"
-        8 -> "Chuva moderada"
-        9, 10 -> "Chuva forte"
-        18 -> "Neblina"
-        19 -> "Chuva congelante"
-        13, 14, 15, 16 -> "Neve"
-        else -> "Nublado"
+        0 -> "Clear sky"
+        1 -> "Partly cloudy"
+        2 -> "Cloudy"
+        3, 7 -> "Light rain"
+        4 -> "Thunderstorm"
+        8 -> "Moderate rain"
+        9, 10 -> "Heavy rain"
+        18 -> "Fog"
+        19 -> "Freezing rain"
+        13, 14, 15, 16 -> "Snow"
+        else -> "Cloudy"
     }
 
     private fun kmhToBeaufort(kmh: Double): Int = when {
@@ -302,7 +302,7 @@ object WeatherClient {
         }
         try {
             val code = conn.responseCode
-            require(code in 200..299) { "HTTP $code ao consultar Open-Meteo" }
+            require(code in 200..299) { "HTTP $code while querying Open-Meteo" }
             return conn.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
         } finally {
             conn.disconnect()

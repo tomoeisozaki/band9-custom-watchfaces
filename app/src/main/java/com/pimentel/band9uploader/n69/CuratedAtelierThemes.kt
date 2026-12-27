@@ -25,7 +25,7 @@ object CuratedAtelierThemes {
 
     fun specFor(theme: ThemeStyle): ThemeLayoutSpec? = when (theme) {
         ThemeStyle.MARATONA_PRO -> ThemeLayoutSpec(
-            label = "Pace Maratona",
+            label = "Marathon Pace",
             timeW = 48, timeH = 70,
             timeX = intArrayOf(12, 64, 12, 64),
             timeY = intArrayOf(48, 48, 136, 136),
@@ -44,7 +44,7 @@ object CuratedAtelierThemes {
         )
 
         ThemeStyle.AURORA_BOREAL -> ThemeLayoutSpec(
-            label = "Céu Aurora",
+            label = "Aurora Sky",
             timeW = 28, timeH = 60,
             timeX = intArrayOf(16, 48, 96, 128),
             timeY = intArrayOf(204, 204, 204, 204),
@@ -62,7 +62,7 @@ object CuratedAtelierThemes {
         )
 
         ThemeStyle.BOTANICA_ZEN -> ThemeLayoutSpec(
-            label = "Folhagem Zen",
+            label = "Zen Foliage",
             timeW = 28, timeH = 60,
             timeX = intArrayOf(16, 48, 96, 128),
             timeY = intArrayOf(202, 202, 202, 202),
@@ -81,7 +81,7 @@ object CuratedAtelierThemes {
         )
 
         ThemeStyle.LOFI_WINDOW -> ThemeLayoutSpec(
-            label = "Janela Café",
+            label = "Cafe Window",
             timeW = 28, timeH = 58,
             timeX = intArrayOf(16, 48, 96, 128),
             timeY = intArrayOf(202, 202, 202, 202),
@@ -99,7 +99,7 @@ object CuratedAtelierThemes {
         )
 
         ThemeStyle.CAMERA_35MM -> ThemeLayoutSpec(
-            label = "Visor 35mm",
+            label = "35mm Viewfinder",
             timeW = 32, timeH = 74,
             timeX = intArrayOf(12, 47, 93, 128),
             timeY = intArrayOf(76, 76, 76, 76),
@@ -139,7 +139,7 @@ object CuratedAtelierThemes {
         )
 
         ThemeStyle.VINIL_TURNTABLE -> ThemeLayoutSpec(
-            label = "Prato SL-1200",
+            label = "SL-1200 Platter",
             timeW = 30, timeH = 58,
             timeX = intArrayOf(14, 47, 95, 128),
             timeY = intArrayOf(202, 202, 202, 202),
@@ -157,7 +157,7 @@ object CuratedAtelierThemes {
         )
 
         ThemeStyle.BLUEPRINT_CAD -> ThemeLayoutSpec(
-            label = "Projeto CAD",
+            label = "CAD Blueprint",
             timeW = 46, timeH = 74,
             timeX = intArrayOf(34, 88, 34, 88),
             timeY = intArrayOf(40, 40, 122, 122),
@@ -176,7 +176,7 @@ object CuratedAtelierThemes {
         )
 
         ThemeStyle.GAMEBOY_DMG -> ThemeLayoutSpec(
-            label = "Console DMG-89",
+            label = "DMG-89 Console",
             timeW = 26, timeH = 58,
             timeX = intArrayOf(28, 57, 99, 128),
             timeY = intArrayOf(66, 66, 66, 66),
@@ -194,7 +194,7 @@ object CuratedAtelierThemes {
         )
 
         ThemeStyle.NEON_TOKYO -> ThemeLayoutSpec(
-            label = "Rua Shinjuku",
+            label = "Shinjuku Street",
             timeW = 28, timeH = 60,
             timeX = intArrayOf(16, 48, 96, 128),
             timeY = intArrayOf(204, 204, 204, 204),
@@ -212,7 +212,7 @@ object CuratedAtelierThemes {
         )
 
         ThemeStyle.VINTAGE_GAZETTE -> ThemeLayoutSpec(
-            label = "Capa Gazeta",
+            label = "Gazette Cover",
             timeW = 46, timeH = 74,
             timeX = intArrayOf(34, 88, 34, 88),
             timeY = intArrayOf(58, 58, 138, 138),

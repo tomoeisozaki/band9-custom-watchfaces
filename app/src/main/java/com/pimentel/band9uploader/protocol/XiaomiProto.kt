@@ -744,9 +744,9 @@ object XiaomiProto {
                 writeMessage(1) { // NotifyData
                     writeString(1, "com.google.android.apps.maps")
                     writeString(2, "Google Maps")
-                    writeString(3, if (v2) "FocusV2 · 200 m Direita" else "FocusV1 · 200 m Direita")
-                    writeString(4, "Av. Paulista")
-                    writeString(5, "Av. Paulista · 12 min · 4,2 km")
+                    writeString(3, if (v2) "FocusV2 · 200 m Right" else "FocusV1 · 200 m Right")
+                    writeString(4, "Main Street")
+                    writeString(5, "Main Street · 12 min · 4.2 km")
                     writeString(6, formatNotificationTimestamp(whenMs))
                     writeVarint(7, uid)
                     writeString(9, "nav")
@@ -756,14 +756,14 @@ object XiaomiProto {
                         writeMessage(14) { // NotifyData.Focus
                             writeVarint(1, 1) // style
                             writeMessage(2) { // title
-                                writeString(1, "200 m -> Direita")
+                                writeString(1, "200 m -> Right")
                                 writeBytes(2, byteArrayOf(0x5C, 0xE0.toByte(), 0x8C.toByte()))
                             }
                             writeMessage(3) { // content
-                                writeString(1, "Av. Paulista")
+                                writeString(1, "Main Street")
                             }
                             writeMessage(4) { // desc
-                                writeString(1, "12 min · 4,2 km · 14:35")
+                                writeString(1, "12 min · 4.2 km · 14:35")
                             }
                             writeMessage(5) { // progress
                                 writeVarint(1, 4)
@@ -776,12 +776,12 @@ object XiaomiProto {
                     } else {
                         writeMessage(15) { // NotifyData.FocusV2
                             writeVarint(1, 1) // scene
-                            writeString(2, "200 m -> Av. Paulista")
+                            writeString(2, "200 m -> Main Street")
                             writeMessage(3) { // basic_info
-                                writeMessage(1) { writeString(1, "200 m -> Direita") }
+                                writeMessage(1) { writeString(1, "200 m -> Right") }
                                 writeMessage(2) { writeString(1, "Google Maps") }
-                                writeMessage(3) { writeString(1, "Av. Paulista") }
-                                writeMessage(4) { writeString(1, "12 min · 4,2 km") }
+                                writeMessage(3) { writeString(1, "Main Street") }
+                                writeMessage(4) { writeString(1, "12 min · 4.2 km") }
                                 writeMessage(5) { writeString(1, "200 m") }
                                 writeBytes(6, byteArrayOf(0x16, 0xA3.toByte(), 0x4A))
                             }
@@ -806,7 +806,7 @@ object XiaomiProto {
         .toByteArray()
 
     /** Diagnostic probe: PhoneAlarm.Operation (type=17, sub=16) ALERT test. */
-    fun buildPhoneAlarmAlertProbe(id: Int = 99, label: String = "Alarme Teste", whenMs: Long = System.currentTimeMillis()): ByteArray = Writer()
+    fun buildPhoneAlarmAlertProbe(id: Int = 99, label: String = "Test Alarm", whenMs: Long = System.currentTimeMillis()): ByteArray = Writer()
         .writeVarint(1, TYPE_CLOCK)
         .writeVarint(2, 16) // PHONE_ALARM_OPERATION
         .writeMessage(19) { // Clock
@@ -845,7 +845,7 @@ object XiaomiProto {
                 writeMessage(1) {
                     writeString(1, "phone")
                     writeString(2, "phone")
-                    writeString(3, callerName.ifBlank { phoneNumber.ifBlank { "Chamada" } })
+                    writeString(3, callerName.ifBlank { phoneNumber.ifBlank { "Call" } })
                     writeString(4, "")
                     writeString(5, phoneNumber.ifBlank { "?" })
                     writeString(6, formatNotificationTimestamp(System.currentTimeMillis()))
@@ -1321,12 +1321,12 @@ object XiaomiProto {
     fun prepareStatusName(status: Int): String = when (status) {
         0 -> "READY (0)"
         1 -> "BUSY (1)"
-        2 -> "DUPLICATED (2 — esse ID já existe na pulseira)"
-        3 -> "LOW_STORAGE (3 — memória da pulseira cheia)"
-        4 -> "LOW_BATTERY (4 — bateria baixa na pulseira)"
+        2 -> "DUPLICATED (2 — this ID already exists on the band)"
+        3 -> "LOW_STORAGE (3 — band storage full)"
+        4 -> "LOW_BATTERY (4 — band battery low)"
         5 -> "DOWNGRADE (5)"
         6 -> "OP_NOT_SUPPORT (6)"
-        7 -> "EXCEED_QUANTITY_LIMIT (7 — limite de watchfaces atingido)"
+        7 -> "EXCEED_QUANTITY_LIMIT (7 — watchface limit reached)"
         8 -> "NETWORK_ERROR (8)"
         255 -> "FAILED (255)"
         else -> "STATUS($status)"
@@ -1336,7 +1336,7 @@ object XiaomiProto {
         0 -> "VERIFY_FAILED (0)"
         1 -> "INSTALL_FAILED (1)"
         2 -> "INSTALL_SUCCESS (2)"
-        3 -> "INSTALL_USED (3 — instalada e ativada!)"
+        3 -> "INSTALL_USED (3 — installed and active!)"
         else -> "CODE($code)"
     }
 

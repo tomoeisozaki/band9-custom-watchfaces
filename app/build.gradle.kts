@@ -7,11 +7,11 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.pimentel.band9uploader"
+        applicationId = "com.pimentel.band9uploader.en"
         minSdk = 33
         targetSdk = 36
         versionCode = 73
-        versionName = "2.22.0"
+        versionName = "2.22.0-en"
     }
 
     // Required by IzzyOnDroid / F-Droid for clean, reproducible APKs without Google's encrypted dependency block

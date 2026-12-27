@@ -319,7 +319,7 @@ class MutationHardeningTest {
         assertEquals("TOTP · 30s", accNoColon.displaySubtitle())
 
         val blankAcc = TotpVault.Account("1", "", "", "JBSWY3DPEHPK3PXP", TotpVault.ALGO_SHA256, 60)
-        assertEquals("Conta 2FA", blankAcc.displayTitle())
+        assertEquals("2FA Account", blankAcc.displayTitle())
         assertEquals("SHA-256 · 60s", blankAcc.displaySubtitle())
 
         assertThrowsIllegalArgument { TotpVault.parseOtpAuthUri("https://example.com") }
@@ -486,7 +486,7 @@ class MutationHardeningTest {
         writeBytesField(migBuf, 1, buildOtpEntry("BareKey!".toByteArray(), "WorkVPN", "", 0, 0, 0))
         // 4. Issuer set, name without prefix -> keeps both issuer and name
         writeBytesField(migBuf, 1, buildOtpEntry("AnotherKey".toByteArray(), "leo@work.com", "Cloudflare", 1, 1, 2))
-        // 5. Blank issuer and blank name -> falls back to "Conta 2FA"
+        // 5. Blank issuer and blank name -> falls back to "2FA Account"
         writeBytesField(migBuf, 1, buildOtpEntry("Fallback12".toByteArray(), "", "", 1, 1, 2))
         // Skipped entries: HOTP (type=1), 8-digit (digits=2), SHA-512 (algo=3), empty secret
         writeBytesField(migBuf, 1, buildOtpEntry("HotpSecret".toByteArray(), "Hotp", "Hotp", 1, 1, 1))
@@ -525,7 +525,7 @@ class MutationHardeningTest {
         assertEquals("Cloudflare", imported[3].issuer)
         assertEquals("leo@work.com", imported[3].label)
 
-        assertEquals("Conta 2FA", imported[4].issuer)
+        assertEquals("2FA Account", imported[4].issuer)
         assertEquals("", imported[4].label)
 
         // Error cases for migration URI
@@ -683,26 +683,26 @@ class MutationHardeningTest {
         assertTrue(NotificationSchedule.isPackageAllowedNow("com.whatsapp", weekdayWorkRule, appRules, saturday10))
 
         // formatDays for every special & single-day combination + high-bit mask
-        assertEquals("Nenhum dia", NotificationSchedule.formatDays(0))
-        assertEquals("Todos os dias", NotificationSchedule.formatDays(NotificationSchedule.ALL_DAYS))
-        assertEquals("Todos os dias", NotificationSchedule.formatDays(0xFF))
-        assertEquals("Seg–Sex", NotificationSchedule.formatDays(NotificationSchedule.WEEKDAYS))
-        assertEquals("Sáb, Dom", NotificationSchedule.formatDays(NotificationSchedule.WEEKENDS))
-        assertEquals("Seg", NotificationSchedule.formatDays(NotificationSchedule.DAY_MON))
-        assertEquals("Ter", NotificationSchedule.formatDays(NotificationSchedule.DAY_TUE))
-        assertEquals("Qua", NotificationSchedule.formatDays(NotificationSchedule.DAY_WED))
-        assertEquals("Qui", NotificationSchedule.formatDays(NotificationSchedule.DAY_THU))
-        assertEquals("Sex", NotificationSchedule.formatDays(NotificationSchedule.DAY_FRI))
-        assertEquals("Sáb", NotificationSchedule.formatDays(NotificationSchedule.DAY_SAT))
-        assertEquals("Dom", NotificationSchedule.formatDays(NotificationSchedule.DAY_SUN))
+        assertEquals("No days", NotificationSchedule.formatDays(0))
+        assertEquals("Every day", NotificationSchedule.formatDays(NotificationSchedule.ALL_DAYS))
+        assertEquals("Every day", NotificationSchedule.formatDays(0xFF))
+        assertEquals("Mon–Fri", NotificationSchedule.formatDays(NotificationSchedule.WEEKDAYS))
+        assertEquals("Sat, Sun", NotificationSchedule.formatDays(NotificationSchedule.WEEKENDS))
+        assertEquals("Mon", NotificationSchedule.formatDays(NotificationSchedule.DAY_MON))
+        assertEquals("Tue", NotificationSchedule.formatDays(NotificationSchedule.DAY_TUE))
+        assertEquals("Wed", NotificationSchedule.formatDays(NotificationSchedule.DAY_WED))
+        assertEquals("Thu", NotificationSchedule.formatDays(NotificationSchedule.DAY_THU))
+        assertEquals("Fri", NotificationSchedule.formatDays(NotificationSchedule.DAY_FRI))
+        assertEquals("Sat", NotificationSchedule.formatDays(NotificationSchedule.DAY_SAT))
+        assertEquals("Sun", NotificationSchedule.formatDays(NotificationSchedule.DAY_SUN))
         assertEquals(
-            "Seg, Qua, Sex",
+            "Mon, Wed, Fri",
             NotificationSchedule.formatDays(NotificationSchedule.DAY_MON or NotificationSchedule.DAY_WED or NotificationSchedule.DAY_FRI),
         )
 
         // formatRuleSummary
-        assertEquals("Todos os dias · 24h", NotificationSchedule.formatRuleSummary(NotificationSchedule.Rule(true, 600, 600, NotificationSchedule.ALL_DAYS)))
-        assertEquals("Seg–Sex · 09:00–18:00", NotificationSchedule.formatRuleSummary(weekdayWorkRule))
+        assertEquals("Every day · 24h", NotificationSchedule.formatRuleSummary(NotificationSchedule.Rule(true, 600, 600, NotificationSchedule.ALL_DAYS)))
+        assertEquals("Mon–Fri · 09:00–18:00", NotificationSchedule.formatRuleSummary(weekdayWorkRule))
 
         // encodeAppRules & decodeAppRules round-trip, sorting, filtering invalid keys & clamping
         assertEquals("", NotificationSchedule.encodeAppRules(emptyMap()))
@@ -1054,8 +1054,8 @@ class MutationHardeningTest {
         assertEquals(2, teamsLive.speakerActionIndex)
         val projLive = VoipCallMuteParser.buildWatchMediaProjection(teamsLive, VoipCallMuteParser.resolveEffectiveMuted(teamsLive, null, false))
         assertTrue(projLive.isPlaying)
-        assertEquals("MIC ATIVO", projLive.title)
-        assertEquals("Teams · Mutar", projLive.artist)
+        assertEquals("MIC LIVE", projLive.title)
+        assertEquals("Teams · Mute", projLive.artist)
 
         // 2. Discord active voice channel (PT-BR, muted + deafened)
         val discordDeaf = VoipCallMuteParser.parse(
@@ -1081,15 +1081,15 @@ class MutationHardeningTest {
         assertEquals(VoipCallMuteParser.ActionKind.UNDEAFEN, discordDeaf.secondaryActionKind)
         val projDeaf = VoipCallMuteParser.buildWatchMediaProjection(discordDeaf, true)
         assertFalse(projDeaf.isPlaying)
-        assertEquals("ENSURDECIDO", projDeaf.title)
-        assertEquals("Discord · Ouvir", projDeaf.artist)
+        assertEquals("DEAFENED", projDeaf.title)
+        assertEquals("Discord · Undeafen", projDeaf.artist)
 
         // 3. Muted (not deafened) projection + optimistic/system fallback when MuteState is UNKNOWN
         val teamsMuted = teamsLive.copy(muteState = VoipCallMuteParser.MuteState.MUTED)
         val projMuted = VoipCallMuteParser.buildWatchMediaProjection(teamsMuted, true)
         assertFalse(projMuted.isPlaying)
-        assertEquals("MIC MUTADO", projMuted.title)
-        assertEquals("Teams · Falar", projMuted.artist)
+        assertEquals("MIC MUTED", projMuted.title)
+        assertEquals("Teams · Unmute", projMuted.artist)
 
         val unknownStateCall = VoipCallMuteParser.parse(
             VoipCallMuteParser.RawNotification(
@@ -1173,7 +1173,7 @@ class MutationHardeningTest {
         val voipFallback = VoipCallMuteParser.resolveActiveCall(null, VoipCallMuteParser.AUDIO_MODE_IN_COMMUNICATION, systemMicMuted = true)!!
         assertEquals(VoipCallMuteParser.VoipApp.GENERIC_VOIP, voipFallback.app)
         assertEquals(VoipCallMuteParser.MuteState.MUTED, voipFallback.muteState)
-        assertEquals("MIC MUTADO", VoipCallMuteParser.buildWatchMediaProjection(voipFallback, true).title)
+        assertEquals("MIC MUTED", VoipCallMuteParser.buildWatchMediaProjection(voipFallback, true).title)
 
         val cellularFallback = VoipCallMuteParser.resolveActiveCall(null, VoipCallMuteParser.AUDIO_MODE_IN_CALL, systemMicMuted = false)!!
         assertEquals(VoipCallMuteParser.VoipApp.CELLULAR, cellularFallback.app)
@@ -1226,7 +1226,7 @@ class MutationHardeningTest {
 
         // Rejects public host & short PIN before opening any socket
         val pubErr = PcBridgeClient.getStatus("8.8.8.8", 8942, "ABCD-1234") as PcBridgeClient.Result.Error
-        assertTrue(pubErr.reason.contains("rede local", ignoreCase = true))
+        assertTrue(pubErr.reason.contains("local network", ignoreCase = true))
         assertFalse(pubErr.unauthorized)
         val pinErr = PcBridgeClient.getStatus("127.0.0.1", 8942, "12345") as PcBridgeClient.Result.Error
         assertTrue(pinErr.reason.contains("PIN", ignoreCase = true))
@@ -1255,25 +1255,25 @@ class MutationHardeningTest {
         val stTeams = PcBridgeClient.PcStatus("PC-LEO", "2.13.0", false, 80, true, true, true, false, "teams", true, "ok")
         val snapTeams = PcBridgeClient.buildWatchMediaSnapshot(stTeams, PcBridgeClient.Mode.AUTO)
         assertEquals(com.pimentel.band9uploader.protocol.XiaomiProto.MEDIA_STATE_PAUSED, snapTeams.state)
-        assertEquals("PC: MIC MUTADO", snapTeams.title)
-        assertEquals("Teams PC · Falar", snapTeams.artist)
+        assertEquals("PC: MIC MUTED", snapTeams.title)
+        assertEquals("Teams PC · Unmute", snapTeams.artist)
         assertEquals(80, snapTeams.volumePercent)
 
         val stMedia = stTeams.copy(teamsInMeeting = false, effectiveMuted = false, volumePercent = 65)
         val snapMedia = PcBridgeClient.buildWatchMediaSnapshot(stMedia, PcBridgeClient.Mode.PC_MEDIA)
         assertEquals(com.pimentel.band9uploader.protocol.XiaomiProto.MEDIA_STATE_PLAYING, snapMedia.state)
-        assertEquals("MÍDIA PC", snapMedia.title)
+        assertEquals("PC MEDIA", snapMedia.title)
         assertTrue(snapMedia.artist.contains("65%"))
 
         val snapMicLive = PcBridgeClient.buildWatchMediaSnapshot(stMedia, PcBridgeClient.Mode.PC_MIC)
-        assertEquals("PC: MIC ATIVO", snapMicLive.title)
-        assertEquals("Mic PC · Mutar", snapMicLive.artist)
+        assertEquals("PC: MIC LIVE", snapMicLive.title)
+        assertEquals("Mic PC · Mute", snapMicLive.artist)
 
         val stActiveMic = stMedia.copy(micInUse = true, activeApp = "Discord", activeMicCount = 1, totalMicCount = 5)
         assertTrue(stActiveMic.hasActivePcCall)
         val snapDiscord = PcBridgeClient.buildWatchMediaSnapshot(stActiveMic, PcBridgeClient.Mode.AUTO)
-        assertEquals("Discord PC · Mutar", snapDiscord.artist)
-        assertEquals("PC: MIC ATIVO", snapDiscord.title)
+        assertEquals("Discord PC · Mute", snapDiscord.artist)
+        assertEquals("PC: MIC LIVE", snapDiscord.title)
 
         // 3b. Watch button mapping: in PC_MIC or active PC call, ⏮ / ▶❚❚ / ⏭ ALL toggle mic mute;
         // in idle PC_MEDIA, they remain play/pause, next, and prev; +/- always adjusts volume.

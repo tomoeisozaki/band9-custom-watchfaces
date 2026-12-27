@@ -304,7 +304,7 @@ class Band9CompanionService : Service(), Band9BleClient.Listener {
                     when (state) {
                         BluetoothAdapter.STATE_ON -> {
                             if (!bleClient.onBluetoothEnabled()) {
-                                restorePassiveConnectionIfWanted("Bluetooth religado")
+                                restorePassiveConnectionIfWanted("Bluetooth back on")
                             }
                         }
                         BluetoothAdapter.STATE_TURNING_OFF,
@@ -317,7 +317,7 @@ class Band9CompanionService : Service(), Band9BleClient.Listener {
                         android.bluetooth.BluetoothDevice.BOND_NONE,
                     )
                     if (state == android.bluetooth.BluetoothDevice.BOND_BONDED) {
-                        onLog("Pareamento Bluetooth HID concluído ✓ — abra a câmera do celular e teste o disparo na pulseira!")
+                        onLog("Bluetooth HID pairing complete ✓ — open the phone camera and test the shutter on the band!")
                     }
                     notifyUiState()
                 }
@@ -428,7 +428,7 @@ class Band9CompanionService : Service(), Band9BleClient.Listener {
                 promoteForegroundIfAllowed()
                 val mac = intent.getStringExtra(EXTRA_MAC).orEmpty().ifBlank { prefs.mac }
                 restorePassiveConnectionIfWanted(
-                    if (intent.action == ACTION_AUTO_RECONNECT_BOOT) "Boot/Update" else "Auto-restauração do serviço",
+                    if (intent.action == ACTION_AUTO_RECONNECT_BOOT) "Boot/Update" else "Service auto-restore",
                     overrideMac = mac,
                 )
                 return START_STICKY
@@ -437,7 +437,7 @@ class Band9CompanionService : Service(), Band9BleClient.Listener {
                 // Re-arm next day's inexact windows and sync if connected
                 CalendarSyncManager.rescheduleDailySlots(this, prefs)
                 if (prefs.calendarEnabled && bleClient.isAuthenticated) {
-                    onLog("Calendário: sincronização agendada disparada.")
+                    onLog("Calendar: scheduled sync triggered.")
                     syncCalendarNow(force = true)
                 }
                 return START_STICKY
@@ -447,7 +447,7 @@ class Band9CompanionService : Service(), Band9BleClient.Listener {
         // intent == null means Android killed and recreated this START_STICKY service (e.g. LMK / overnight RAM cleanup)!
         if (prefs.backgroundServiceEnabled && prefs.wantConnected && prefs.mac.isNotBlank() && prefs.authKey.isNotBlank()) {
             promoteForegroundIfAllowed()
-            restorePassiveConnectionIfWanted("START_STICKY (sistema recriou serviço)")
+            restorePassiveConnectionIfWanted("START_STICKY (system recreated the service)")
             return START_STICKY
         }
         stopSelf()
@@ -459,7 +459,7 @@ class Band9CompanionService : Service(), Band9BleClient.Listener {
         if (prefs.backgroundServiceEnabled && prefs.wantConnected) {
             promoteForegroundIfAllowed()
             if (connectionState == Band9BleClient.State.DISCONNECTED) {
-                restorePassiveConnectionIfWanted("App fechado dos recentes")
+                restorePassiveConnectionIfWanted("App swiped away from recents")
             }
         }
     }
@@ -469,7 +469,7 @@ class Band9CompanionService : Service(), Band9BleClient.Listener {
         val mac = overrideMac?.takeIf { it.isNotBlank() } ?: prefs.mac
         if (mac.isBlank() || prefs.authKey.isBlank()) return
         if (connectionState != Band9BleClient.State.DISCONNECTED) return
-        onLog("$reason: rearmando reconexão passiva (autoConnect=true) para $mac...")
+        onLog("$reason: re-arming passive reconnect (autoConnect=true) for $mac...")
         bleClient.connect(
             mac,
             prefs.authKey,
@@ -494,7 +494,7 @@ class Band9CompanionService : Service(), Band9BleClient.Listener {
         }
         if (mac.isBlank() || prefs.authKey.isBlank()) return
         promoteForegroundIfAllowed()
-        onLog("Companion OS: Band 9 Active detectada ($mac) — conectando...")
+        onLog("Companion OS: Band 9 Active detected ($mac) — connecting...")
         bleClient.connect(
             mac,
             prefs.authKey,
@@ -507,7 +507,7 @@ class Band9CompanionService : Service(), Band9BleClient.Listener {
     fun onCompanionDeviceGone() {
         // Connected BLE devices stop advertising, so EVENT_BLE_DISAPPEARED while authenticated is expected.
         if (bleClient.isAuthenticated) return
-        onLog("Companion OS: Band 9 Active fora de alcance (mantendo autoConnect passivo no chip BT).")
+        onLog("Companion OS: Band 9 Active out of range (keeping passive autoConnect on the BT chip).")
         bleClient.onCompanionOutOfRange()
         mediaBridge.stop()
         callMonitor.stop()
@@ -588,7 +588,7 @@ class Band9CompanionService : Service(), Band9BleClient.Listener {
                 am.addOnModeChangedListener(mainExecutor, audioModeListener)
                 audioModeMonitorRegistered = true
             } catch (e: Exception) {
-                onLog("Aviso AudioManager.OnModeChangedListener: ${e.message}")
+                onLog("AudioManager.OnModeChangedListener warning: ${e.message}")
             }
         }
         reconcileActiveVoipCall(forcePush = false)
@@ -655,7 +655,7 @@ class Band9CompanionService : Service(), Band9BleClient.Listener {
             optimisticVoipMuted = null
             lastLoggedVoipSig = ""
             if (prev != null) {
-                onLog("Chamada ${prev.app.displayName} encerrada — controles de mídia restaurados.")
+                onLog("${prev.app.displayName} call ended — media controls restored.")
                 if (bleClient.isAuthenticated) {
                     if (prefs.musicEnabled) {
                         mediaBridge.emitCurrent(force = true)
@@ -678,9 +678,9 @@ class Band9CompanionService : Service(), Band9BleClient.Listener {
             val srcDesc = if (resolved.actionTitles.isEmpty()) {
                 "via AudioManager ($modeName)"
             } else {
-                "ações: [${resolved.actionTitles.joinToString(", ")}] · áudio=$modeName"
+                "actions: [${resolved.actionTitles.joinToString(", ")}] · audio=$modeName"
             }
-            onLog("Chamada ${resolved.app.displayName} ativa ($srcDesc)")
+            onLog("${resolved.app.displayName} call active ($srcDesc)")
         }
         emitActiveVoipCallToWatch(force = forcePush)
     }
@@ -693,7 +693,7 @@ class Band9CompanionService : Service(), Band9BleClient.Listener {
      */
     fun testMicrophoneMuteCapability(): String {
         val am = getSystemService(android.media.AudioManager::class.java)
-            ?: return "AudioManager indisponível neste aparelho."
+            ?: return "AudioManager is not available on this phone."
         val mode = try { am.mode } catch (_: Exception) { android.media.AudioManager.MODE_NORMAL }
         currentAudioMode = mode
         val modeName = VoipCallMuteParser.audioModeName(mode)
@@ -705,8 +705,8 @@ class Band9CompanionService : Service(), Band9BleClient.Listener {
             activeVoipCall = resolved
             lastVoipControlMs = 0L // allow immediate manual test
             handleVoipMediaControl(resolved, XiaomiProto.MEDIA_CMD_PAUSE, null)
-            val method = if (resolved.muteActionIndex != null) "ação da notificação" else "AudioManager"
-            return "Chamada ${resolved.app.displayName} (áudio=$modeName): mute alternado via $method ✓"
+            val method = if (resolved.muteActionIndex != null) "notification action" else "AudioManager"
+            return "${resolved.app.displayName} call (audio=$modeName): mute toggled via $method ✓"
         }
 
         val before = am.isMicrophoneMute
@@ -718,14 +718,14 @@ class Band9CompanionService : Service(), Band9BleClient.Listener {
             am.isMicrophoneMute = before
             val ok = (toggled != before)
             val msg = if (ok) {
-                "Teste Mic OK ✓ (áudio=$modeName · Android aceitou setMicrophoneMute)"
+                "Mic test OK ✓ (audio=$modeName · Android accepted setMicrophoneMute)"
             } else {
-                "Android bloqueou setMicrophoneMute fora de chamada (áudio=$modeName) — teste novamente dentro de uma ligação Teams/Discord."
+                "Android blocked setMicrophoneMute outside a call (audio=$modeName) — test again during a Teams/Discord call."
             }
             onLog(msg)
             msg
         } catch (e: Exception) {
-            val msg = "Erro ao testar microfone (áudio=$modeName): ${e.message}"
+            val msg = "Could not test microphone (audio=$modeName): ${e.message}"
             onLog(msg)
             msg
         }
@@ -790,7 +790,7 @@ class Band9CompanionService : Service(), Band9BleClient.Listener {
 
                 if (actionTriggered) {
                     optimisticVoipMuted = targetMuted
-                    onLog("Pulseira → ${call.app.displayName}: ${if (targetMuted) "MIC MUTADO" else "MIC ATIVO"}")
+                    onLog("Band → ${call.app.displayName}: ${if (targetMuted) "MIC MUTED" else "MIC LIVE"}")
                     emitActiveVoipCallToWatch(force = true)
                     // Confirm with a rescan in case the app silently updated its notification
                     mainHandler.postDelayed({ Band9NotificationListener.instance?.rescanActiveVoipCalls() }, 450L)
@@ -801,12 +801,12 @@ class Band9CompanionService : Service(), Band9BleClient.Listener {
                         val actual = am.isMicrophoneMute
                         optimisticVoipMuted = actual
                         if (actual == targetMuted) {
-                            onLog("Pulseira → ${call.app.displayName} (AudioManager): ${if (actual) "MIC MUTADO" else "MIC ATIVO"}")
+                            onLog("Band → ${call.app.displayName} (AudioManager): ${if (actual) "MIC MUTED" else "MIC LIVE"}")
                         } else {
-                            onLog("${call.app.displayName}: Android bloqueou mute em segundo plano (sem botão Mudo na notificação).")
+                            onLog("${call.app.displayName}: Android blocked background mute (no Mute button in the notification).")
                         }
                     } catch (e: Exception) {
-                        onLog("Falha ao mutar microfone: ${e.message}")
+                        onLog("Could not mute the microphone: ${e.message}")
                     }
                     emitActiveVoipCallToWatch(force = true)
                 }
@@ -816,22 +816,22 @@ class Band9CompanionService : Service(), Band9BleClient.Listener {
                 val spkIdx = call.speakerActionIndex
                 if (secIdx != null && listener != null && listener.triggerVoipCallAction(call.notificationKey, secIdx)) {
                     val label = if (call.secondaryActionKind == VoipCallMuteParser.ActionKind.HAND) {
-                        "Levantar/Abaixar mão"
+                        "Raise/lower hand"
                     } else {
                         "Ensurdecer/Ouvir"
                     }
-                    onLog("Pulseira → ${call.app.displayName}: $label")
+                    onLog("Band → ${call.app.displayName}: $label")
                     mainHandler.postDelayed({ Band9NotificationListener.instance?.rescanActiveVoipCalls() }, 450L)
                 } else if (spkIdx != null && listener != null && listener.triggerVoipCallAction(call.notificationKey, spkIdx)) {
-                    onLog("Pulseira → ${call.app.displayName}: Viva-voz")
+                    onLog("Band → ${call.app.displayName}: Speakerphone")
                 } else {
-                    onLog("${call.app.displayName}: notificação não expôs ação Ensurdecer/Mão.")
+                    onLog("${call.app.displayName}: the notification did not expose a Deafen/Hand action.")
                 }
             }
             XiaomiProto.MEDIA_CMD_PREV -> {
                 val spkIdx = call.speakerActionIndex
                 if (spkIdx != null && listener != null && listener.triggerVoipCallAction(call.notificationKey, spkIdx)) {
-                    onLog("Pulseira → ${call.app.displayName}: Viva-voz")
+                    onLog("Band → ${call.app.displayName}: Speakerphone")
                 } else {
                     listener?.rescanActiveVoipCalls()
                     emitActiveVoipCallToWatch(force = true)
@@ -873,12 +873,12 @@ class Band9CompanionService : Service(), Band9BleClient.Listener {
             if (bleClient.isAuthenticated) {
                 bleClient.sendCalendarEvents(emptyList(), disabled = true)
             }
-            prefs.lastCalendarSummary = "Sincronização de calendário desativada."
+            prefs.lastCalendarSummary = "Calendar sync is off."
             notifyUiState()
             return
         }
         if (!CalendarSyncManager.hasCalendarPermission(this)) {
-            onLog("Calendário: conceda permissão de leitura da Agenda (READ_CALENDAR).")
+            onLog("Calendar: grant permission to read the calendar (READ_CALENDAR).")
             return
         }
         weatherExecutor.execute {
@@ -888,12 +888,12 @@ class Band9CompanionService : Service(), Band9BleClient.Listener {
             }
             lastSyncedCalendarEvents = events
             val ts = timeFmt.format(Date())
-            prefs.lastCalendarSummary = "${events.size} eventos (próx. 7 dias) · sincronizado às $ts"
+            prefs.lastCalendarSummary = "${events.size} events (next 7 days) · synced at $ts"
             mainHandler.post {
                 if (bleClient.isAuthenticated) {
                     bleClient.sendCalendarEvents(events, disabled = false)
                 } else {
-                    onLog("Calendário lido (${events.size} eventos); será enviado ao conectar.")
+                    onLog("Calendar read (${events.size} events); will be sent when connected.")
                 }
                 notifyUiState()
             }
@@ -955,7 +955,7 @@ class Band9CompanionService : Service(), Band9BleClient.Listener {
     fun refreshWeatherNow(forceNetwork: Boolean = true) {
         val useAutoLoc = prefs.weatherAutoLocation && CoarseLocationHelper.hasCoarsePermission(this)
         if (!prefs.hasWeatherCity() && !useAutoLoc) {
-            onLog("Clima: escolha uma cidade ou ative a localização automática na aba Recursos.")
+            onLog("Weather: choose a city or turn on automatic location in the Features tab.")
             return
         }
         val staleMs = maxOf(1, prefs.weatherAutoHours) * 3_600_000L
@@ -970,8 +970,8 @@ class Band9CompanionService : Service(), Band9BleClient.Listener {
         weatherInFlight = true
         val model = WeatherClient.WeatherModel.fromPref(prefs.weatherModel)
         onLog(
-            if (useAutoLoc) "Atualizando clima por localização aproximada (sem GPS · ${model.shortTag})..."
-            else "Consultando Open-Meteo para ${prefs.weatherCity} (sem GPS · ${model.shortTag})..."
+            if (useAutoLoc) "Updating weather by approximate location (no GPS · ${model.shortTag})..."
+            else "Querying Open-Meteo for ${prefs.weatherCity} (no GPS · ${model.shortTag})..."
         )
         weatherExecutor.execute {
             try {
@@ -988,14 +988,14 @@ class Band9CompanionService : Service(), Band9BleClient.Listener {
                         prefs.weatherLat = lat
                         prefs.weatherLon = lon
                         if (resolved.changedCity) {
-                            mainHandler.post { onLog("Cidade detectada (Wi-Fi/rede): $city") }
+                            mainHandler.post { onLog("City detected (Wi-Fi/network): $city") }
                         }
                     }
                 }
                 if (city.isBlank() && lat == 0.0 && lon == 0.0) {
                     mainHandler.post {
                         weatherInFlight = false
-                        onLog("Clima: não foi possível obter localização aproximada ainda; informe uma cidade.")
+                        onLog("Weather: could not get an approximate location yet; enter a city.")
                     }
                     return@execute
                 }
@@ -1008,14 +1008,14 @@ class Band9CompanionService : Service(), Band9BleClient.Listener {
                     if (bleClient.isAuthenticated) {
                         bleClient.sendWeather(snap)
                     } else {
-                        onLog("Clima atualizado localmente (${prefs.lastWeatherSummary}); será enviado ao conectar.")
+                        onLog("Weather updated locally (${prefs.lastWeatherSummary}); will be sent when connected.")
                     }
                     notifyUiState()
                 }
             } catch (e: Exception) {
                 mainHandler.post {
                     weatherInFlight = false
-                    onLog("Erro ao buscar clima: ${e.message}")
+                    onLog("Could not get weather: ${e.message}")
                 }
             }
         }
@@ -1174,7 +1174,7 @@ class Band9CompanionService : Service(), Band9BleClient.Listener {
         if (!prefs.dndSyncEnabled) return
         val nm = getSystemService(NotificationManager::class.java) ?: return
         if (!nm.isNotificationPolicyAccessGranted) {
-            onLog("DND da pulseira mudou — conceda 'Permissão DND' para espelhar no celular.")
+            onLog("Band DND changed — grant 'DND permission' to mirror it on the phone.")
             return
         }
         try {
@@ -1184,10 +1184,10 @@ class Band9CompanionService : Service(), Band9BleClient.Listener {
                 if (dndOn) NotificationManager.INTERRUPTION_FILTER_PRIORITY
                 else NotificationManager.INTERRUPTION_FILTER_ALL
             )
-            onLog(if (dndOn) "DND sincronizado: Não Perturbe ATIVADO no celular ✓" else "DND sincronizado: Não Perturbe DESATIVADO no celular ✓")
+            onLog(if (dndOn) "DND synced: Do Not Disturb ON on the phone ✓" else "DND synced: Do Not Disturb OFF on the phone ✓")
             notifyUiState()
         } catch (e: SecurityException) {
-            onLog("Aviso DND celular: ${e.message}")
+            onLog("Phone DND warning: ${e.message}")
         }
     }
 
@@ -1275,7 +1275,7 @@ class Band9CompanionService : Service(), Band9BleClient.Listener {
             }
             bleClient.sendPhoneSilentMode(am.ringerMode != android.media.AudioManager.RINGER_MODE_NORMAL)
         } catch (e: SecurityException) {
-            onLog("Sem permissão de Não Perturbe do Android para silenciar celular.")
+            onLog("No Android Do Not Disturb permission to silence the phone.")
             bleClient.sendPhoneSilentMode(am.ringerMode != android.media.AudioManager.RINGER_MODE_NORMAL)
         }
     }
@@ -1317,7 +1317,7 @@ class Band9CompanionService : Service(), Band9BleClient.Listener {
                 lastPcStatusAtMs = 0L
                 stopPcNotificationStream()
                 unregisterWifiMonitor()
-                onLog("Controle do PC desativado — controles de mídia restaurados no celular.")
+                onLog("PC control off — media controls restored on the phone.")
                 if (bleClient.isAuthenticated) {
                     if (prefs.callMuteEnabled && resolveLiveVoipCallNow() != null) {
                         emitActiveVoipCallToWatch(force = true)
@@ -1327,7 +1327,7 @@ class Band9CompanionService : Service(), Band9BleClient.Listener {
                 }
                 notifyUiState()
             } else {
-                onLog("Controle do PC ativado (${PcBridgeClient.Mode.fromPref(prefs.pcBridgeMode).label}).")
+                onLog("PC control on (${PcBridgeClient.Mode.fromPref(prefs.pcBridgeMode).label}).")
                 reconcilePcNotificationStream()
                 if (bleClient.isAuthenticated && isPcBridgeConfigured()) {
                     handlePcBridgeInfoRequest { }
@@ -1342,9 +1342,9 @@ class Band9CompanionService : Service(), Band9BleClient.Listener {
     fun onPcNotificationsToggled(enabled: Boolean) {
         mainHandler.post {
             if (enabled) {
-                onLog("Notificações do PC → pulseira ativadas (configure os apps no painel http://127.0.0.1:8942).")
+                onLog("PC → band notifications on (set up the apps in the panel at http://127.0.0.1:8942).")
             } else {
-                onLog("Notificações do PC → pulseira desativadas.")
+                onLog("PC → band notifications off.")
             }
             reconcilePcNotificationStream()
             notifyUiState()
@@ -1416,7 +1416,7 @@ class Band9CompanionService : Service(), Band9BleClient.Listener {
                         backoffMs = 5_000L
                         pcNotificationStreamConnected = true
                         mainHandler.post {
-                            onLog("Notificações do PC conectadas ($host:$port) ✓")
+                            onLog("PC notifications connected ($host:$port) ✓")
                             notifyUiState()
                         }
                     },
@@ -1431,7 +1431,7 @@ class Band9CompanionService : Service(), Band9BleClient.Listener {
 
                 if (!pcNotifStreamActive.get()) break
                 if (exit is PcBridgeClient.StreamExit.Error && exit.unauthorized) {
-                    mainHandler.post { onLog("Notificações do PC: PIN recusado pelo PC.") }
+                    mainHandler.post { onLog("PC notifications: PIN rejected by the PC.") }
                     break
                 }
 
@@ -1445,7 +1445,7 @@ class Band9CompanionService : Service(), Band9BleClient.Listener {
                             prefs.pcBridgeHost = found.ip
                             prefs.pcBridgePort = found.port
                             if (found.host.isNotBlank()) prefs.pcBridgeName = found.host
-                            mainHandler.post { onLog("PC ${found.host} mudou de IP → ${found.ip}:${found.port} ✓") }
+                            mainHandler.post { onLog("PC ${found.host} changed IP → ${found.ip}:${found.port} ✓") }
                             continue
                         }
                     }
@@ -1554,7 +1554,7 @@ class Band9CompanionService : Service(), Band9BleClient.Listener {
         prefs.pcBridgeHost = found.ip
         prefs.pcBridgePort = found.port
         if (found.host.isNotBlank()) prefs.pcBridgeName = found.host
-        onLog("PC ${found.host} mudou de IP → ${found.ip}:${found.port} (MAC $savedMac) ✓")
+        onLog("PC ${found.host} changed IP → ${found.ip}:${found.port} (MAC $savedMac) ✓")
         val retried = call(found.ip, found.port, pin)
         if (retried is PcBridgeClient.Result.Ok) {
             learnPcIdentity(retried.value)
@@ -1602,7 +1602,7 @@ class Band9CompanionService : Service(), Band9BleClient.Listener {
                 val mode = PcBridgeClient.Mode.fromPref(prefs.pcBridgeMode)
                 pushPcStatusToWatch(res.value, mode)
                 mainHandler.post { reconcilePcNotificationStream() }
-                onLog("PC Bridge (${res.value.host}) OK ✓ · ${if (res.value.effectiveMuted) "MIC MUTADO" else "MIC ATIVO"} · Vol ${res.value.volumePercent}%")
+                onLog("PC Bridge (${res.value.host}) OK ✓ · ${if (res.value.effectiveMuted) "MIC MUTED" else "MIC LIVE"} · Vol ${res.value.volumePercent}%")
             } else if (res is PcBridgeClient.Result.Error) {
                 onLog("PC Bridge: ${res.reason}")
             }
@@ -1671,7 +1671,7 @@ class Band9CompanionService : Service(), Band9BleClient.Listener {
             when (actionResult) {
                 is PcBridgeClient.Result.Ok -> {
                     val st = actionResult.value
-                    if (st.message.isNotBlank()) onLog("Pulseira → PC (${st.host}): ${st.message}")
+                    if (st.message.isNotBlank()) onLog("Band → PC (${st.host}): ${st.message}")
                     pushPcStatusToWatch(st, mode)
                 }
                 is PcBridgeClient.Result.Error -> {
@@ -1749,15 +1749,15 @@ class Band9CompanionService : Service(), Band9BleClient.Listener {
         val nm = getSystemService(NotificationManager::class.java) ?: return
         val statusCh = NotificationChannel(
             CHANNEL_STATUS,
-            "Conexão Band 9 Active",
+            "Band 9 Active connection",
             NotificationManager.IMPORTANCE_MIN,
         ).apply {
             setShowBadge(false)
-            description = "Notificação silenciosa para manter a conexão BLE passiva."
+            description = "Silent notification that keeps the passive BLE connection alive."
         }
         val findCh = NotificationChannel(
             CHANNEL_FIND,
-            "Encontrar celular",
+            "Find phone",
             NotificationManager.IMPORTANCE_HIGH,
         )
         nm.createNotificationChannel(statusCh)
@@ -1775,12 +1775,12 @@ class Band9CompanionService : Service(), Band9BleClient.Listener {
         )
         val statusText = when (connectionState) {
             Band9BleClient.State.READY -> {
-                if (batteryPercent >= 0) "Conectada · Bateria $batteryPercent%" else "Conectada e pronta"
+                if (batteryPercent >= 0) "Connected · Battery $batteryPercent%" else "Connected and ready"
             }
-            Band9BleClient.State.UPLOADING -> "Enviando watchface ($uploadPercent%)..."
-            Band9BleClient.State.CONNECTING, Band9BleClient.State.AUTHENTICATING -> "Conectando na Band 9 Active..."
-            Band9BleClient.State.WAITING_RECONNECT -> "Aguardando pulseira por perto (modo passivo)"
-            Band9BleClient.State.DISCONNECTED -> "Desconectada"
+            Band9BleClient.State.UPLOADING -> "Sending watchface ($uploadPercent%)..."
+            Band9BleClient.State.CONNECTING, Band9BleClient.State.AUTHENTICATING -> "Connecting to the Band 9 Active..."
+            Band9BleClient.State.WAITING_RECONNECT -> "Waiting for the band nearby (passive mode)"
+            Band9BleClient.State.DISCONNECTED -> "Disconnected"
         }
         return NotificationCompat.Builder(this, CHANNEL_STATUS)
             .setSmallIcon(R.drawable.ic_stat_band)
@@ -1790,7 +1790,7 @@ class Band9CompanionService : Service(), Band9BleClient.Listener {
             .setSilent(true)
             .setPriority(NotificationCompat.PRIORITY_MIN)
             .setContentIntent(openPi)
-            .addAction(0, "Desconectar", stopPi)
+            .addAction(0, "Disconnect", stopPi)
             .build()
     }
 
@@ -1804,7 +1804,7 @@ class Band9CompanionService : Service(), Band9BleClient.Listener {
             }
             ServiceCompat.startForeground(this, NOTIF_ID_STATUS, buildStatusNotification(), fgsType)
         } catch (e: Exception) {
-            onLog("Aviso ForegroundService: ${e.message}")
+            onLog("ForegroundService warning: ${e.message}")
         }
     }
 
@@ -1821,11 +1821,11 @@ class Band9CompanionService : Service(), Band9BleClient.Listener {
         )
         val n = NotificationCompat.Builder(this, CHANNEL_FIND)
             .setSmallIcon(R.drawable.ic_stat_band)
-            .setContentTitle("Band 9 Active está procurando seu celular")
-            .setContentText("Toque para silenciar.")
+            .setContentTitle("Band 9 Active is looking for your phone")
+            .setContentText("Tap to silence.")
             .setAutoCancel(true)
             .setContentIntent(stopPi)
-            .addAction(0, "Parar toque", stopPi)
+            .addAction(0, "Stop ringing", stopPi)
             .build()
         getSystemService(NotificationManager::class.java)?.notify(NOTIF_ID_FIND, n)
     }

@@ -23,7 +23,7 @@ object XiaomiCrypto {
     fun parseAuthKey(raw: String): ByteArray {
         val cleaned = raw.trim().removePrefix("0x").removePrefix("0X").replace(" ", "")
         require(cleaned.length == 32 && cleaned.all { it in '0'..'9' || it in 'a'..'f' || it in 'A'..'F' }) {
-            "Auth Key deve ter exatamente 32 caracteres hexadecimais (com ou sem prefixo 0x)."
+            "The Auth Key must have exactly 32 hexadecimal characters (with or without the 0x prefix)."
         }
         return ByteArray(16) { i ->
             cleaned.substring(i * 2, i * 2 + 2).toInt(16).toByte()

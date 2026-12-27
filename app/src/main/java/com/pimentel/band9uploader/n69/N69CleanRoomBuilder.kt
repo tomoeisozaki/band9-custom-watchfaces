@@ -239,7 +239,7 @@ object N69CleanRoomBuilder {
                 EncodedSprite(spec.engineName, 2, 2, DUMMY_2X2_CF25)
             } else {
                 val rawBmp = pack.frames[spec.studioFrameKey]
-                    ?: error("Sprite ausente no pack do Studio: ${spec.studioFrameKey}")
+                    ?: error("Sprite missing from Studio pack: ${spec.studioFrameKey}")
                 val bmp = if (rawBmp.width == spec.width && rawBmp.height == spec.height) {
                     rawBmp
                 } else {
@@ -325,7 +325,7 @@ object N69CleanRoomBuilder {
         versionStamp: String = defaultVersionStamp(),
     ): ByteArray {
         require(sprites.size == SPRITE_COUNT) {
-            "Esperados $SPRITE_COUNT sprites para Engine v4, recebidos ${sprites.size}."
+            "Expected $SPRITE_COUNT sprites for Engine v4, got ${sprites.size}."
         }
         val safeFaceId = faceId.coerceIn(10, 99)
         val cleanTitle = displayTitle.trim()
@@ -409,7 +409,7 @@ object N69CleanRoomBuilder {
         // 1. Locate & patch WFB9 v4 wf_engine_cfg_t (0xB8 = 184 bytes, strictly 4-byte aligned)
         val cfgOff = findAlignedU32Pair(out, MAGIC_WFB9, ENGINE_VER)
         require(cfgOff >= 0 && cfgOff + 0xB8 <= out.size) {
-            "Bloco de configuração WFB9 v4 não encontrado em band9_engine_app.so."
+            "WFB9 v4 config block not found in band9_engine_app.so."
         }
 
         val amsBytes = String.format(Locale.ROOT, "dial_%02d", faceId).toByteArray(Charsets.US_ASCII)
@@ -526,7 +526,7 @@ object N69CleanRoomBuilder {
         // 2. Locate & patch IDB9 lv_img_dsc_t table (73 x 12 bytes, with dynamic w x h per sprite!)
         val idbOff = findAlignedU32Pair(out, MAGIC_IDB9, sprites.size)
         require(idbOff >= 0 && idbOff + 8 + sprites.size * 12 <= out.size) {
-            "Tabela de descritores IDB9 ($SPRITE_COUNT sprites) não encontrada em band9_engine_app.so."
+            "IDB9 descriptor table ($SPRITE_COUNT sprites) not found in band9_engine_app.so."
         }
         val dscBase = idbOff + 8
         for (i in sprites.indices) {
